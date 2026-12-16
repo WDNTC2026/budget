@@ -196,13 +196,38 @@ section.band>.wrap{background:var(--solid);border-radius:10px;padding:clamp(20px
 #thfigs .fig{background:none;padding:12px 18px;border-left:1px solid var(--line)}
 #thfigs .fig:first-child{border-left:0;padding-left:2px}
 @media (max-width:560px){#thfigs .fig{border-left:0;border-top:1px solid var(--line);padding-left:2px}#thfigs .fig:first-child{border-top:0}}
+
+
+/* topics: one page per topic + nav dropdown */
+nav{position:sticky}
+#tdd{flex:none;font:inherit;font-size:14px;padding:8px 12px;border-radius:20px;border:0;background:none;color:var(--mute);cursor:pointer;line-height:inherit}
+#tdd:hover,#tdd[aria-expanded=true]{background:var(--card);color:var(--ink)}
+#vnav #tdd[aria-current="page"]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
+.tmenu{position:absolute;top:calc(100% + 4px);left:var(--ml,16px);width:min(560px,calc(100vw - 24px));background:var(--solid);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:10px 12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;z-index:30;max-height:calc(100vh - 90px);overflow:auto}
+.tmenu[hidden]{display:none}
+.tmenu a{display:block;padding:7px 10px;border-radius:6px;color:var(--ink);font-size:15px;text-decoration:none;white-space:normal}
+.tmenu a:hover{background:var(--track)}
+.tmenu a.all{grid-column:1/-1;font-weight:500;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;margin-bottom:2px}
+.tmenu a[aria-current=page]{background:var(--acc);color:#fff;font-weight:500}
+.tmenu .mg span{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--mute);font-weight:500;padding:4px 10px 2px}
+@media (max-width:600px){.tmenu{left:10px!important;right:10px;width:auto;gap:6px 10px}.tmenu a{font-size:14px;padding:8px}}
+#topics:not(.one) .tmain,#topics:not(.one) #thead{display:none}
+#topics.one #tov{display:none}
+#tlist h3{margin-top:0}
+#tlist .tgroups .pill button[aria-pressed=true]{background:none;border-color:var(--line);color:var(--ink);font-weight:400}
+#tlist .tgroups .pill button:hover{border-color:var(--acc)}
+.tphead{padding:4px 4px 8px}
+.tphead .crumb{font-size:13px;color:var(--mute);margin:0 0 6px}
+.tphead .crumb a{color:var(--mute)}
+.tphead h2{margin:0}
+.tmain .tpanel>.blk:first-child{margin-top:0}
 </style>
 </head>
 <body>
 <div class="band pagehead"><div class="wrap"><h1 class="ttl">閱讀。新北市預算</h1><p class="note" style="font-size:11px;margin-top:14px">新北市總預算、29 區區公所預算和各個專題，數字都取自政府開放資料與預算書</p></div></div>
 <nav aria-label="網站導覽"><div class="wrap scroll" id="vnav">
-<a href="#overview" data-v="overview">總覽</a><a href="#districts" data-v="districts">各區</a><a href="#flow" data-v="flow">預算執行</a><a href="#topics" data-v="topics">專題</a><a href="#sources" data-v="sources">資料來源</a>
-</div></nav>
+<a href="#overview" data-v="overview">總覽</a><a href="#districts" data-v="districts">各區</a><a href="#flow" data-v="flow">預算執行</a><button type="button" id="tdd" data-v="topics" aria-expanded="false" aria-controls="tmenu">專題 <span aria-hidden="true">▾</span></button><a href="#sources" data-v="sources">資料來源</a>
+</div><div id="tmenu" class="tmenu" hidden><a href="#topics" data-k="all" class="all">專題總覽</a><div class="mg"><span>教育與照顧</span><a href="#t-edu" data-k="edu">教育經費</a><a href="#t-pre" data-k="pre">幼兒園與公托</a></div><div class="mg"><span>環境與交通</span><a href="#t-tra" data-k="tra">交通建設</a><a href="#t-san" data-k="san">清潔隊</a><a href="#t-rod" data-k="rod">道路養護</a></div><div class="mg"><span>安全</span><a href="#t-pol" data-k="pol">警消</a></div><div class="mg"><span>健康</span><a href="#t-hea" data-k="hea">醫護</a></div><div class="mg"><span>文化與觀光</span><a href="#t-mus" data-k="mus">博物館</a><a href="#t-fes" data-k="fes">節慶活動</a></div><div class="mg"><span>運動與休閒</span><a href="#t-spo" data-k="spo">運動場館</a></div><div class="mg"><span>地方商業</span><a href="#t-sho" data-k="sho">商圈</a><a href="#t-mar" data-k="mar">市場改建</a></div></div></nav>
 
 <header id="hero" class="band"><div class="wrap hero">
 <div id="side">
@@ -339,6 +364,7 @@ section.band>.wrap{background:var(--solid);border-radius:10px;padding:clamp(20px
 </div></section>
 
 <section id="topics" class="band"><div class="wrap">
+<div id="tov">
 <h2>專題：市民在意的大小事</h2>
 <p class="note">先看市民最常反映什麼，再按主題分組看預算。每個專題都附上資料能看到多細、哪些年份缺。</p>
 <div class="voice" id="voice">
@@ -357,7 +383,7 @@ section.band>.wrap{background:var(--solid);border-radius:10px;padding:clamp(20px
 <div class="warn">1999 的數字是電話數，不等於問題的嚴重程度，也有很多是來問資格、問手續。民調每年題目和分母不同，跨年比較要小心。數字由官方 PDF 抄錄，加總有檢核但沒有逐格對照原件。</div>
 <p class="src">資料：1999 進線議題取自研考會〈1999 市政服務專線進線民眾性別及議題分析〉，總量取自研考會<a href="https://www.rde.ntpc.gov.tw/userfiles/1160700/files/113%E5%B9%B4%E7%B5%B1%E8%A8%88%E5%B9%B4%E5%A0%B1(1).pdf">113 年統計年報</a>；民調取自研考會 110–114 年整體施政滿意度調查；預算取自主計處 115 年度法定預算機關別比較表、歐噴政府預算查詢平台；停車場作業基金取自主計處開放資料。</p>
 </div>
-<p class="tmenu-h">選一個專題</p>
+<div id="tlist" class="blk"><h3>選一個專題</h3>
 <div class="tgroups" id="ttabs" role="tablist" aria-label="專題">
 <div class="tg"><span class="tgl">教育與照顧</span><div class="pill"><button role="tab" data-t="edu" aria-pressed="true" aria-selected="true">教育經費</button><button role="tab" data-t="pre" aria-pressed="false" aria-selected="false">幼兒園與公托</button></div></div>
 <div class="tg"><span class="tgl">環境與交通</span><div class="pill"><button role="tab" data-t="tra" aria-pressed="false" aria-selected="false">交通建設</button><button role="tab" data-t="san" aria-pressed="false" aria-selected="false">清潔隊</button><button role="tab" data-t="rod" aria-pressed="false" aria-selected="false">道路養護</button></div></div>
@@ -367,6 +393,10 @@ section.band>.wrap{background:var(--solid);border-radius:10px;padding:clamp(20px
 <div class="tg"><span class="tgl">運動與休閒</span><div class="pill"><button role="tab" data-t="spo" aria-pressed="false" aria-selected="false">運動場館</button></div></div>
 <div class="tg"><span class="tgl">地方商業</span><div class="pill"><button role="tab" data-t="sho" aria-pressed="false" aria-selected="false">商圈</button><button role="tab" data-t="mar" aria-pressed="false" aria-selected="false">市場改建</button></div></div>
 </div>
+</div>
+</div>
+<div id="thead" class="tphead"></div>
+<div class="tmain">
 
 <div class="tpanel" id="tp-edu" role="tabpanel"><p class="rank6" id="r6-edu"></p>
 <h3 class="th">教育局預算 101→116 年度增加 79%；116 年度比 115 年度增加 12.9%</h3>
@@ -794,6 +824,7 @@ section.band>.wrap{background:var(--solid);border-radius:10px;padding:clamp(20px
 <p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
 <p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
 </div></details>
+</div>
 
 </div></section>
 
@@ -1255,7 +1286,7 @@ Object.entries(CMP6).forEach(([t,bl])=>bl.forEach((b,i)=>bars('#c6-'+t+'-'+i,b.r
 
  const S=[...RK].sort((a,b)=>b.rank-a.rank||a.name.localeCompare(b.name));
  $('#thrank').innerHTML='<div class="rkh" role="row"><span>專題</span><span class="m">比的是</span><span>第 1 → 6 名</span><span class="v">新北</span></div>'+S.map(r=>`<div role="row"><button data-go="${r.t}">${esc(r.name)}</button><span class="m">${esc(r.m)}</span><span class="dots" aria-label="第 ${r.rank} 名，共 ${r.n} 市">${[1,2,3,4,5,6].map(k=>`<i class="${k===r.rank?'on':k>r.n?'na':''}"></i>`).join('')}</span><span class="v">第 ${r.rank}｜${f(r.v,r.d)} ${r.u}</span></div>`).join('');
- $('#thrank').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;location.hash='t-'+b.dataset.go;setTimeout(()=>$('#ttabs').scrollIntoView({behavior:'smooth',block:'start'}),80)});
+ $('#thrank').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;location.hash='t-'+b.dataset.go});
  RK.forEach(r=>{const el=$('#r6-'+r.t);if(!el)return;const gap=r.top[0]==='新北'?'六都最高':`最高是${r.top[0]} ${f(r.top[1],r.d)} ${r.u}`;
    el.innerHTML=`<span>${esc(r.m)}，新北排六都<b>第 ${r.rank} 名</b>${r.n<6?`（${r.n} 市有資料）`:''}：${f(r.v,r.d)} ${r.u}，${gap}</span><button data-cmp="${r.t}">看六都比較</button>`;
    el.addEventListener('click',e=>{if(!e.target.closest('button'))return;const d=$('#tp-'+r.t+' details.cmp');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}})});
@@ -1360,8 +1391,8 @@ const groupOf=t=>Object.keys(PG).find(g=>PG[g].includes(t));
 function showTopic(t){const g=groupOf(t);if(!g)return;const tabs=g==='topics'?'#ttabs':'#ftabs';
   document.querySelector(tabs).querySelectorAll('button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-pressed',on);b.setAttribute('aria-selected',on)});
   PG[g].forEach(k=>{$('#tp-'+k).hidden=k!==t});drawTopics()}
-$('#vtab').addEventListener('click',e=>{const b=e.target.closest('.go');if(b){showTopic(b.dataset.go);$('#ttabs').scrollIntoView({behavior:'smooth',block:'start'})}});
-$('#ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTopic(b.dataset.t)});
+$('#vtab').addEventListener('click',e=>{const b=e.target.closest('.go');if(b)location.hash='t-'+b.dataset.go});
+$('#ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash='t-'+b.dataset.t});
 $('#ftabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTopic(b.dataset.t)});
 // ---------- views ----------
 const VIEWS={overview:['theme','total','history','revenue','spend','top','central','funds','cities','edu'],districts:['hero','dpop'],flow:['flow'],topics:['topics'],sources:['notes','sources']};
@@ -1369,14 +1400,33 @@ const VIEW_OF={};Object.entries(VIEWS).forEach(([v,ids])=>ids.forEach(id=>{VIEW_
 let view='';
 function showView(v){if(!VIEWS[v])v='overview';const changed=v!==view;view=v;
   Object.entries(VIEW_OF).forEach(([id,vv])=>{const s=$('#'+id);if(s)s.hidden=vv!==v});
-  $('#vnav').querySelectorAll('a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#vnav').querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   draw();drawCharts();return changed}
 function route(){const h=decodeURIComponent((location.hash||'').slice(1));let v='overview',target=null;
+  let tk=null;
   if(VIEWS[h])v=h;
-  else if(/^t-[a-z]{3}$/.test(h)&&groupOf(h.slice(2))){const k=h.slice(2);v=groupOf(k);showTopic(k)}
+  else if(/^t-[a-z]{3}$/.test(h)&&groupOf(h.slice(2))){const k=h.slice(2);v=groupOf(k);if(v==='topics'){tk=k;setTopicPage(k)}showTopic(k)}
   else if(VIEW_OF[h]){v=VIEW_OF[h];target=h}
-  const changed=showView(v);
-  if(target){const s=$('#'+target);if(s&&s.scrollIntoView)s.scrollIntoView()}else if(changed&&window.scrollTo)window.scrollTo(0,0)}
+  if(!tk)setTopicPage(null);
+  const changed=showView(v);markMenu(v==='topics'?(tk||'all'):null);
+  if(target){const s=$('#'+target);if(s&&s.scrollIntoView)s.scrollIntoView()}else if((changed||tk||h==='topics')&&window.scrollTo)window.scrollTo(0,0)}
+const TITLE=document.title;
+function setTopicPage(k){const tp=$('#topics');if(!tp)return;tp.classList.toggle('one',!!k);
+  if(!k){document.title=TITLE;return}
+  const b=$('#ttabs button[data-t="'+k+'"]');if(!b)return;const g=b.closest('.tg').querySelector('.tgl').textContent;
+  $('#thead').innerHTML='<p class="crumb"><a href="#topics">專題</a> ／ '+esc(g)+'</p><h2>'+esc(b.textContent)+'</h2>';
+  document.title=b.textContent+'｜'+TITLE}
+function markMenu(k){const m=$('#tmenu');if(!m||!m.querySelectorAll)return;m.querySelectorAll('a').forEach(a=>{if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+{const dd=$('#tdd'),mn=$('#tmenu'),nv=$('#vnav').parentNode;
+  const close=()=>{mn.hidden=true;dd.setAttribute('aria-expanded','false')};
+  dd.addEventListener('click',e=>{e.stopPropagation();if(!mn.hidden){close();return}
+    const r=dd.getBoundingClientRect(),n=nv.getBoundingClientRect();mn.hidden=false;
+    const w=mn.offsetWidth;mn.style.setProperty('--ml',Math.max(8,Math.min(r.left-n.left,n.width-w-8))+'px');dd.setAttribute('aria-expanded','true');
+    const f=mn.querySelector('a[aria-current]')||mn.querySelector('a');f&&f.focus()});
+  mn.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+  addEventListener('click',e=>{if(!mn.hidden&&!mn.contains(e.target))close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden){close();dd.focus()}});
+  addEventListener('hashchange',close)}
 // card blocks: group each topic panel at its sub-headings
 if(document.querySelectorAll)document.querySelectorAll('.tpanel').forEach(p=>{const kids=[...p.children];if(!kids.length)return;let cur=document.createElement('div');cur.className='blk intro';p.insertBefore(cur,kids[0]);
   kids.forEach(k=>{const st=(k.tagName==='H3'&&!k.classList.contains('th'))||(k.tagName==='DIV'&&k.classList.contains('cols'))||k.tagName==='DETAILS';
