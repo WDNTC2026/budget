@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>閱讀。新北市預算</title>
+<meta name="claude:search" content="新北市總預算的互動網站：以方塊立體地圖呈現 29 區的區公所預算，可切換年度與增減，並整理 100–116 年度歷年總預算、歲入來源、政事別、中央補助、四都比較、教育文化與商圈預算。淡紫灰底、白色卡片與橘色年份膠囊，風格類似選舉版圖地圖。每個數字都附資料來源。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#dcd9e9,#1c1a24);--bg2:light-dark(#efedf6,#24212e);
+--card:light-dark(rgba(255,255,255,.9),rgba(44,40,56,.92));--solid:light-dark(#fff,#2c2838);
+--ink:light-dark(#1a1a1a,#efecf6);--mute:light-dark(#5e5a68,#b3aec0);--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.14));
+--acc:#f08a24;--up:light-dark(#e2741a,#f59a45);--down:light-dark(#5560c4,#8e98ee);--gold:#FCE327;--track:light-dark(#e7e4ef,#3a3547);--bar:light-dark(#b9b3c9,#5b5470);--b116:light-dark(#f6c48c,#7a4a22);--eco:light-dark(#7d778c,#a39db3);--s3:light-dark(#2f9e8f,#5cc8b8);--s4:light-dark(#c2417a,#e57aa8);--s6:light-dark(#b38f00,#e0c040)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 "Noto Sans TC",-apple-system,"PingFang TC",sans-serif;overflow-x:clip;letter-spacing:.02em}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+b,strong{font-weight:500}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.15;letter-spacing:.03em}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px}
+h3{font-size:18px;margin:26px 0 10px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mark{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.02em}
+.note{font-size:13px;color:var(--mute);line-height:1.6}
+.src{font-size:13px;color:var(--mute);margin-top:14px;max-width:none}
+.src a{color:var(--mute)}
+.scroll{overflow-x:auto}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);white-space:nowrap}
+nav .logo{font-size:24px;margin-right:12px;flex:none}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:20px;color:var(--mute)}
+nav a:hover{background:var(--card);color:var(--ink)}
+/* hero */
+#hero{padding-top:clamp(20px,3vw,36px);padding-bottom:28px}
+.hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.hero h1.ttl{font-size:clamp(30px,4.2vw,44px);line-height:1.2;letter-spacing:.08em;font-weight:500;margin-bottom:18px}
+.sub{font-size:clamp(18px,2.2vw,22px);letter-spacing:.12em;margin-bottom:18px}
+.card{position:relative;background:var(--card);backdrop-filter:blur(4px);padding:14px 16px 14px 30px;margin-bottom:10px}
+.card::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:10px;background:var(--c,#aaa);border-radius:2px}
+.card .nm{font-size:30px;font-weight:500;letter-spacing:.04em;line-height:1.15}
+.card .mt{font-size:13px;color:var(--mute);letter-spacing:.06em}
+.card.hint{padding:6px 12px 6px 18px;margin-bottom:8px}
+.card.hint .nm{display:inline;font-size:13px;font-weight:500;letter-spacing:.06em;line-height:1.5}
+.card.hint .mt{display:inline;margin-left:6px;line-height:1.5}
+.card.hint .kv{display:none}
+.card.hint::before{width:4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin-top:10px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:400}
+.mapbox{position:relative}
+#map{display:block;width:100%;height:auto;aspect-ratio:1/0.82;touch-action:manipulation;cursor:pointer}
+.pill{display:flex;gap:2px;background:var(--card);backdrop-filter:blur(6px);padding:6px;border-radius:40px;box-shadow:0 4px 16px rgba(0,0,0,.1);width:max-content;max-width:100%;overflow-x:auto;margin:6px auto 0}
+.pill button{flex:none;font:inherit;font-size:14px;font-weight:500;border:0;background:none;color:var(--mute);padding:10px 12px;min-height:44px;border-radius:24px;cursor:pointer;font-variant-numeric:tabular-nums;line-height:1.1}
+.pill button small{display:block;font-size:11px;font-weight:300;opacity:.8}
+.pill button:hover{background:var(--track)}
+.pill button[aria-pressed=true]{background:var(--acc);color:#fff}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);justify-content:center;margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:150px;height:10px;border-radius:5px}
+#tip{position:absolute;pointer-events:none;background:var(--solid);padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .12s;white-space:nowrap}
+.warn{border-left:3px solid var(--acc);padding:8px 12px;background:var(--card);font-size:14px;margin:12px 0;max-width:68ch}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:18px}
+.tile{position:relative;background:var(--card);border:0;font:inherit;color:inherit;text-align:left;padding:8px 10px 8px 24px;cursor:pointer;min-height:56px}
+.tile::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:var(--w,8px);background:var(--c,#aaa);border-radius:2px}
+.tile b{display:block;font-size:15px;font-weight:400;letter-spacing:.06em}
+.tile span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tile:hover{filter:brightness(1.06)}
+.tile[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:-3px}
+/* sections */
+section.alt{background:var(--bg2)}
+.lead{font-size:clamp(18px,2vw,21px);font-weight:400;max-width:60ch;margin-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:18px 0}
+.fig{background:var(--card);padding:14px 16px}
+.fig .n{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(40px,5vw,54px);line-height:1;font-variant-numeric:lining-nums}
+.fig .n small{font-family:"Noto Sans TC",sans-serif;font-style:normal;font-size:15px;font-weight:300;margin-left:4px}
+.fig .l{font-size:14px;color:var(--mute)}
+.fig .d{font-size:13px;margin-top:4px}
+.up{color:var(--up)}.down{color:var(--down)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.panel{background:var(--card);padding:16px 18px}
+.rows{display:grid;grid-template-columns:9.5em minmax(0,1fr) minmax(5.5em,max-content) minmax(0,max-content);column-gap:10px;row-gap:7px;align-items:center}
+.rows.narrow{grid-template-columns:2.6em minmax(0,1fr) minmax(4.5em,max-content)}
+.row{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;font-size:14px}
+.row .dv{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .bar{height:16px;background:var(--track);position:relative}
+.row .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--c,var(--acc))}
+.row .v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.row .v em{font-style:normal;font-size:12px;margin-left:6px}
+.row.hi .bar i{background:var(--acc)}
+svg text{font-family:"Noto Sans TC",sans-serif}
+.chart{width:100%;display:block}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--card);padding:10px 12px}
+.readout b{display:block;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.readout span{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:break-word;vertical-align:top}
+.tw{width:100%}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--mute);font-size:13px}
+.city{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ul.caveats{padding-left:1.2em;max-width:72ch}
+ul.caveats li{margin-bottom:8px}
+.srcs{columns:2 320px;font-size:14px;column-gap:40px}
+.srcs h3{break-after:avoid}
+.srcs ul{padding-left:1.1em;margin:0 0 12px}
+.srcs li{break-inside:avoid;margin-bottom:4px}
+footer{font-size:13px;color:var(--mute)}
+.pagehead{padding-bottom:0!important}.pagehead .lead{margin-bottom:0}
+.tgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin:8px 0 30px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.tg{display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px;border-right:1px solid var(--line)}.tg:last-child{border-right:0}
+.tgl{font-size:12px;letter-spacing:.12em;color:var(--mute);font-weight:500}
+.tgroups .pill{background:none;backdrop-filter:none;box-shadow:none;padding:0;margin:0;border-radius:0;width:auto;flex-wrap:wrap;gap:6px;overflow:visible}
+.tgroups .pill button{border:1px solid var(--line);border-radius:6px;min-height:40px;padding:8px 12px;color:var(--ink);font-weight:400}
+.tgroups .pill button:hover{border-color:var(--ink);background:none}
+.tgroups .pill button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.voice{margin:6px 0 34px;padding-bottom:6px}
+.voice .ok{color:var(--s3);font-weight:600}.voice .no{color:var(--s4);font-weight:600}
+.go{font:inherit;font-size:12px;border:1px solid var(--line);background:none;color:var(--ink);padding:2px 8px;border-radius:2px;cursor:pointer;white-space:nowrap}
+.go:hover{border-color:var(--ink)}
+.tmenu-h{font-size:12px;letter-spacing:.12em;color:var(--mute);margin:18px 0 0}
+details.cmp{margin:26px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.cmp summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+details.cmp summary::-webkit-details-marker{display:none}
+details.cmp summary::after{content:"＋";color:var(--mute);font-weight:300}
+details.cmp[open] summary::after{content:"－"}
+.theme{padding-top:18px!important}
+.rk{display:grid;grid-template-columns:minmax(90px,auto) 1fr auto auto;gap:0 14px;align-items:center;border-top:2px solid var(--ink);margin:10px 0 6px}
+.rk>div{display:contents}
+.rk>div>*{padding:9px 0;border-bottom:1px solid var(--line)}
+.rk .rkh>*{font-size:12px;color:var(--mute);padding:7px 0}
+.rk button{font:inherit;font-weight:500;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;padding:9px 0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.rk .m{font-size:13px;color:var(--mute)}
+.rk .dots{display:flex;gap:5px}
+.rk .dots i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);display:block}
+.rk .dots i.on{background:var(--acc);border-color:var(--acc)}
+.rk .dots i.na{border-style:dashed;opacity:.5}
+.rk .v{font-variant-numeric:tabular-nums;text-align:right;font-size:13px;white-space:nowrap}
+@media (max-width:640px){.rk{grid-template-columns:1fr auto auto}.rk .m{display:none}}
+.rank6{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-size:14px;margin:0 0 14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rank6 b{color:var(--acc)}
+.rank6 button{font:inherit;font-size:12px;border:1px solid var(--line);background:none;color:var(--ink);padding:2px 8px;border-radius:2px;cursor:pointer}
+.cmp-lead{font-weight:500;margin:4px 0 6px}
+details.cmp .cmpb{padding:0 0 16px}
+[data-view][hidden]{display:none!important}
+.dvg{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr) minmax(7.5em,max-content);column-gap:12px;row-gap:5px;align-items:center;font-size:13px}
+.dvh,.dvr{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center}
+.dvh{font-size:12px;color:var(--mute);padding-bottom:4px;border-bottom:1px solid var(--line)}
+.dvc{display:grid;grid-template-columns:minmax(0,1fr) 4.2em;gap:6px;align-items:center}
+.dvt{position:relative;height:12px;background:var(--track)}
+.dvt i{position:absolute;top:0;bottom:0}.dvt i.z{width:1px;background:var(--ink);opacity:.5}
+.dvn,.dvs{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:12px}
+@media(max-width:600px){.dvg{grid-template-columns:2.6em minmax(0,1fr) minmax(0,1fr);column-gap:6px}.dvs{display:none}.dvh span:last-child{display:none}.dvc{grid-template-columns:minmax(0,1fr) 3.6em}}
+
+#vnav a[aria-current="page"]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
+.tpanel[hidden]{display:none}
+.tpanel .th{font-size:clamp(20px,2.6vw,26px);margin:0 0 10px}
+.tleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:6px 0 2px}
+.tleg span{display:inline-flex;align-items:center;gap:6px}
+.tleg i{display:inline-block;width:12px;height:12px;border-radius:2px}
+#topics table td{line-height:1.3}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.city{grid-template-columns:repeat(2,minmax(0,1fr))}#side{order:2}}
+@media(max-width:600px){table{font-size:12.5px}th,td{padding:7px 5px}th{font-size:12px}.rows{grid-template-columns:6.5em minmax(0,1fr) minmax(4.5em,max-content) minmax(0,max-content);column-gap:8px}.rows.narrow{grid-template-columns:2.6em minmax(0,1fr) minmax(4em,max-content)}.row{font-size:13px}.card .nm{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* card layout (A) */
+body{background:light-dark(#e9e7ef,#16141c)}
+section.band,section.alt{background:none;padding-block:14px}
+section.band>.wrap{background:var(--solid);border-radius:10px;padding:clamp(20px,3vw,36px);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#topics>.wrap,#flow>.wrap{background:none;box-shadow:none;padding:0}
+#topics>.wrap>h2,#topics>.wrap>p,#topics .tmenu-h,#flow>.wrap>h2,#flow>.wrap>p{padding-inline:4px}
+.blk,#voice{background:var(--solid);border-radius:10px;padding:clamp(18px,2.6vw,30px);margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.blk>h3:first-child,.blk>.cols:first-child h3,#voice>h3:first-child{margin-top:0}
+.blk.intro{border-top:5px solid var(--acc)}
+.fig,.panel{background:light-dark(#f4f3f8,#221f2b)}
+#hero>.wrap{background:var(--solid)}
+
+.obs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+@media (max-width:720px){.obs{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.obs{grid-template-columns:1fr}}
+.obs>div{background:light-dark(#fdf1e4,#33281d);padding:14px 16px 15px;border:0;border-radius:10px}
+.obs>div{font-family:"Noto Sans TC",sans-serif;font-weight:400}
+.obs span{display:block;font-size:13px;font-weight:400;margin-bottom:4px;color:light-dark(#b85f0e,#f5a35a)}
+.obs em{display:block;font-family:"Noto Sans TC",sans-serif;font-style:normal;font-weight:400;font-size:34px;line-height:1.1;margin-bottom:6px}
+.obs em small{font-family:"Noto Sans TC",sans-serif;font-style:normal;font-weight:400;font-size:14px;margin-right:6px;color:var(--mute)}
+.obs p{font-size:14px;margin:0;line-height:1.55}
+.obs p+p{color:var(--mute)}
+
+#thfigs{gap:0;margin:22px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#thfigs .fig{background:none;padding:12px 18px;border-left:1px solid var(--line)}
+#thfigs .fig:first-child{border-left:0;padding-left:2px}
+@media (max-width:560px){#thfigs .fig{border-left:0;border-top:1px solid var(--line);padding-left:2px}#thfigs .fig:first-child{border-top:0}}
+</style>
+</head>
+<body>
+<div class="band pagehead"><div class="wrap"><h1 class="ttl">閱讀。新北市預算</h1><p class="note" style="font-size:11px;margin-top:14px">新北市總預算、29 區區公所預算和各個專題，數字都取自政府開放資料與預算書</p></div></div>
+<nav aria-label="網站導覽"><div class="wrap scroll" id="vnav">
+<a href="#overview" data-v="overview">總覽</a><a href="#districts" data-v="districts">各區</a><a href="#flow" data-v="flow">預算執行</a><a href="#topics" data-v="topics">專題</a><a href="#sources" data-v="sources">資料來源</a>
+</div></nav>
+
+<header id="hero" class="band"><div class="wrap hero">
+<div id="side">
+<div class="card" style="--c:#f08a24"><div class="nm">新北市</div><div class="mt">116 年度總預算案歲出 2,701.48 億元</div><div class="mt">28 個區公所合計 135.82 億元，占 5.03%</div></div>
+<div class="card hint" id="dcard" style="--c:#bbb"><div class="nm" id="dname">點一區看看</div><div class="mt" id="dmeta">地圖上方塊越高，區公所預算越多</div><dl class="kv" id="dkv"></dl></div>
+<p class="note" id="mapnote">高度是區公所自己的預算，不是這一區分到的全部市府經費。教育局、社會局、捷運局這些局處的錢是全市一起編，預算書沒有按區拆開。</p>
+</div>
+<div class="mapbox">
+<canvas id="map" tabindex="0" aria-label="新北市 29 區方塊地圖，方塊高度為區公所預算"></canvas>
+<div id="tip"></div>
+<div class="pill" id="modes" role="group" aria-label="地圖年度">
+<button data-m="114" aria-pressed="false">114<small>決算</small></button>
+<button data-m="115" aria-pressed="false">115<small>法定預算</small></button>
+<button data-m="116" aria-pressed="true">116<small>預算案</small></button>
+<button data-m="chg" aria-pressed="false">增減<small>116 比 115</small></button>
+<button data-m="pc" aria-pressed="false">每人<small>116 預算案</small></button>
+</div>
+<div class="legend" id="legend"></div>
+</div>
+</div>
+<div class="wrap">
+<div class="tiles" id="tiles"></div>
+<p class="src">資料：主計處<a href="https://data.gov.tw/dataset/179118">「116年度新北市總預算案歲出機關別預算比較總表」</a>，經資門併計，含 115 法定與 114 決算欄；烏來區取自<a href="https://www.wulai.ntpc.gov.tw/home.jsp?id=21109602ff92db93">烏來區公所預算專區</a>與<a href="https://www.wulai.ntpc.gov.tw/home.jsp?id=cfc1d1d11fb9e723">決算專區</a>。區界：<a href="https://github.com/g0v/twgeojson">g0v/twgeojson</a>（CC BY 4.0，底圖出自內政部），經 <a href="https://github.com/ileivoivm/change">CHANGE</a> 專案（MIT）轉成 GeoJSON。每人：人口為內政部戶政司鄉鎮市區戶籍人口 115 年 11 月（經 <a href="https://github.com/kiang/data.moi.gov.tw">kiang/data.moi.gov.tw</a> 整理），依人口規模推估用 28 區「固定額＋每人額×人口」直線迴歸。</p>
+</div>
+</header>
+
+<section id="theme" class="band theme"><div class="wrap">
+<p class="lead"><b>我大新北的現況</b></p>
+<div class="obs"><div><span>公共托育名額</span><em><small>六都</small>第 1</em><p>新北：每 100 名新生兒 42.1 名</p><p>最少：台南 4.3 名</p></div><div><span>市場改建、整建、修繕</span><em><small>六都</small>第 1</em><p>新北：每人 132 元</p><p>最少：台中 32 元</p></div><div><span>交通加捷運</span><em><small>六都</small>第 3</em><p>新北：每人 8,170 元</p><p>第 1 名：桃園 8,701 元</p></div><div><span>環保局</span><em><small>六都</small>第 3</em><p>新北：每人 3,127 元</p><p>第 1 名：台北 3,511 元</p></div><div><span>衛生局</span><em><small>六都</small>第 4</em><p>新北：每人 3,740 元</p><p>第 1 名：台南 6,082 元，是新北的 1.6 倍</p></div><div><span>道路養護與新建機關</span><em><small>六都</small>第 5</em><p>新北：每人 1,371 元</p><p>第 1 名：台北 4,858 元，是新北的 3.5 倍</p></div><div><span>教育局</span><em><small>六都</small>第 5</em><p>新北：每人 21,490 元</p><p>第 1 名：台北 33,448 元，是新北的 1.6 倍</p></div><div><span>商圈輔導</span><em><small>五都</small>第 5</em><p>新北：每人 6 元</p><p>第 1 名：台北 43 元，是新北的 7.2 倍</p></div><div><span>警察局</span><em><small>六都</small>第 6</em><p>新北：每人 3,802 元</p><p>第 1 名：台北 6,591 元，是新北的 1.7 倍</p></div></div>
+<div class="figs" id="thfigs"></div>
+<h3>12 個專題，新北排六都第幾</h3>
+<p class="note">每一列比的是該專題六都比較的第一個指標，大多是「每人預算」。圓點從左到右是第 1 到第 6 名，越左代表分到越多。點專題名稱可以跳到那一頁。</p>
+<div class="rk" id="thrank" role="table" aria-label="新北在六都各專題的排名"></div>
+<p class="note">金額是 116 年度預算除以 115 年 11 月底人口；公托比的是 114 年底公共托育名額除以 114 年新生兒。12 個專題裡排第 1 的城市：台北 6 個、桃園 3 個、新北 2 個、台南 1 個。</p>
+<p class="note">都是 116 年度總預算案（少數只有 115 年度，各專題頁有標），除以 115 年 11 月底戶籍人口。各市把同一件事放在不同機關，排名只能大概看。節慶只有五都有資料，商圈高雄只有 28 萬元未列入排名。</p>
+<p class="src">資料：歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（六都 116 年度總預算案）；人口取自內政部戶政司；警力取自各市警察局統計。各指標的口徑與缺漏寫在每個專題頁底部的「跟其他六都比較」。</p>
+</div></section>
+
+<section id="total" class="band alt"><div class="wrap">
+<h2>116 年度歲出 2,701 億元，舉借 133 億元補差短</h2>
+<p class="lead">116 年度（2027 年）總預算案歲出是 100–116 年度最高。市府 2026 年 8 月 26 日通過後送議會，截至 2026 年 12 月 13 日沒找到三讀報導，所以下面都是「預算案」數字。</p>
+<div class="figs" id="figs"></div>
+<p class="note">要借的 1,092 億元裡，133 億元補歲入歲出差短，959 億元用來還到期的舊債。115 年度於 2026 年 1 月 7 日三讀，歲出統刪 6.47 億元。</p>
+<p class="src">資料：主計處<a href="https://data.gov.tw/dataset/179124">「116年度新北市總預算案歲入歲出簡明比較分析表」</a>、<a href="https://data.gov.tw/dataset/179126">「收支簡明比較分析表」</a>；三讀日期見<a href="https://www.cna.com.tw/news/aloc/202601070325.aspx">中央社 2026/1/7</a>。</p>
+</div></section>
+
+<section id="history" class="band"><div class="wrap">
+<h2>17 年間歲出多了 74%，差短從 220 億降到 133 億</h2>
+<p class="lead">升格後 100 到 116 年度的總預算都拿得到。點下面的年份看那一年的數字。</p>
+<div class="panel"><svg class="chart" id="hist" height="280" role="img" aria-label="100到116年度歲出與決算歲出長條圖"></svg></div>
+<div class="pill" id="years" role="group" aria-label="年度"></div>
+<div class="readout" id="yread"></div>
+<h3>三大政事占歲出比重</h3>
+<div class="panel"><svg class="chart" id="shares" height="260" role="img" aria-label="教育科學文化、社會福利、經濟發展占歲出比重折線圖"></svg></div>
+<p class="note">100–115 年度為法定預算（取下一年度預算書的「上年度預算數」），116 年度為預算案。決算是兩年後預算書的「前年度決算數」。106 年度以前警政單列，這裡已併入一般政務；105 年度退休撫卹比上年少 93.4 億、教育科學文化多 90.2 億，應是教育人員退休金改列教育支出（依金額推論，無官方說明）。臺北縣時期（99 年度以前）沒有全市開放資料。</p>
+<p class="src">資料：主計處各年度「新北市總預算歲入歲出簡明比較分析表」，政府資料開放平臺（例如 <a href="https://data.gov.tw/dataset/152389">100 年度</a>、<a href="https://data.gov.tw/dataset/177268">115 年度</a>、<a href="https://data.gov.tw/dataset/179124">116 年度預算案</a>）。</p>
+</div></section>
+
+<section id="revenue" class="band alt"><div class="wrap">
+<h2>歲入約三分之二是稅課收入，統籌分配稅 1,009 億元</h2>
+<p class="lead">116 年度歲入 2,568.48 億元。增加最多的是上級政府補助（+132.41 億），財產收入因為少賣土地少了 50.53 億。</p>
+<div class="panel"><div class="rows" id="rev"></div></div>
+<p class="note">括號內為比 115 年度法定預算的增減（億元）。市長侯友宜 2026 年 9 月 17 日說新北人均統籌分配稅 2 萬 6,629 元，六都最低（<a href="https://www.storm.mg/article/11165601">風傳媒</a>）。</p>
+<p class="src">資料：主計處<a href="https://data.gov.tw/dataset/179112">「116年度新北市總預算案歲入來源別預算比較總表（經資門併計）」</a>。</p>
+</div></section>
+
+<section id="spend" class="band"><div class="wrap">
+<h2>教育科學文化占歲出約三分之一；增加最多的是免費營養午餐和敬老卡</h2>
+<p class="lead">教育科學文化增 90.89 億（新增免費營養午餐 69.83 億），社會福利增 63.55 億（敬老卡擴大增 30.45 億）；經濟發展少 92.63 億，主要是交通與捷運工程。</p>
+<div class="cols">
+<div><h3>政事別（億元）</h3><div class="panel"><div class="rows" id="fn"></div></div>
+<p class="src">資料：主計處<a href="https://data.gov.tw/dataset/179114">「116年度新北市總預算案歲出政事別預算比較總表」</a>；營養午餐與敬老卡金額見<a href="https://www.storm.mg/article/11165601">風傳媒</a>。</p></div>
+<div><h3>主要機關（億元）</h3><div class="panel"><div class="rows" id="ag"></div></div>
+<p class="src">資料：主計處<a href="https://data.gov.tw/dataset/179118">「116年度新北市總預算案歲出機關別預算比較總表」</a>。「統籌支撥科目」是全府統籌、待分配給各機關的經費。</p></div>
+</div>
+</div></section>
+
+<section id="top" class="band"><div class="wrap">
+<h2>獎補助費占歲出 53%，最大的工作計畫是撥給學校的 603 億元</h2>
+<p class="lead">116 年度預算案 2,701 億元裡，獎補助費占 53%，大多是撥給學校、補助市民和各種津貼；人事費占 15%，資本支出（工程、設備）占 20%。106→116 年度增加最多的是社會局加長照（106→116 年度多 306 億）、教育局（多 314 億）和交通加捷運（多 215 億）。</p>
+<div class="figs" id="tpfigs"></div>
+<div class="cols">
+<div><h3>116 年度依用途分（億元）</h3><div class="panel"><div class="rows" id="tpobj"></div></div>
+<p class="note">一級用途別，括號外是占歲出比例。只有 116 年度有這張表。</p></div>
+<div><h3>106→116 年度長最多的機關（億元）</h3><div class="panel"><div class="rows" id="tpgrow"></div></div>
+<p class="note">右邊是成長幅度。社會局加衛生局、交通局加捷運局、教育局加體育局合併看，因為業務在這幾年之間搬家（長照移撥、捷運局成立、體育局分出）。</p></div>
+</div>
+<h3>116 年度最大的 20 個工作計畫（億元）</h3>
+<div class="panel"><div class="rows" id="tptop"></div></div>
+<p class="note">右邊是和 115 年度比的增減。工作計畫是預算書裡機關下面的一層。教育資源管理大致就是撥給地方教育發展基金、再分給各校的錢；捷運局「非營業特種基金」是撥給捷運建設基金。</p>
+<p class="src">資料：主計處 116 年度總預算案參考表〈各機關歲出一級用途別科目分析總表〉、〈歲出機關別預算比較總表〉；104–114 年度機關預算取自主計處新北市總決算歲出機關別決算總表；工作計畫取自歐噴<a href="https://budget.openfun.app/api/county/%E6%96%B0%E5%8C%97%E5%B8%82/116/expenditure">政府預算查詢平台</a>（116 年度預算案、106 年度法定預算），沒有逐筆對照預算書 PDF。</p>
+</div></section>
+
+<section id="central" class="band alt"><div class="wrap">
+<h2>中央給的錢占歲入比重，從 42% 升到 63%</h2>
+<p class="lead">中央的錢分兩條：記在稅課收入裡的「統籌分配稅」，和「上級政府補助」。115 年度財劃法修正後統籌分配稅多了 425 億，補助同年少了 124 億。</p>
+<div class="panel"><svg class="chart" id="cen" height="300" role="img" aria-label="統籌分配稅與上級政府補助占歲入比重堆疊長條圖"></svg></div>
+<p class="note">預算數。105、106 年度預算數沒讀到。侯友宜在議會說 115 年度中央實際扣減新北補助 253.76 億元（<a href="https://udn.com/news/story/6656/9730300">聯合報</a>），這不會出現在預算數，只會出現在決算。財政部公布的分配數和市預算不同：116 年度市長概估 1,075 億，預算案只編 1,009.27 億。</p>
+<p class="src">資料：主計處「歲入來源別預算比較總表」（<a href="https://data.gov.tw/dataset/177265">115 年度</a>、<a href="https://data.gov.tw/dataset/171516">114 年度案</a>、<a href="https://data.gov.tw/dataset/132563">110 年度</a>、<a href="https://data.gov.tw/dataset/124762">108 年度</a>、<a href="https://data.gov.tw/dataset/124755">104 年度</a>），其他年度取自前後年度表的對應欄位。</p>
+</div></section>
+
+<section id="funds" class="band"><div class="wrap">
+<h2>特種基金：116 年度 20 個基金支出 1,527 億元，扣掉重疊與一次性項目後約 362–479 億元</h2>
+<p class="lead">總預算以外，市府另有 20 個特種基金（附屬單位預算）。地方教育發展基金的錢大多由教育局從總預算撥入，重疊部分推估 745–863 億元；實施平均地權基金 116 年度有約 303 億元的一次性支出。兩項扣掉後，總預算以外另經手約 362–479 億元，占 116 年度總預算歲出 13–18%。</p>
+<div class="figs" id="fdfigs"></div>
+<div class="cols">
+<div><h3>116 年度各基金支出（億元）</h3><div class="panel"><div class="rows" id="fdtype"></div></div>
+<p class="note">特別收入與資本計畫基金用「基金用途」，作業基金用業務成本與費用加業務外費用，營業基金用營業成本、營業費用和營業外費用。四類合計 1,527.44 億，和市府公布的 20 個基金總支出一致。</p></div>
+<div><h3>扣掉重疊之後（億元）</h3><div class="panel"><div class="rows" id="fdnet"></div></div>
+<p class="note">重疊金額是推估：綜計表沒有「政府撥入」明細，下限用教育局「教育資源管理」加中央補助，上限再加教育人員退休給付。還沒扣的重疊有公共建設用地基金（財政局撥入，115 年度 29.38 億）、軌道基金和醫療基金的市庫撥入。都是預算數，不是決算；債務基金沒找到。</p></div>
+</div>
+<p class="src">資料：新北市 116 年度附屬單位預算綜計表，政府資料開放平台<a href="https://data.gov.tw/dataset/178850">特別收入基金</a>、<a href="https://data.gov.tw/dataset/178782">作業基金</a>、<a href="https://data.gov.tw/dataset/178853">資本計畫基金</a>、<a href="https://data.gov.tw/dataset/178971">營業基金</a>；教育局撥入推估用教育局 116 年度工作計畫。</p>
+</div></section>
+<section id="cities" class="band"><div class="wrap">
+<h2>歲出總額新北四都第 1；每人歲出新北 6.7 萬元、台北 9.9 萬元</h2>
+<p class="lead">四市 116 年度審議進度不同：新北、高雄是預算案，台北已三讀，台中用預算案數字（10/13 三讀統刪 6.2 億，未分到項目）。</p>
+<div class="city" id="city"></div>
+<div class="tw" style="margin-top:14px"><table id="ctab"></table></div>
+<p class="note">人口為內政部戶政司 115 年 11 月底戶籍人口（經 TWProbe 二手整理），不是實際居住人口。台中的歲入結構與完整政事別沒取得。差短是歲出減歲入，不含還本：新北 116 年還本 959 億、高雄 62 億另以舉借支應。只比總預算，不含基金與特別預算。</p>
+<p class="src">資料：台北<a href="https://data.gov.tw/dataset/132920">「臺北市總預算歲入歲出簡明比較分析表」</a>；高雄市議會 116 年度總預算案籌編情形說明會紀錄（2026-08-18）；台中<a href="https://news.ltn.com.tw/news/Taichung/breakingnews/5605106">自由時報 2026-10-13</a>與中央社 2026-06-30；人口<a href="https://twprobe.com/stats/rank/population-county">TWProbe</a>。</p>
+</div></section>
+
+<section id="edu" class="band alt"><div class="wrap">
+<h2>每人教育 1.9 萬元、每人文化 1,677 元，新北都是四都第 4</h2>
+<p class="lead">115 年度預算，新北教育金額四都第 1；每人教育是台北的 65%，每人文化約台北的三分之一。地方沒有「科學支出」科目，科學支出由中央編列。</p>
+<div class="cols">
+<div><h3>每人教育支出（元）</h3><div class="panel"><div class="rows" id="pedu"></div></div></div>
+<div><h3>每人文化支出（元）</h3><div class="panel"><div class="rows" id="pcul"></div></div></div>
+</div>
+<h3>扣掉政府間補助後，誰花全國的教科文經費（116 年度）</h3>
+<div class="panel"><div class="rows" id="lvl"></div></div>
+<p class="note">中央 116 年度預算案教育 3,510.74 億、科學 2,083.55 億、文化 539.61 億，毛額 6,134 億；扣掉撥給地方再由地方花的部分，淨額 4,985 億。四都細項用 115 年度，因為 116 年度地方彙編還沒公布。</p>
+<p class="src">資料：主計總處<a href="https://www.dgbas.gov.tw/News_Content.aspx?n=3625&amp;s=236582">116 年度中央政府總預算案</a>（政事別總表、參考表 9 各級政府淨收支綜計表）；<a href="https://www.dgbas.gov.tw/News_Content.aspx?n=1525&amp;s=236271">115 年度直轄市及縣(市)總預算彙編</a>；人口<a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/26337285">內政部戶政司 115 年 11 月戶口統計</a>。</p>
+</div></section>
+
+<section id="topics" class="band"><div class="wrap">
+<h2>專題：市民在意的大小事</h2>
+<p class="note">先看市民最常反映什麼，再按主題分組看預算。每個專題都附上資料能看到多細、哪些年份缺。</p>
+<div class="voice" id="voice">
+<h3 class="th">113 年 1999 進線前三名對應的預算，合計不到總預算的 0.4%</h3>
+<p>113 年 1999 進線最多的是噪音、勞資權益和停車收費，三項各 3 萬多通，對應的預算加起來不到總預算的 0.4%：噪音稽查在環保局的大計畫裡拆不出來，停車費和停車場走的是停車場作業基金，不在總預算裡。114 年民調中市民最常說「該優先加強」的是交通，交通相關預算 115 年度 435.7 億元，多數是捷運局蓋捷運。</p>
+<div class="figs" id="vfigs"></div>
+<h3>113 年 1999 進線最多的議題（通）</h3>
+<div class="panel"><div class="rows" id="v1999"></div></div>
+<p class="note">「通」是電話數，同一人多次來電會重複算。右邊是負責的機關。只有 112、113 年有分議題的統計。</p>
+<h3>114 年民調：市府最該優先加強的施政（占受訪者 %）</h3>
+<div class="panel"><div class="rows" id="vpoll"></div></div>
+<p class="note">研考會年度施政滿意度調查，市話訪問約 1,500 人，不提示、最多答 5 項。另有 41.2% 答不知道或沒意見、20.6% 說都很好。111 到 114 年交通都是第一名，比例 111 年 24%、114 年 14%（110 年題目有預設選項，不能比）。</p>
+<h3>市民在意的事，對應的預算有多少</h3>
+<div class="tw"><table id="vtab"></table></div>
+<p class="note">預算是 115 年度法定預算，占比的分母是總預算 2,605.6 億元。「預算書有沒有對應科目」是看 115 年度預算書裡，能不能找到編給這項業務的科目和金額；「沒有」是錢併在較大的計畫或人事費裡，拆不出這一項的金額。</p>
+<div class="warn">1999 的數字是電話數，不等於問題的嚴重程度，也有很多是來問資格、問手續。民調每年題目和分母不同，跨年比較要小心。數字由官方 PDF 抄錄，加總有檢核但沒有逐格對照原件。</div>
+<p class="src">資料：1999 進線議題取自研考會〈1999 市政服務專線進線民眾性別及議題分析〉，總量取自研考會<a href="https://www.rde.ntpc.gov.tw/userfiles/1160700/files/113%E5%B9%B4%E7%B5%B1%E8%A8%88%E5%B9%B4%E5%A0%B1(1).pdf">113 年統計年報</a>；民調取自研考會 110–114 年整體施政滿意度調查；預算取自主計處 115 年度法定預算機關別比較表、歐噴政府預算查詢平台；停車場作業基金取自主計處開放資料。</p>
+</div>
+<p class="tmenu-h">選一個專題</p>
+<div class="tgroups" id="ttabs" role="tablist" aria-label="專題">
+<div class="tg"><span class="tgl">教育與照顧</span><div class="pill"><button role="tab" data-t="edu" aria-pressed="true" aria-selected="true">教育經費</button><button role="tab" data-t="pre" aria-pressed="false" aria-selected="false">幼兒園與公托</button></div></div>
+<div class="tg"><span class="tgl">環境與交通</span><div class="pill"><button role="tab" data-t="tra" aria-pressed="false" aria-selected="false">交通建設</button><button role="tab" data-t="san" aria-pressed="false" aria-selected="false">清潔隊</button><button role="tab" data-t="rod" aria-pressed="false" aria-selected="false">道路養護</button></div></div>
+<div class="tg"><span class="tgl">安全</span><div class="pill"><button role="tab" data-t="pol" aria-pressed="false" aria-selected="false">警消</button></div></div>
+<div class="tg"><span class="tgl">健康</span><div class="pill"><button role="tab" data-t="hea" aria-pressed="false" aria-selected="false">醫護</button></div></div>
+<div class="tg"><span class="tgl">文化與觀光</span><div class="pill"><button role="tab" data-t="mus" aria-pressed="false" aria-selected="false">博物館</button><button role="tab" data-t="fes" aria-pressed="false" aria-selected="false">節慶活動</button></div></div>
+<div class="tg"><span class="tgl">運動與休閒</span><div class="pill"><button role="tab" data-t="spo" aria-pressed="false" aria-selected="false">運動場館</button></div></div>
+<div class="tg"><span class="tgl">地方商業</span><div class="pill"><button role="tab" data-t="sho" aria-pressed="false" aria-selected="false">商圈</button><button role="tab" data-t="mar" aria-pressed="false" aria-selected="false">市場改建</button></div></div>
+</div>
+
+<div class="tpanel" id="tp-edu" role="tabpanel"><p class="rank6" id="r6-edu"></p>
+<h3 class="th">教育局預算 101→116 年度增加 79%；116 年度比 115 年度增加 12.9%</h3>
+<p>教育局預算從 101 年度 483 億元，到 116 年度預算案 866 億元，增加 79%。109、110、112、113 年度都比前一年增加 5% 以上，116 年度比 115 年度增加 12.9%。同一段時間，新北的學生從 101 學年度 52.1 萬人減到 114 學年度 43.9 萬人（少 16%），主要是國中和高中職變少；老師人數增加 4%。</p>
+<div class="figs" id="efigs"></div>
+<div class="tleg" id="eleg1"></div>
+<svg class="chart" id="ech1" height="250" role="img" aria-label="教育局歷年預算長條圖"></svg>
+<p class="note">這裡是教育局單位預算（116 年度 866.47 億）；總覽「主要機關」是教育局主管合計（866.79 億），差 0.32 億。長條是預算數（101 年度為調整後，116 年度為預算案，其餘為法定預算）；橫線是決算，108 年度決算沒取得，115、116 年度還沒有決算。</p>
+<h3>同一時期的學生人數（萬人）</h3>
+<div class="tleg" id="eleg2"></div>
+<svg class="chart" id="ech2" height="210" role="img" aria-label="新北歷年學生人數堆疊長條圖，和上圖年度對齊"></svg>
+<div class="figs" id="esfigs"></div>
+<p class="note">和上面的預算圖用同一條年度軸。學生數用學年度（例如 113 學年度是 2024 年 8 月到 2025 年 7 月），預算用會計年度，兩者差半年。含新北境內公立、私立和國立學校的學生，教育局的錢主要給市立學校，所以「每位學生」只是粗略對照。115 學年度以後還沒公布；教師數只到 113 學年度。幼兒園的老師算的是全部教保服務人員。</p>
+<div class="cols">
+<div><h3>116 年度錢分到哪個學習階段（億元，括號是比 112 年度增減）</h3><div class="panel"><div class="rows" id="egrp"></div></div>
+<p class="note">這是「地方教育發展基金」的工作計畫，教育局大部分的錢撥進這個基金再分給學校。112 年度是用 113 年度預算書的「與上年差異」推算的。</p></div>
+<div><h3>116 年度九個業務計畫，錢用在什麼項目（億元）</h3><div class="panel"><div class="rows" id="eobj"></div></div>
+<p class="note">用人費用（老師、職員薪水等）占 67%；114 年度決算時占 72.6%。學前教育 108 億裡有 103 億是「補助捐助」類。不含軍訓和建築設備計畫。</p></div>
+</div>
+<h3>教育局四大塊，109–116 年度（億元）</h3>
+<div class="tw"><table id="etab"></table></div>
+<p class="note">「教育資源管理」大致就是撥給地方教育發展基金的錢。標 * 的 112、114 年度由下一年度預算書的「與上年差異」推算。小字是占教育局預算的比例。</p>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>國小最多：</b>116 年度 315 億，占基金三成六，其次是國中 131 億、高中職 119 億、幼兒園 108 億。</li>
+<li><b>營養午餐：</b>「體育及衛生教育（含營養午餐）」115 年度 19.24 億、116 年度 67.15 億，是 116 年度增加最多的一項。</li>
+<li><b>中央補助變少：</b>教育局「接受中央各部會補助」113 年度 204 億，116 年度降到 142 億；增加的錢都在撥給基金的「教育資源管理」，115 年度 484 億，116 年度 603 億。</li>
+<li><b>校舍工程下降：</b>校舍建設與設備 115 年度 56 億，116 年度 46 億。</li>
+<li><b>教育局以外：</b>體育局 116 年度預算案 24.65 億（115 年度 33.68 億），市立圖書館 12.10 億。</li>
+</ul>
+<div class="warn">細項只看得到 113 到 116 年度（112 年度是推算）。開放平台上的基金預算書「說明」欄是空的，看不到逐校金額和補助對象。116 年度是預算案，議會還沒三讀。特殊教育、行政管理有幾年因為科目重新歸類而跳動，不全是真的多花。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人教育局預算：新北排六都第 5。</p>
+<h3>每人教育局預算（元）</h3><div class="panel"><div class="rows" id="c6-edu-0"></div></div>
+<h3>每位公立國中小學生分到的教育局預算（萬元）</h3><div class="panel"><div class="rows" id="c6-edu-1"></div></div>
+<p class="note">教育局預算也包含高中職、幼兒園和行政，除以國中小學生只是粗略比較。台北市立高中多，每生金額會被拉高；台南高中職多為國立。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（新北市教育局機關歷年預算、地方教育發展基金用途別與工作計畫，取自市府預算書）；決算取自主計處「總決算歲出機關別決算總表」開放資料（如 <a href="https://data.gov.tw/dataset/178386">114 年度</a>、<a href="https://data.gov.tw/dataset/174905">113 年度</a>）。平台上的 110–114 年度決算欄約只有實際的一半，沒有採用。</p>
+</div>
+
+<div class="tpanel" id="tp-pre" role="tabpanel" hidden><p class="rank6" id="r6-pre"></p>
+<h3 class="th">0–2 歲托育相關預算 109 年度 32.1 億元、116 年度 71.1 億元；公托 86 家、130 家</h3>
+<p>社會局和公益彩券基金裡跟托育有關的預算，從 109 年度 32.1 億元增到 116 年度預算案 71.1 億元；最大塊是準公共化補助（116 年度 32.3 億）和未滿 2 歲育兒津貼（16.9 億）。2 到 6 歲的幼兒園錢編在教育局的地方教育發展基金「學前教育」，116 年度預算案 108.0 億元。同一時間，幼兒園的孩子從 109 學年度 8.9 萬人減到 114 學年度 8.1 萬人。</p>
+<div class="figs" id="prfigs"></div>
+<h3>0–2 歲托育相關預算（億元）</h3>
+<div class="tleg" id="prleg1"></div>
+<svg class="chart" id="prch1" height="230" role="img" aria-label="社會局托育相關預算堆疊長條圖"></svg>
+<h3>同一時期公共托育中心的名額（人）</h3>
+<svg class="chart" id="prch2" height="180" role="img" aria-label="公共托育中心名額，和上圖年度對齊"></svg>
+<p class="note">兩張圖年度對齊。109 到 115 年度用法定預算，116 年度是預算案。名額 109–111 年取自社會局統計年報，115 年是 2026 年 5 月社會局長說的 130 家、6,565 人；112–114 年沒找到同一口徑的數字。特殊境遇家庭的子女托育津貼沒有拆開，不算在內。</p>
+<h3>2–6 歲：學前教育預算（億元）</h3>
+<div class="tleg" id="prleg3"></div>
+<svg class="chart" id="prch3" height="220" role="img" aria-label="學前教育預算長條圖"></svg>
+<h3>同一時期幼兒園的孩子（人）</h3>
+<svg class="chart" id="prch4" height="180" role="img" aria-label="幼兒園幼生人數，和上圖年度對齊"></svg>
+<p class="note">學前教育是地方教育發展基金的工作計畫，111 年度才有這個基金，110 年度是 111 年度預算書的「上年預算數」，109 年度只有決算。113 年度是預算案。幼生數用學年度，含公私立，115 學年度以後還沒公布。</p>
+<div class="cols">
+<div><h3>公共托育中心家數與名額</h3><div class="panel"><div class="rows" id="prpub"></div></div>
+<p class="note">右邊是家數。另有私立托嬰中心 261 家、10,604 名額（2026 年開放資料），居家托育人員 5,494 位（2026-11）。</p></div>
+<div><h3>2026 年幼兒園核定名額，依類型（人）</h3><div class="panel"><div class="rows" id="prkg"></div></div>
+<p class="note">右邊是園數。取自第三方網站整理的教保資訊網資料（2026-12-05），沒有和官方表逐筆核對。準公共是市府簽約、家長付較低學費的私立園。</p></div>
+</div>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>準公共化：</b>補助托育準公共化服務暨托育管理，從 109 年度 7.8 億元增到 116 年度預算案 32.3 億元。</li>
+<li><b>育兒津貼 113 年度後下降：</b>未滿 2 歲育兒津貼 113 年度 29.4 億元，116 年度預算案 16.9 億元，原因這裡沒查。</li>
+<li><b>公私協力公托：</b>公私協力公托預算從 7.6 億元增到 14.0 億元；130 家公托裡有 55 家設在校園。</li>
+<li><b>幼兒園錢多是補助：</b>學前教育 108 億元裡有 103 億元是「補助捐助」類。</li>
+</ul>
+<div class="warn">109 年度以前社會局托育沒有明細。名額、家數混用統計年報、新聞和開放資料，口徑不完全相同。決算沒有採用歐噴平台的決算欄（大約只有實際的一半）。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">公共托育名額，每 100 名 114 年新生兒：新北排六都第 1。</p>
+<h3>公共托育名額，每 100 名 114 年新生兒（名）</h3><div class="panel"><div class="rows" id="c6-pre-0"></div></div>
+<p class="note">公共托育＝公設民營托嬰中心＋托育家園，114 年底核定名額。出生數取自戶政季刊，還待核對。</p>
+<h3>公立和非營利幼兒園就學人數（114 學年，人）</h3><div class="panel"><div class="rows" id="c6-pre-1"></div></div>
+<p class="note">只有人數，各市托育和學前的錢分散在社會局、教育基金、婦幼局，沒有能直接比的金額。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：社會局托育預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（社政業務 63111100201、公益彩券盈餘分配基金社會福利業務）；學前教育取自同平台地方教育發展基金「學前教育」計畫；公托名額取自<a href="https://www.sw.ntpc.gov.tw/uploaddowndoc?file=swdata5%2F202309041109360.pdf&amp;filedisplay=111%E5%B9%B4%E6%96%B0%E5%8C%97%E5%B8%82%E7%A4%BE%E6%9C%83%E4%BA%8B%E6%A5%AD%E7%B5%B1%E8%A8%88%E5%B9%B4%E5%A0%B1.pdf&amp;flag=doc">新北市社會事業統計年報</a>、<a href="https://n.yam.com/Article/20260514637182">蕃新聞 2026-05-14</a>、<a href="https://data.ntpc.gov.tw/datasets/B3FAF2AA-E96B-4F2F-B647-DA47DC094860">公共托育中心名冊</a>、<a href="https://data.ntpc.gov.tw/api/datasets/69cecdb0-7796-48df-84e5-99e4f1274245/csv/file">私立托嬰機構名冊</a>、<a href="https://www.cna.com.tw/news/aloc/202611220112.aspx">中央社 2026-11-22</a>；幼生數取自<a href="https://data.ntpc.gov.tw/api/datasets/fe0d240b-998e-4514-a908-3083fa4bbb23/csv/file">主計處境內幼兒園概況</a>與<a href="https://stats.moe.gov.tw/files/opendata/edu_B_1_4.csv">教育部統計處</a>；幼兒園類型取自 <a href="https://edu.joelin.cc/c/new-taipei-city/">edu.joelin.cc</a>。</p>
+</div>
+
+<div class="tpanel" id="tp-tra" role="tabpanel" hidden><p class="rank6" id="r6-tra"></p>
+<h3 class="th">交通四機關合計：105–114 年度 158 億到 253 億元，115 年度 436 億元，116 年度 383 億元</h3>
+<p>交通局、捷運工程局、養護工程處、新建工程處四個機關合計，105 到 114 年度在 158 億到 253 億之間；115 年度 436 億，116 年度預算案 383 億。增加主要在捷運工程局。</p>
+<div class="figs" id="tfigs"></div>
+<div class="tleg" id="tleg1"></div>
+<svg class="chart" id="tch1" height="260" role="img" aria-label="四個交通機關歷年預算堆疊長條圖"></svg>
+<p class="note">102–104 年度捷運的錢併在交通局。都是法定預算，116 年度是預算案。</p>
+<div class="cols">
+<div><h3>捷運各路線，116 年度預算案（億元，括號是 115 年度）</h3><div class="panel"><div class="rows" id="tmrt"></div></div>
+<p class="note">捷運局「非營業特種基金」各路線，只算中央加市款，不含基金自有款和他市分攤。116 年度合計 163.76 億，其中中央補助 119.49 億。環狀線北環南環 116 年度在基金裡是 0，但捷運局另有 44.31 億中央補助轉撥台北市辦理。</p></div>
+<div><h3>交通局 115 年度主要補貼（億元）</h3><div class="panel"><div class="rows" id="tsub"></div></div>
+<p class="note">交通局最大宗是補貼，不是工程：公車票價價差補貼加通勤月票，115 年度合計超過 60 億。通勤月票有一筆 13.82 億是補 114 年度的差額。</p></div>
+</div>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>捷運：</b>116 年度錢最多的是萬大中和樹林線二期 50.63 億、基隆捷運 50.60 億、三鶯線 30 億、汐止東湖線 28.77 億。</li>
+<li><b>公車和月票：</b>交通局「大眾運輸業管理」109 年度 28.45 億，115 年度 70.53 億。</li>
+<li><b>道路：</b>養護工程處 116 年度養護工程計畫 40.85 億，路面養護 12.27 億最多；新建工程處的新建工程計畫 115 年度 34.91 億，其中國道 3 號金城交流道引道用地 26.23 億，116 年度降到 10.00 億。</li>
+</ul>
+<div class="warn">交通局 116 年度明細平台上還沒有。各數字由開放平台的預算書資料讀出，沒有逐筆對照原始預算書 PDF。淡水河北側沿河平面道路 115 年度金額，115 年度預算書記 1.88 億，116 年度預算書的上年度欄記 5.73 億，兩者不一致。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人交通加捷運預算：新北排六都第 3。</p>
+<h3>每人交通加捷運預算（元）</h3><div class="panel"><div class="rows" id="c6-tra-0"></div></div>
+<p class="note">捷運工程局的預算跟著工程進度起伏，某一年高不代表每年都高。台北交通局含公共運輸處約 65 億，多是公車補貼。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（新北市交通局、捷運工程局、養護工程處、新建工程處機關預算與工作計畫，102–116 年度）。</p>
+</div>
+
+<div class="tpanel" id="tp-san" role="tabpanel" hidden><p class="rank6" id="r6-san"></p>
+<h3 class="th">環保局預算 112 年度 93.75 億元、116 年度 126.06 億元；最大兩項是清潔隊人事和焚化廠相關支出</h3>
+<p>新北約有 5,500 名清潔人員、2,200 輛清運車，服務約 405 萬人。環保局預算從 112 年度 93.75 億元升到 116 年度預算案 126.06 億元；每位清潔人員服務的人口，6 年來大致在 730 到 820 人之間。</p>
+<div class="figs" id="sfigs"></div>
+<h3>環保局歷年預算（億元）</h3>
+<div class="tleg" id="sleg1"></div>
+<svg class="chart" id="sch1" height="260" role="img" aria-label="環保局歷年預算堆疊長條圖"></svg>
+<p class="note">100 年度為調整後，116 年度為預算案，其餘為法定預算；橫線是主計處決算，108 年度沒有，115、116 年度還沒有決算。107 年度起科目改了：之前清潔隊人事和清運費用合在一起，之後清潔隊人事併入「一般行政」（也含局本部職員），清運另列，所以 106 和 107 年度不能直接接起來比。</p>
+<div class="cols">
+<div><h3>116 年度預算案幾筆大的（億元）</h3><div class="panel"><div class="rows" id="sbig"></div></div>
+<p class="note">售電轉付是三座焚化廠賣電收入的轉付：八里 5.24 億、樹林 3.85 億、新店 2.40 億元。增購汰換清潔車輛 114 年度只編 0.8 億元。</p></div>
+<div><h3>人力與工作量</h3><div class="tw"><table id="stab"></table></div>
+<p class="note">清潔人員是統計年報每年下半年的人數，含垃圾清運、資源回收、其他清潔工作和焚化掩埋場人員。垃圾、回收、廚餘單位是萬公噸。</p></div>
+</div>
+<h3>各區一輛清運車服務多少人（113 年下半年）</h3>
+<div class="panel"><div class="rows" id="sdist"></div></div>
+<p class="note">各區清潔隊人數沒有公開資料，先用各區清運車輛看分布。平溪一輛車服務 162 人，新莊一輛車服務 2,732 人，差約 17 倍；偏遠區面積大、路線長。</p>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>人事是主體：</b>預算書寫的清潔隊人員維持費，114 年度 50.62 億元（含加班費 3.63 億），116 年度 58.03 億元。用預算員額平均，每人每年約 92 萬元到 102 萬元，含獎金、加班費、保險和退休儲金。</li>
+<li><b>焚化掩埋：</b>113 年度從 20.9 億元增到 28.8 億元。增加最多的是三座焚化廠賣電收入轉付操作廠商：當年轉付 9.35 億增到 14.52 億元，另補付 111 年度 1.24 億元，合計約 +6.4 億；撥一般廢棄物清除處理基金 4.91 億增到 7.14 億元（+2.2 億）。116 年度售電轉付 11.49 億、撥基金 10.57 億元。</li>
+<li><b>人力：</b>清潔人員 109 年 4,937 人，113 年 5,511 人。預算員額從 113 年度 5,526 人增到 116 年度案 5,675 人；市府 2026 年 2 月說四年內新增 227 名清潔隊員、增購 88 輛車。</li>
+<li><b>回收變多、廚餘變少：</b>資源回收量 6 年增加約 56%，廚餘逐年減少。113 年回收量裡清潔隊自己收的約占 13%。</li>
+<li><b>留人：</b>聯合報報導，113–114 年台北市新進清潔隊員有 35 人原本在新北環保局。</li>
+</ul>
+<div class="warn">清潔人員不全是跟車收垃圾的隊員；預算員額的「技工」也不完全等於清潔隊員。113 年的 5,511 人取自統計年報續表，期別是推斷的。清運車輛含垃圾車、回收車、掃街車、清溝車和水肥車。111 年一般垃圾 92.4 萬公噸明顯偏高，是環境部資料原值，原因沒查到。每位人員服務人口用戶籍人口。其他直轄市沒有同口徑的清潔人員數，所以沒做人力的四都比較。數字從 PDF 擷取，沒有逐格核對原表。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人環保局預算：新北排六都第 3。</p>
+<h3>每人環保局預算（元）</h3><div class="panel"><div class="rows" id="c6-san-0"></div></div>
+<h3>每公噸一般垃圾分到的環保局預算（元）</h3><div class="panel"><div class="rows" id="c6-san-1"></div></div>
+<p class="note">環保局預算也包含污染管制、焚化廠等，不全是清潔隊；台北、高雄、桃園還含所屬焚化或環境管理機關。</p>
+<h3>每輛垃圾回收清除車服務的人口（人）</h3><div class="panel"><div class="rows" id="c6-san-2"></div></div>
+<p class="note">清潔人員沒有六都同口徑的數字：新北 5,605 人、台北 6,529 人、桃園 3,056 人，期別不同，所以沒畫。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：環保局歷年工作計畫取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>；決算取自主計處「新北市總決算歲出機關別決算總表」開放資料；員額、人員維持費和細項取自環保局 <a href="https://www.epd.ntpc.gov.tw/media/Data/%28%E7%92%B0%E4%BF%9D%E5%B1%80%29116%E5%B9%B4%E5%BA%A6%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97%20.pdf">116 年度單位預算</a>與 <a href="https://www.epd.ntpc.gov.tw/UserFiles/files/114%E5%B9%B4%E7%92%B0%E4%BF%9D%E5%B1%80%E4%B8%BB%E7%AE%A1%E9%A0%90%E7%AE%97%E6%9B%B8%28%E6%A6%82%E7%AE%97%E6%A1%88%29.pdf">114 年度主管預算書</a>；人力與車輛取自環保局 <a href="https://www.epd.ntpc.gov.tw/UploadFile/Infofreedom/20240722094851003129.pdf">112 年</a>、<a href="https://www.epd.ntpc.gov.tw/UploadFile/Infofreedom/20250730155608200420.pdf">113 年</a>統計年報；回收來源比例取自 <a href="https://www.epd.ntpc.gov.tw/UploadFile/Infofreedom/20250807102211011828.pdf">114 年統計分析彙編</a>；垃圾、回收、廚餘量取自環境部<a href="https://data.gov.tw/dataset/89022">一般廢棄物清理資料</a>；人口為內政部戶政司年底戶籍人口；新聞見聯合報 <a href="https://udn.com/news/story/7323/9346337">2026-02-26</a>、<a href="https://udn.com/news/story/7266/9325260">2026-02-21</a>。</p>
+</div>
+
+<div class="tpanel" id="tp-hea" role="tabpanel" hidden><p class="rank6" id="r6-hea"></p>
+<h3 class="th">衛生局加長照處 116 年度 150.8 億元，其中長照約 120.5 億元</h3>
+<p>衛生局加高齡長期照顧處，從 107 年度 18.0 億元到 116 年度預算案 150.8 億元；其中長照約 120.5 億，衛生局其他業務約 30.3 億。衛生所和市立聯合醫院不在總預算的機關裡，而是「新北市醫療作業基金」的分預算，主要靠醫療收入運作，市府只補公共衛生工作的費用。</p>
+<div class="figs" id="hfigs"></div>
+<h3>衛生局與長照處歷年預算（億元）</h3>
+<div class="tleg" id="hleg1"></div>
+<svg class="chart" id="hch1" height="260" role="img" aria-label="衛生局與長照處歷年預算堆疊長條圖"></svg>
+<p class="note">100 年度為調整後，116 年度為預算案，其餘為法定預算；橫線是決算，108 年度沒有，115、116 年度還沒有決算。112 年度以前沒有分項，看不出長照占多少。115 年度起長照移到高齡長期照顧處，衛生局另留前一年度的長照給付尾款（115 年度 9.9 億、116 年度 4.1 億），這裡算進長照。</p>
+<div class="cols">
+<div><h3>衛生業務各類，116 年度預算案（億元，括號是 113 年度）</h3><div class="panel"><div class="rows" id="hcat"></div></div>
+<p class="note">不含長照。扣掉長照，衛生業務從 113 年度 17.2 億長到 116 年度 23.3 億；公共衛生及預防保健多半是補助各區衛生所。113 年度取自 114 年度預算書的上年度欄。</p></div>
+<div><h3>24 所衛生所編制員額（人）</h3><div class="panel"><div class="rows" id="hcen"></div></div>
+<p class="note">111 年 10 月核定，24 所共 419 個名額，缺永和、土城、坪林、雙溪、貢寮五所的編制表。每所 1 名醫師（烏來 3 名），其餘大多是護理和醫事人員。</p></div>
+</div>
+<h3>市立聯合醫院收支</h3>
+<div class="tw"><table id="htab"></table></div>
+<p class="note">聯醫是醫療作業基金的分預算，每年都有賸餘，公庫撥款是 0；市府每年補 1.32 億元讓聯醫做公共衛生工作。105–107 年度沒找到。110–111 年度門診增加、住院人日下降，時間和疫情的疫苗、篩檢與專責病房重疊，這是推測。</p>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>長照移撥：</b>113 年度 76.9 億、114 年度 96.0 億都編在衛生局，九成八是長照 2.0 服務給付。高齡長期照顧處 115 年 1 月 1 日成立，編制 68 人，115 年度法定 106.0 億、116 年度預算案 116.4 億。</li>
+<li><b>108 年度：</b>衛生局主管從 17.99 億增到 50.43 億元。108 年度總預算案總說明列出兩項：長照十年 2.0 計畫從社會局移入 24.79 億元、衛福部新增長照 2.0 補助 6.55 億元，合計 31.34 億，占增加數九成以上。</li>
+<li><b>衛生所經費：</b>衛生局補助各區衛生所公衛人事及業務費，116 年度預算案 5.67 億；衛生所合計收入約 7.4 億到 9.6 億，所以補助約占五成多。抽看新莊區衛生所 115 年度：收入 5,102 萬，政府補助 3,437 萬，員額 33 人。</li>
+<li><b>聯醫約用人力：</b>正式員額 341 人，113 年底實際 299 人。115 年度預算案編約用護理 333 人、約用醫師 34 人，113 年底實際約用護理 269 人、約用醫師 16 人。</li>
+<li><b>116 年度的硬體：</b>聯醫第三醫療大樓擴建 4,272 萬（115 年度只有 50 萬）、瑞芳區衛生所新建 3,346 萬、三重區衛生所室內裝修 1,370 萬。</li>
+</ul>
+<div class="warn">29 本衛生所分預算只讀了新莊一本，衛生所合計是用醫療作業基金合併數減聯醫推算。實際人數只有聯醫 113 年底一筆，衛生局和衛生所的現有人數沒查到。衛生局 100–103 年度決算取自歐噴平台，108 年度決算缺。數字多從 PDF 擷取，沒有逐格核對原表。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人衛生局預算：新北排六都第 4。</p>
+<h3>每人衛生局預算（元）</h3><div class="panel"><div class="rows" id="c6-hea-0"></div></div>
+<p class="note">新北含高齡長照處；桃園長照放在社會局，所以衛生局看起來小。</p>
+<h3>每位 65 歲以上市民的長照經費（元）</h3><div class="panel"><div class="rows" id="c6-hea-1"></div></div>
+<p class="note">長照經費含中央補助併列。各市放在不同機關：新北在高齡長照處、桃園在社會局。高雄是新聞說法。</p>
+<h3>長照 2.0 涵蓋率（114 年，%）</h3><div class="panel"><div class="rows" id="c6-hea-2"></div></div>
+<p class="note">衛福部算法，服務使用人數除以推估需要長照的人數，所以可能超過 100%。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：衛生局與長照處歷年預算、衛生業務分類取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>；決算取自主計處「新北市總決算歲出機關別決算總表」開放資料。聯醫：<a href="https://www.ntch.ntpc.gov.tw/userfiles/2180700/files/03-%E8%81%AF%E9%86%AB-115%E5%B9%B4%E9%A0%90%E7%AE%97%E6%A1%88.pdf">115 年度預算案</a>、<a href="https://www.ntch.ntpc.gov.tw/userfiles/2180700/files/03_%E8%81%AF%E9%86%AB-113%E5%B9%B4%E5%BA%A6%E6%B1%BA%E7%AE%97%E6%9B%B8.pdf">113 年度決算</a>、<a href="https://www.ntch.ntpc.gov.tw/userfiles/2180700/files/113%E9%A0%90%E7%AE%97-%E8%81%AF%E9%86%AB_%E8%A1%9B%E7%94%9F%E5%B1%80_1130329.pdf">113 年度法定預算</a>、<a href="https://www.ntch.ntpc.gov.tw/userfiles/2180700/files/112%E9%A0%90%E7%AE%97%E5%85%A8_merged.pdf">112 年度預算</a>、<a href="https://www.ntch.ntpc.gov.tw/userfiles/2180700/files/104%E6%B3%95%E5%AE%9A%E6%B1%BA%E7%AE%97.pdf">104 年度決算</a>。醫療作業基金合併數：主計處作業基金收支餘絀綜計表（<a href="https://data.gov.tw/dataset/175258">115</a>、<a href="https://data.gov.tw/dataset/171295">114</a>、<a href="https://data.gov.tw/dataset/135107">110</a>、<a href="https://data.gov.tw/dataset/125546">104 案</a>）。<a href="https://xinzhuang.health.ntpc.gov.tw/archive/article/7/MTE15bm05bqm5paw5YyX5biC5paw6I6K5Y2A6Yar55mC5L2c5qWt5Z_66YeR6aCQ566XLjM4MjAxNDY3OQ==.pdf">新莊區衛生所 115 年度預算</a>；<a href="https://www.personnel.ntpc.gov.tw/userfiles/1190200/files/17-2_1111001%E7%94%9F%E6%95%88.pdf">衛生所編制表</a>；<a href="https://www.personnel.ntpc.gov.tw/userfiles/9530212/files/%E9%AB%98%E9%BD%A1%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7%E8%99%95%E5%82%99%E6%9F%A5%E5%87%BD%E3%80%81%E7%B5%84%E7%B9%94%E8%A6%8F%E7%A8%8B%E5%8F%8A%E7%B7%A8%E5%88%B6%E8%A1%A8.pdf">高齡長期照顧處編制表</a>、<a href="https://udn.com/news/story/7323/9241614">聯合報 2026-01-03</a>。</p>
+</div>
+
+<div class="tpanel" id="tp-pol" role="tabpanel" hidden><p class="rank6" id="r6-pol"></p>
+<h3 class="th">101→116 年度消防局預算增加 78%、警察局增加 34%；警察實際人數 104 年 7,469 人、114 年 7,499 人</h3>
+<p>警察局預算從 101 年度 114.2 億元到 116 年度預算案 153.3 億元，112 年度起每年多 4 到 9 億元。消防局從 34.1 億元到 60.6 億元，112 到 115 年度增加 45%。人力：警察實際人數 104 年 7,469 人、114 年 7,499 人，每位警察服務約 537 人，六都最多；消防員從 101 年 2,087 人增到 112 年 2,425 人。</p>
+<div class="figs" id="pfigs"></div>
+<h3>警察局歷年預算（億元）</h3>
+<div class="tleg" id="pleg1"></div>
+<svg class="chart" id="pch1" height="220" role="img" aria-label="警察局歷年預算長條圖"></svg>
+<h3>同一時期的警察人數（人）</h3>
+<div class="tleg" id="pleg2"></div>
+<svg class="chart" id="pch2" height="200" role="img" aria-label="警察現有人數長條圖，和上圖年度對齊"></svg>
+<p class="note">兩張圖年度對齊。人數是年底現有警察，橫線是編制員額（組織規程訂的上限，約 11,070 人）；預算員額 104–113 年度 7,897 人、114 年度起 8,049 人（主計處員工總表；警察局統計室把 113 年也記為 8,049 人），兩者都含警察局職員。101–103 年和 115 年以後的現有人數沒找到。</p>
+<h3>消防局歷年預算（億元）</h3>
+<div class="tleg" id="pleg3"></div>
+<svg class="chart" id="pch3" height="220" role="img" aria-label="消防局歷年預算長條圖"></svg>
+<h3>同一時期的消防人員（人）</h3>
+<div class="tleg" id="pleg4"></div>
+<svg class="chart" id="pch4" height="200" role="img" aria-label="消防現有人數長條圖，和上圖年度對齊"></svg>
+<p class="note">人數是現有消防人員，橫線是預算員額（101 年度 2,153 人到 112 年度 2,663 人；編制 3,500 人）。113 年以後的人數沒找到。市府已核定 111–117 年新增 533 名，消防署目標是每人服務 1,300 人，新北 112 年約 1,670 人。</p>
+<div class="cols">
+<div><h3>超勤加班費（億元）</h3><div class="panel"><div class="rows" id="pot"></div></div>
+<p class="note">只算預算書裡的「超勤」項目，不含其他加班費。警察 110–114 年度沒逐筆加總。消防局 114 年度總說明只寫人事費增加 4.71 億，沒寫原因。</p></div>
+<div><h3>工作量</h3><div class="panel"><div class="rows" id="pwork"></div></div>
+<p class="note">取自警察局 114 年警政統計與消防局 112 年度性別圖像。全般刑案 113→114 年約增加一倍，原因沒查，可能和統計口徑有關。</p></div>
+</div>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>人事費占比：</b>警察局 116 年度業務計畫裡「所屬分局大隊」的一般行政 124.06 億元，約占八成；消防局一般行政 44.18 億元，約占七成三。</li>
+<li><b>警察缺額：</b>現有警力是編制的 68%。警察局統計室指出，員額基準 2003 年訂定後沒有修改；同期戶籍人口年增 0.21%，警力年增 0.11%。</li>
+<li><b>消防人事與廳舍：</b>112 到 115 年度增加的錢，人事費（一般行政）和建築設備同時增加，消防局 116 年度建築及設備 10.55 億元。</li>
+<li><b>執行率：</b>104–114 年度（缺 108）警察局每年花掉預算的 95–99%，消防局 96–100%。</li>
+</ul>
+<div class="warn">預算員額不是現有人數。服務人口用戶籍人口算，115、116 年用 115 年 11 月人口。工作計畫和人數多由網頁與 PDF 擷取，沒有逐格核對原表；113、115 年度部分工作計畫是推算。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人警察局預算：新北排六都第 6。</p>
+<h3>每人警察局預算（元）</h3><div class="panel"><div class="rows" id="c6-pol-0"></div></div>
+<h3>每位現有警察服務的人口（人）</h3><div class="panel"><div class="rows" id="c6-pol-1"></div></div>
+<p class="note">越長代表每位警察要服務的人越多。現有警力是 113 年的數字。</p>
+<h3>每人消防局預算（元）</h3><div class="panel"><div class="rows" id="c6-pol-2"></div></div>
+<h3>每位消防人員服務的人口（人）</h3><div class="panel"><div class="rows" id="c6-pol-3"></div></div>
+<p class="note">114 年消防編制內正式人員，看不出是否包含職員。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（<a href="https://budget.openfun.app/api/agency/%E6%96%B0%E5%8C%97%E5%B8%82/15150">警察局</a>、<a href="https://budget.openfun.app/api/agency/%E6%96%B0%E5%8C%97%E5%B8%82/05050">消防局</a>）；決算取自主計處「新北市總決算歲出機關別決算總表」開放資料；警察局 <a href="https://www.police.ntpc.gov.tw/dl-43476-3aa8baae-7c89-4f62-a4ca-6e97b1fe593c.html">116 年度</a>、<a href="https://www.police.ntpc.gov.tw/dl-40543-88cfe35a-586a-4c99-bb19-0a76a249a6c9.html">115 年度單位預算</a>；消防局 <a href="https://www.fire.ntpc.gov.tw/upload/1/doc/1186/109%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%E6%9B%B8.pdf">109 年度</a>、<a href="https://www.fire.ntpc.gov.tw/upload/1/doc/1194/112%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97.pdf">112 年度法定預算書</a>；人力取自警察局統計室<a href="https://www.police.ntpc.gov.tw/dl-37832-78ee614b-b46b-4a8b-a90b-1830666fe4bd.html">〈從制度基準到警力落差〉</a>、<a href="https://www.police.ntpc.gov.tw/dl-42518-af42f8af-6495-449f-a691-cd136dfc989e.html">警察局 114 年警政統計</a>、<a href="https://www.fire.ntpc.gov.tw/upload/1/doc/1087/110%E5%B9%B4%E7%B5%B1%E8%A8%88%E5%B9%B4%E5%A0%B1.pdf">消防局 110 年統計年報</a>與 112 年度消防性別圖像；新聞：<a href="https://www.storm.mg/article/4967740">風傳媒</a>、<a href="https://www.cna.com.tw/news/aloc/202409270186.aspx">中央社 2024-09-27</a>、<a href="https://newtalk.tw/news/view/2026-04-22/1031272">新頭殼 2026-04-22</a>。</p>
+</div>
+
+<div class="tpanel" id="tp-rod" role="tabpanel" hidden><p class="rank6" id="r6-rod"></p>
+<h3 class="th">養護工程處歲出 101 年度 17.0 億元、116 年度 43.8 億元；職員預算員額 105 年度 153 人、116 年度 158 人</h3>
+<p>養護工程處歲出從 101 年度 17.0 億元到 116 年度預算案 43.8 億元，115 年度最高 47.6 億元。各年度的差異主要來自中央競爭型的「提升道路品質計畫」，有些年 12 到 15 億、有些年 1 億多。116 年度路面養護改善編 12.3 億元，是 109 年度的兩倍。人力：預算員額職員 105 年度 153 人、116 年度 158 人。</p>
+<div class="figs" id="rfigs"></div>
+<h3>養護工程處歷年歲出（億元）</h3>
+<svg class="chart" id="rch1" height="220" role="img" aria-label="養護工程處歷年歲出長條圖"></svg>
+<h3>同一時期養護處的職員預算員額（人）</h3>
+<svg class="chart" id="rch2" height="170" role="img" aria-label="養護工程處職員人數，和上圖年度對齊"></svg>
+<p class="note">兩張圖年度對齊。116 年度為預算案，其餘為法定預算。員額取自主計處總預算參考表的員工總表，只讀到部分年度；另有技工工友 2 到 4 人，不含約聘僱和臨時人員。</p>
+<h3>道路業務的錢花在哪，109–116 年度（億元）</h3>
+<div class="tleg" id="rleg3"></div>
+<svg class="chart" id="rch3" height="250" role="img" aria-label="養護處交通工程及管理業務分類堆疊長條圖"></svg>
+<p class="note">工作計畫「交通工程及管理業務」逐項分類。108 年度以前平台沒有明細。委託公所辦理的道路拓寬一筆編列，不分區。</p>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>路面、橋梁：</b>路面養護從 114 年度 7.9 億元增到 115 年度 11.8 億元，橋梁養護與耐震從 3.6 億元增到 6.9 億元。</li>
+<li><b>人行環境：</b>人行安全、騎樓整平、校園通學區改善，114 年度 1.9 億元、115 年度 4.3 億元。</li>
+<li><b>中央補助：</b>提升道路品質計畫 109 年度 12.3 億元、111 年度 15.4 億元，116 年度預算案是 0。</li>
+<li><b>路燈換節能燈：</b>109–119 年總經費 35.59 億元分年編，近幾年每年約 4.1 億元。</li>
+</ul>
+<div class="warn">決算只到工務局主管層級，看不出養護處自己花了多少。區公所自己做的道路工程藏在各區區政業務裡，沒有拆出來。道路坑洞陳情件數和路燈總盞數沒找到近年官方數字。數字取自歐噴平台，沒有逐筆對照預算書 PDF。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人道路養護與新建機關預算：新北排六都第 5。</p>
+<h3>每人道路養護與新建機關預算（元）</h3><div class="panel"><div class="rows" id="c6-rod-0"></div></div>
+<p class="note">新北是養工處加新工處；台北含公園路燈處；台南只有工務局。各市機關分工不同，總額只能大概比。</p>
+<h3>每人路面刨鋪預算（元）</h3><div class="panel"><div class="rows" id="c6-rod-1"></div></div>
+<p class="note">挑出各市「路面刨除加封、道路改善」這類可比的項目。都不含區公所的道路經費；桃園走道路基金。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（<a href="https://budget.openfun.app/api/agency/%E6%96%B0%E5%8C%97%E5%B8%82/14143">養護工程處歷年總額</a>、工作計畫 58141430301 各年度明細）；員額與 116 年度歲入取自新北市主計處總預算參考表（員工總表、各機關歲入來源別科目分析總表）。</p>
+</div>
+
+<div class="tpanel" id="tp-mar" role="tabpanel" hidden><p class="rank6" id="r6-mar"></p>
+<h3 class="th">市場處預算 103 年度 1.9 億元、116 年度 7.2 億元，其中市場設施工程 5.3 億元</h3>
+<p>市場處預算 103 年度 1.9 億元，115 年度 6.5 億元、116 年度預算案 7.2 億元，其中市場設施工程 116 年度 5.3 億元。正在進行的大案是淡水竹圍（與警察局合建，總經費 7.4 億）、金山第一（5.7 億）、萬里（3.5 億）和汐止中正（3.0 億）。2018 年市場處統計 38 處自營市場和攤販集中場共 3,435 個攤位，改建後的攤位數大多沒找到資料。</p>
+<div class="figs" id="mafigs"></div>
+<h3>市場處歷年預算（億元）</h3>
+<div class="tleg" id="maleg1"></div>
+<svg class="chart" id="mach1" height="220" role="img" aria-label="市場處歷年預算堆疊長條圖"></svg>
+<p class="note">116 年度為預算案，其餘為法定預算。「市場設施工程」只有 109、112–116 年度能從預算書拆出來，其他年度只有總額。</p>
+<h3>改建案的總經費和原本的攤位數</h3>
+<div class="panel"><div class="rows" id="maproj"></div></div>
+<p class="note">金額是各案總經費（億元），右邊是 2018 年的攤位數。新建築多半還放了長者空間、停車場或警察局，不能直接除出「每攤多少錢」。竹圍是新市場，原本沒有攤位資料。</p>
+<h3>各案進度</h3>
+<div class="tw"><table id="matab"></table></div>
+<h3>2018 年攤位最多的市場（攤）</h3>
+<div class="panel"><div class="rows" id="mastall"></div></div>
+<p class="note">市場處 2018 年研究〈新北市公有市場發展定位及對策〉列的 38 處，資料更新到 107 年 9 月。</p>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>耐震與改建：</b>林口、汐止中正都是因為耐震不足拆除重建；107 年另有多處耐震補強 2.3 億元，中央補助 1.4 億元。</li>
+<li><b>經費來源：</b>竹圍、金山、萬里三案中央補助都是 0，錢來自市款和平均地權基金。</li>
+<li><b>先蓋中繼市場：</b>金山中繼市場 0.81 億元，2026 年 3 月啟用，攤商先搬過去，舊市場再拆。</li>
+<li><b>民間投資案：</b>板橋黃石、新莊興化是民間投資或委託案，市府預算每年約 200 萬元的履約管理費，工程款不在市府預算。</li>
+</ul>
+<div class="warn">攤位數是 2018 年的舊數字。預算書裡的總經費和當年度行項有時對不上（例如竹圍 116 年度行項 1.38 億、說明寫 1.58 億），這裡用各案說明的總經費。110、111 年度細項取自施政計畫，不是預算書。決算沒有採用。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人市場改建、整建、修繕預算：新北排六都第 1。</p>
+<h3>每人市場改建、整建、修繕預算（元）</h3><div class="panel"><div class="rows" id="c6-mar-0"></div></div>
+<p class="note">台北市場發展基金的資本支出沒讀到，可能低估；台南只有計畫總額。</p>
+<h3>平均每處公有市場分到（萬元）</h3><div class="panel"><div class="rows" id="c6-mar-1"></div></div>
+<p class="note">新北的家數是 2018 年市場處統計的自營市場，台中是 2022 年。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：市場處單位預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（市場處，工作計畫「市場管理及輔導」）；110、111 年度細項取自新北市施政計畫；攤位數取自市場處 2018 年〈新北市公有市場發展定位及對策〉研究報告；進度取自新北市施政成果網「新北市場翻新再現」與聯合報、自由時報、中央社、中時、工商時報、新頭殼報導。</p>
+</div>
+
+<div class="tpanel" id="tp-spo" role="tabpanel" hidden><p class="rank6" id="r6-spo"></p>
+<h3 class="th">體育局預算 115 年度 33.7 億元，100–116 年度最高；第二批運動中心興建中</h3>
+<p>體育處預算 103 年度 22.6 億元，那幾年在蓋第一批 11 座國民運動中心和運動公園（99–107 年度合計 65.0 億元），107 年度 5.5 億元。113 年度升格體育局，115 年度 33.7 億元，其中板橋第二運動中心 115 年度 6.4 億元；116 年度預算案 24.7 億元。16 座國民運動中心都委外經營，市府收的是權利金和租金，114 年合計 1,034 萬人次進場。</p>
+<div class="figs" id="spfigs"></div>
+<h3>體育處／體育局歷年預算（億元）</h3>
+<div class="tleg" id="spleg1"></div>
+<svg class="chart" id="spch1" height="220" role="img" aria-label="體育局歷年預算長條圖"></svg>
+<p class="note">100 年度為調整後預算，101–115 年度為法定預算，116 年度為預算案。決算只找到 100–104、113–114 年度。113 年度起體育處升格為體育局。</p>
+<h3>同一段時間進場的人次（萬人次）</h3>
+<div class="tleg" id="spleg2"></div>
+<svg class="chart" id="spch2" height="160" role="img" aria-label="運動中心與運動園區使用人次"></svg>
+<p class="note">使用人次取自體育局統計年報，目前只整理到 113、114 年。運動園區含 5 大運動園區、2 座體育館和 2 座水上運動中心，不含河濱公園。</p>
+<h3>各運動中心付給市府的權利金和 114 年使用人次</h3>
+<div class="panel"><div class="rows" id="spctr"></div></div>
+<p class="note">金額是 115 年度預算書列的權利金（萬元，不含土地租金和 3% 公益、1% 菁英回饋）；右邊是 114 年使用人次和跟 113 年比的變化。鶯歌的權利金併在三峽。板橋 114 年只開 212 天、淡水 243 天、三峽 282 天，人次因此掉很多。</p>
+<h3>運動園區和體育館 114 年使用人次（萬人次）</h3>
+<div class="panel"><div class="rows" id="sppark"></div></div>
+<h3>正在蓋或規劃中的場館</h3>
+<div class="panel"><div class="rows" id="spnew"></div></div>
+<p class="note">金額是總經費（億元）。蘆洲第二在湧蓮寺慈善公益大樓裡，17.0 億元是整棟大樓。中和第二由企業蓋好後捐給市府，預估每年 50 萬人次。三重第二、新店第二還在選址，沒有經費數字。</p>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>興建經費：</b>第一批 11 座在 102–104 年度花最多，第二批（板橋、蘆洲、新莊、中和等）從 112 年度開始，所以預算曲線有兩個高峰。</li>
+<li><b>經營交給民間：</b>16 座都委外，市府每年收權利金；115 年度各中心權利金合計約 0.56 億元，全體育局權利金 1.04 億元。新莊、泰山、板橋的權利金有一半撥給停車管理基金。</li>
+<li><b>各中心人次：</b>新店 114 年 162 萬人次最多，鶯歌不到 10 萬。換算成區人口，泰山區每人一年去 7.9 次，板橋（只開 212 天）不到 1 次。</li>
+<li><b>115 年停館整修：</b>汐止（115 年 10 月）、新莊（11 月）、永和（12 月）陸續停館做 ROT 整修。</li>
+</ul>
+<div class="warn">數字是從預算書和統計年報 PDF 讀出來的，沒有逐格對照原表。體育局歲入 114 年度 9.25 億元、115 年度 8.95 億元，主要是上級政府補助收入（113 年度決算 3.06 億、114 年度 7.30 億、115 年度 6.93 億元），預算書沒寫是哪些計畫；權利金等財產收入每年約 1.0–1.4 億元。歲入沒有畫進圖。各館啟用年份沒有逐館查證，所以沒列。河濱運動場地沒有歷年人次。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人體育局預算：新北排六都第 4。</p>
+<h3>每人體育局預算（元）</h3><div class="panel"><div class="rows" id="c6-spo-0"></div></div>
+<h3>每座營運中國民運動中心服務的人口（萬人）</h3><div class="panel"><div class="rows" id="c6-spo-1"></div></div>
+<p class="note">家數沒有官方比較表：新北用市長 2025 年 5 月的說法（18 座，遠見 2026 記 16 座）；台中另有 4 座兒童運動中心；高雄市府說 15 座。</p>
+<h3>每人場館興建預算（元）</h3><div class="panel"><div class="rows" id="c6-spo-2"></div></div>
+<p class="note">台中、台南的興建費沒有明細。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：預算取自體育局<a href="https://www.t-sports.ntpc.gov.tw/home.jsp?id=cb527a7724a38d92">預算書</a>與歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（體育處、體育局）；使用人次取自體育局<a href="https://www.t-sports.ntpc.gov.tw/home.jsp?id=b1f069174541f122">統計年報</a> 113、114 年；興建進度取自工商時報、經濟日報、自由時報、聯合報報導。人口取自新北市民政局。</p>
+</div>
+
+<div class="tpanel" id="tp-mus" role="tabpanel" hidden><p class="rank6" id="r6-mus"></p>
+<h3 class="th">四間市立博物館每年 4 到 6 億元；美術館興建 26 億元</h3>
+<p>鶯歌陶瓷、十三行、黃金、淡水古蹟四間博物館，99 到 113 年度每年實際花 3.7 億到 6.3 億。115 年度法定 6.11 億，比 114 年度多 18%；116 年度預算案 6.22 億，約占文化局主管預算 30.37 億的兩成。</p>
+<div class="figs" id="mfigs"></div>
+<div class="tleg" id="mleg1"></div>
+<svg class="chart" id="mch1" height="250" role="img" aria-label="四館歷年預算堆疊長條圖"></svg>
+<p class="note">長條是預算數（99–113 年度為調整後，含追加；114、115 年度法定；116 年度預算案）；橫線是四館決算合計，114 年度起只有黃金博物館有決算，所以沒畫。108 年度特別高（預算數淡水古蹟 2.68 億、十三行 1.46 億），原因還沒查。</p>
+<h3>錢用在哪裡：113 年度決算到 116 年度預算案（萬元）</h3>
+<div class="tw"><table id="mtab"></table></div>
+<p class="note">四館合起來看，113 年度決算到 116 年度預算案，「文教活動」（展覽、教育推廣）增加 45%，「一般行政」（人事為主）增加 19%。</p>
+<h3>新北市美術館</h3>
+<ul class="caveats">
+<li><b>興建：</b>總經費 26.08 億（101–112 年度），中央出 2 億，其餘市款，2025 年 4 月 25 日開館。</li>
+<li><b>營運：</b>美術館是行政法人，由文化局編補助：114 年度決算 2.20 億、115 年度 2.31 億、116 年度預算案 2.30 億。</li>
+<li><b>典藏：</b>典藏品購置 114 年度 1,000 萬，115、116 年度各 2,000 萬。</li>
+</ul>
+<div class="warn">116 年度只有工作計畫層級，各館 116 年度預算書還沒上網，看不到細項，116 年度數字取自歐噴平台的工作計畫層級資料。114 年度決算只找到黃金博物館。99–113 年度取自文化局「經費概況」，和各館預算書的決算欄偶有小差異。林本源園邸、坪林茶業博物館在文化局本局預算內，沒有單獨總數；客家文化園區屬客家局，沒有算進來。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人市立博物館、美術館預算：新北排六都第 3。</p>
+<h3>每人市立博物館、美術館預算（元）</h3><div class="panel"><div class="rows" id="c6-mus-0"></div></div>
+<p class="note">台北不含動物園（8.94 億）；北美館含擴建 4.31 億；桃園美術館含中壢新館工程 8.34 億。台南只有美術館的行政法人補助，市立博物館沒有單列。</p>
+<h3>每人文化局及所屬預算（元）</h3><div class="panel"><div class="rows" id="c6-mus-1"></div></div>
+<p class="note">含館所和圖書館。台南、高雄的文化局含館所補助。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：新北市文化局會計室「經費概況」（<a href="https://www.culture.ntpc.gov.tw/files/file_pool/1/0g289411637439395113/104%e5%b9%b4%e6%96%b0%e5%8c%97%e5%b8%82%e6%94%bf%e5%ba%9c%e6%96%87%e5%8c%96%e5%b1%80%e7%b6%93%e8%b2%bb%e6%a6%82%e6%b3%81.pdf">105 年 5 月</a>、<a href="https://www.culture.ntpc.gov.tw/files/file_pool/1/0k182395088998340491/%e5%b0%88%e9%a1%8c%e5%88%86%e6%9e%90%28109%e5%b9%b45%e6%9c%88%29%e6%96%b0%e5%8c%97%e5%b8%82%e6%94%bf%e5%ba%9c%e6%96%87%e5%8c%96%e5%b1%80%e7%b6%93%e8%b2%bb%e6%a6%82%e6%b3%81.pdf">109 年 5 月</a>、<a href="https://www.culture.ntpc.gov.tw/files/file_pool/1/0p177399564691898775/%e5%b0%88%e9%a1%8c%e5%88%86%e6%9e%90%28114%e5%b9%b46%e6%9c%88%29%e6%96%b0%e5%8c%97%e5%b8%82%e6%94%bf%e5%ba%9c%e6%96%87%e5%8c%96%e5%b1%80%e7%b6%93%e8%b2%bb%e6%a6%82%e6%b3%81.pdf">114 年 6 月</a>）；<a href="https://www.culture.ntpc.gov.tw/files/file_pool/1/0p273623082724907379/08-%e6%96%87%e5%8c%96%e5%b1%80%e4%b8%bb%e7%ae%a1-%e5%85%ac%e5%91%8a.pdf">115 年度文化局主管單位預算</a>；<a href="https://www.culture.ntpc.gov.tw/files/file_pool/1/0m243583529406896328/112%e9%a0%90%e7%ae%97%e6%a1%88.pdf">文化局 112 年度預算案</a>（美術館興建經費）；<a href="https://www.culture.ntpc.gov.tw/files/file_pool/1/0q215430085264878260/%28%e5%85%a8%29114%e5%b9%b4%e6%96%87%e5%8c%96%e5%b1%80%e5%96%ae%e6%b1%ba.pdf">文化局 114 年度單位決算</a>；116 年度取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>；開館日期取自 <a href="https://www.ettoday.net/news/20250403/2937194.htm">ETtoday 2025 年 4 月 3 日報導</a>。數字從 PDF 擷取，沒有逐格核對原表。</p>
+</div>
+
+<div class="tpanel" id="tp-fes" role="tabpanel" hidden><p class="rank6" id="r6-fes"></p>
+<h3 class="th">觀光特色活動費 115 年度 1.36 億元、116 年度 1.47 億元；各年決標金額最高的是耶誕城</h3>
+<p>觀光旅遊局「辦理觀光特色活動費用」112 到 114 年度每年約 0.7 億到 0.8 億元，115 年度 1.36 億，116 年度預算案 1.47 億。預算書只寫一筆總額，各活動花多少要從採購網的決標公告去看。</p>
+<div class="figs" id="ffigs"></div>
+<svg class="chart" id="fch1" height="210" role="img" aria-label="觀光特色活動費歷年長條圖"></svg>
+<p class="note">110、111 年度平台上沒有資料。內含外部補助（交通部觀光署、台電等），近年每年約 400 萬元，不到 5%。</p>
+<h3>各大活動主要合約決標金額（萬元，依活動舉辦的西元年）</h3>
+<div class="tleg" id="fleg2"></div>
+<svg class="chart" id="fch2" height="260" role="img" aria-label="各大活動主要合約決標金額折線圖"></svg>
+<p class="note">線斷掉的年份是沒查到決標公告，不代表沒辦。2021 年河海音樂季分兩案（貢寮、淡水）合計。燈會在年初舉辦，標案多在前一年底決標；2027 年燈會已決標。</p>
+<div class="cols">
+<div><h3>2026 年各活動主要合約（萬元）</h3><div class="panel"><div class="rows" id="f26"></div></div>
+<p class="note">新北燈會由民政局辦理，不在觀旅局活動費裡。義民爺文化祭是 2025 年。</p></div>
+<div><h3>其他局處 116 年度預算案裡的節慶項目（萬元）</h3><div class="panel"><div class="rows" id="fother"></div></div></div>
+</div>
+<ul class="caveats">
+<li><b>耶誕城：</b>主合約 2012 年 1,990 萬，2019 年 2,940 萬，2020 年翻倍到 5,940 萬，2026 年 7,300 萬。國營事業另外向耶誕城買廣告，那是它們的錢，不是市府支出。</li>
+<li><b>天燈節：</b>查到的主合約在 930 萬到 1,240 萬之間，2026 年 1,585 萬；另外每年約 240 萬的接駁公車另案發包。</li>
+</ul>
+<div class="warn">主要合約不等於活動總花費：警力、清潔、接駁、另案宣傳、契約變更追加和局內人事都不在內。採購資料搜尋有截斷，天燈節 2014、2015、2017–2019、2022 年，貢寮海洋音樂祭 2016 年，2022 年燈會，2025 年河海音樂季決標金額都沒查到。2012 年後沒找到市府層級的跨年晚會標案。</div>
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人大型節慶活動預算：新北排六都第 4。</p>
+<h3>每人大型節慶活動預算（元）</h3><div class="panel"><div class="rows" id="c6-fes-0"></div></div>
+<p class="note">各市把能點名的燈會、跨年等活動逐項加起來，口徑不一：新北只有觀旅局一筆總額，另有文化局節慶 0.23 億、兒童藝術節 0.21 億沒算進去。</p>
+<h3>每人觀光局預算（元）</h3><div class="panel"><div class="rows" id="c6-fes-1"></div></div>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+<p class="src">資料：預算書取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（觀光旅遊局、文化局、客家事務局、原住民族行政局單位預算）；標案取自<a href="https://web.pcc.gov.tw/">政府電子採購網</a>決標公告，經 <a href="https://pcc-api.openfun.app/">pcc-api.openfun.app</a> 整理查詢。</p>
+</div>
+<div class="tpanel" id="tp-sho" role="tabpanel" hidden><p class="rank6" id="r6-sho"></p><h3 class="th">商圈輔導每年數百萬到兩千多萬元；公有市場與夜市 116 年度約 6.3 億元</h3>
+<p>經發局花在商圈輔導與活動的錢，116 年度草案編 1,600 萬元；同一科室管的公有市場與夜市，116 年度約 6.3 億元。</p>
+<div class="cols">
+<div><h3>商圈輔導與活動（萬元）</h3><div class="panel"><div class="rows" id="shop"></div></div></div>
+<div><h3>公有市場與夜市（萬元）</h3><div class="panel"><div class="rows" id="mkt"></div></div></div>
+</div>
+<p class="note">取自研考會各年度「施政計畫」經發局篇的年度經費，是編列數，不是實際執行數。104、106、108、109 年度沒讀到。111 年度商圈經費有 700 萬來自中央。115、116 年度市場大增，主要是汐止中正、淡水竹圍、金山第一、萬里市場的工程。</p>
+<p class="src">資料：新北市研考會<a href="https://www.rde.ntpc.gov.tw/home.jsp?id=703cd03eb5e556a0">施政計畫</a>（103、105、107、110–116 年度經發局篇），千元換算成萬元。</p>
+</div>
+
+<details class="cmp"><summary>跟其他六都比較</summary><div class="cmpb">
+<p class="cmp-lead">每人商圈輔導預算：新北排六都第 5。</p>
+<h3>每人商圈輔導預算（元）</h3><div class="panel"><div class="rows" id="c6-sho-0"></div></div>
+<p class="note">台北商業處含台灣年、臺北生活節等活動；台中扣掉節慶和消費回饋；高雄預算書寫明商圈只有 28 萬元，另有夜市優惠券 0.15 億放在市場計畫。</p>
+<h3>每人經發局及所屬預算（元）</h3><div class="panel"><div class="rows" id="c6-sho-1"></div></div>
+<p class="note">含市場處、商業處。</p>
+<p class="note">除特別標示外，都是 116 年度總預算案，除以 115 年 11 月底戶籍人口；占比的分母是各市 116 年度總預算歲出。同一件事各市放在不同機關，只能大概比。數字由預算書轉錄，沒有逐格核對。</p>
+<p class="src">資料：六都預算取自歐噴<a href="https://budget.openfun.app/">政府預算查詢平台</a>（各市 116 年度總預算案，資料來自各市預算書）；人口取自內政部戶政司 115 年 11 月底戶籍人口；人數指標取自教育部統計處、衛福部、環境部、內政部消防署與各市警察局統計。</p>
+</div></details>
+</div></section>
+
+<section id="flow" class="band alt"><div class="wrap">
+<h2>預算執行：從編列、刪減到執行</h2>
+<p class="lead">市府編預算案，議會審議後變成法定預算，年度結束再由決算看錢實際花了多少。這裡看中間兩步。</p>
+<div class="pill" id="ftabs" role="tablist" aria-label="預算執行" style="margin:0 0 22px">
+<button role="tab" data-t="cou" aria-pressed="true" aria-selected="true">議會刪減</button>
+<button role="tab" data-t="exe" aria-pressed="false" aria-selected="false">編了沒花完</button>
+</div>
+<div class="tpanel" id="tp-cou" role="tabpanel">
+<h3 class="th">議會每年刪減歲出 6 到 7.5 億元，主要在財政局土地作價投資</h3>
+<p>比較預算案和三讀後的法定預算，議會每年刪掉歲出的 0.25% 到 0.4%，沒有追加。每年刪最多的是財政局「財務支出」裡的土地作價投資，歲入的「財產作價」也減一樣多，對收支差短沒有影響。</p>
+<div class="figs" id="cfigs"></div>
+<h3>歷年議會刪減歲出（億元）</h3>
+<div class="tleg" id="cleg1"></div>
+<svg class="chart" id="cch1" height="230" role="img" aria-label="歷年議會刪減歲出堆疊長條圖"></svg>
+<p class="note">111 年度全數刪在市有不動產作價投資公共建設用地基金；113 年度只有總數，報導只點名新聞局媒體宣導 100 萬元；112 年度審議延到 2023 年 1 月臨時會，沒找到刪減數字；116 年度截至 2026-12-13 還沒三讀。</p>
+<h3>114、115 年度逐機關比對（萬元）</h3>
+<div class="tw"><table id="cctab"></table></div>
+<p class="note">只有這兩年有官方的預算案和法定預算兩份檔案可以逐機關比對。114 年度法定數取自 115 年度表的「上年度預算數」。</p>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>沒有追加：</b>地方制度法第 40 條規定議會不能提議增加支出，114、115 年度的比對也沒有任何機關被加錢。</li>
+<li><b>土地作價投資：</b>111 年度報導引述主計處，被刪的 7.5 億是作價投資基金。114 年度預算案作價投資基金和歲入財產作價都是 15.00 億元，三讀後都是 8.75 億，同減 6.25 億（114 年度總預算案總說明）；115 年度兩邊同減 2.87 億。</li>
+<li><b>業務項目的刪減：</b>最大一筆是 115 年度社會局 3.00 億（福利服務 2.91 億、社會救助 0.09 億），公開資料只到這一層，看不出是哪個計畫。</li>
+<li><b>歲入分不出來：</b>法定預算的歲入同時含議會刪減和市府調整（115 年度統籌分配稅款反而加 11.5 億），沒辦法逐項分出議會刪了哪些歲入。報導寫 115 年度議會刪歲入 2.35 億、114 年度 6.11 億。</li>
+</ul>
+<div class="warn">逐機關明細只有 114、115 年度；113 年度只有總數；112 年度和 110 年度以前都沒找到預算案和刪減數字，開放資料平台上 113 年度以前的「總預算」檔都是法定預算。116 年度還沒三讀，數字是預算案。</div>
+<p class="src">資料：新北市政府開放資料，114 年度預算案（<a href="https://data.gov.tw/dataset/171522">機關別</a>、<a href="https://data.gov.tw/dataset/171516">歲入來源別</a>、<a href="https://data.gov.tw/dataset/171519">政事別</a>）；115 年度預算案（<a href="https://data.gov.tw/dataset/175680">機關別</a>、<a href="https://data.gov.tw/dataset/175674">歲入來源別</a>、<a href="https://data.gov.tw/dataset/175678">政事別</a>）；115 年度法定（<a href="https://data.gov.tw/dataset/177272">機關別</a>、<a href="https://data.gov.tw/dataset/177265">歲入來源別</a>、<a href="https://data.gov.tw/dataset/177271">政事別</a>）。三讀日期與總刪減：<a href="https://money.udn.com/money/story/7307/9250939">聯合報 115 年度</a>、<a href="https://udn.com/news/story/7323/8421807">聯合報 114 年度</a>、<a href="https://udn.com/news/story/7323/7641964">聯合報 113 年度</a>、<a href="https://www.chinatimes.com/realtimenews/20231214004218-260407">中時 113 年度</a>、<a href="https://news.ltn.com.tw/news/politics/breakingnews/3769858">自由時報 111 年度</a>。</p>
+</div>
+<div class="tpanel" id="tp-exe" role="tabpanel" hidden>
+<h3 class="th">每年約 4% 的預算沒有用掉；比例較高的是城鄉局、財政局、經發局</h3>
+<p>決算把每一筆預算分成三種結果：當年花掉、保留到下一年繼續用、年底沒花回到市庫。104 到 114 年度（缺 108）合計編了 18,150 億元，4.2% 沒花，另有 3.4% 保留到下一年。全市每年都很穩定，差別在各局。</p>
+<div class="figs" id="xfigs"></div>
+<h3>全市每年沒在當年花掉的比例（%）</h3>
+<div class="tleg" id="xleg1"></div>
+<svg class="chart" id="xch1" height="230" role="img" aria-label="全市歷年保留與沒花比例堆疊長條圖"></svg>
+<p class="note">108 年度只有全市合計（預算 1,636.62 億、決算 1,585.48 億、沒花 3.1%），看不出保留多少，所以只畫沒花。當年花掉的比例從 104 年度 89.9% 慢慢升到 114 年度 93.3%。</p>
+<h3>各局 10 年合計：沒在當年花掉的部分</h3>
+<div class="tleg" id="xleg2"></div>
+<div class="panel"><div class="rows" id="xag"></div></div>
+<p class="note">長條只畫沒在當年花掉的部分（保留加沒花），右邊數字是沒花的比例。選列當年花掉比例最低的 11 個局，加上社會局、教育局和全市對照。捷運工程局 104 年度不在表上，只有 9 年。</p>
+<h3>單一年度特別低的例子</h3>
+<div class="tw"><table id="xtab"></table></div>
+<h3>著重在哪方面</h3>
+<ul class="caveats">
+<li><b>城鄉發展局：</b>10 年合計只花掉 70.5%，各局最低。110–113 年度每年有 18–20% 沒花，114 年度又有 29.3% 保留到下一年。</li>
+<li><b>財政局：</b>沒花 18.5%（56.0 億），幾乎沒有保留。沒花的錢在「財務支出」，債務付息有全數支付。財務支出主要撥給作價投資基金；113 年度歲入「財產作價」編 13.76 億、實收 4.18 億（少 9.58 億），和財務支出沒花的 9.96 億相近，應是土地作價沒有執行（依金額推論，無官方說明）。</li>
+<li><b>統籌支撥科目：</b>沒花 14.4%（92.0 億），這是集中編列、再撥給各機關的錢，沒有逐項查。</li>
+<li><b>經濟發展局：</b>沒花 12.0%，109 年度編 25.24 億、沒花 32.8%。</li>
+<li><b>交通局、捷運工程局：</b>起伏最大，當年花掉的比例分別在 44.1–96.2%、57.0–99.5% 之間，主要是大型工程保留到下一年。</li>
+<li><b>文化局 113 年度：</b>保留幾乎都在「一般建築及設備」，編 4.50 億、當年付 2.03 億、保留 2.41 億，最大幾筆是美術館興建工程等跨年度工程。</li>
+</ul>
+<div class="warn">108 年度找不到機關別決算總表，只有全市合計，各局 10 年合計都不含 108 年度。區公所只有 104–106 年度分列，之後併在「市府本部（含區公所）」，看不出各區。工作計畫層級只讀了文化局 113 年度一份單位決算，數字從 PDF 摘錄，沒有逐格核對；城鄉局、財政局的單位決算書沒找到。保留的錢後來用掉還是註銷沒有追蹤，所以保留不等於浪費。</div>
+<p class="src">資料：主計處「新北市總決算歲出機關別決算總表」開放資料（<a href="https://data.gov.tw/dataset/125551">104</a>、<a href="https://data.gov.tw/dataset/125869">105</a>、<a href="https://data.gov.tw/dataset/125733">106</a>、<a href="https://data.gov.tw/dataset/126713">107</a>、<a href="https://data.gov.tw/dataset/146891">109</a>、<a href="https://data.gov.tw/dataset/158495">110</a>、<a href="https://data.gov.tw/dataset/165379">111</a>、<a href="https://data.gov.tw/dataset/171499">112</a>、<a href="https://data.gov.tw/dataset/174905">113</a>、<a href="https://data.gov.tw/dataset/178386">114</a> 年度）；108 年度合計取自 <a href="https://data.gov.tw/dataset/132558">110 年度預算案機關別比較總表</a>；財政局細項取自政事別決算總表（<a href="https://data.gov.tw/dataset/171504">112</a>、<a href="https://data.gov.tw/dataset/174906">113</a> 年度）；文化局案例取自<a href="https://www.culture.ntpc.gov.tw/files/file_pool/1/0p216328566897321746/%e6%96%b0%e5%8c%97%e5%b8%82%e6%94%bf%e5%ba%9c%e6%96%87%e5%8c%96%e5%b1%80113%e5%b9%b4%e5%96%ae%e4%bd%8d%e6%b1%ba%e7%ae%97.pdf">文化局 113 年單位決算</a>。</p>
+</div>
+
+</div></section>
+
+<section id="notes" class="band alt"><div class="wrap">
+<h2>看這些數字前要知道的事</h2>
+<ul class="caveats">
+<li><b>預算案不是法定預算。</b>116 年度新北、高雄都還是預算案，議會可能刪減；115 年度新北就被統刪 6.47 億。</li>
+<li><b>烏來區不能和 28 區相加。</b>烏來是山地原住民區，自己編區總預算，錢約八成是市府撥的「自治財源補助」（115 年度 2.94 億），這筆已經在市總預算裡。地圖上烏來用灰色表示。烏來 116 年度預算書還沒上網，所以 116 模式下是平的。</li>
+<li><b>區公所預算不是「這一區分到多少錢」。</b>區公所只占總預算約 5%，學校、社福、捷運的錢由局處統一編列，沒有按區拆。</li>
+<li><b>北海岸幾區 115 年度數字較高。</b>115 年度總預算案總說明列出幾筆一次性經費：四區共編 2.10 億元的放射性廢棄物貯存一次性回饋金、風災復建與人行安全計畫墊付轉正、三芝海灣公園自行車道 0.60 億元；各區各分到多少總說明沒列。三芝、金山、石門 116 年度回落。</li>
+<li><b>中央補助有兩種口徑。</b>100–108 年度一般性補助是立法院預算中心的撥付數，113–115 年度是市府預算書編列數，不能直接接在一起。</li>
+<li><b>沒拿到的資料。</b>台中的完整分類、高雄 116 年度三讀結果、歷年舉借與還本（只有 115、116 年度）、100–115 年度的逐區預算、商圈的決算數。</li>
+</ul>
+</div></section>
+
+<section id="dpop" class="band alt"><div class="wrap">
+<h2>105→115 年林口人口 +35%、淡水 +27%；28 區職員預算員額 104 年度 2,057 人、116 年度 2,061 人</h2>
+<p class="lead">105 到 115 年，林口人口多 35%、淡水多 27%，石門、貢寮、平溪、雙溪都少了兩成。每一區的區公所預算都增加；28 區職員預算員額 104 年度 2,057 人、116 年度 2,061 人。115 年度每位職員服務的人口，林口 2,909 人、平溪 117 人。</p>
+<div class="figs" id="dpfigs"></div>
+<h3>105→115 年，人口和區公所預算各變多少（%）</h3>
+<div class="tleg"><span><i style="background:var(--s3)"></i>人口增減</span><span><i style="background:var(--bar)"></i>區公所預算增減</span></div>
+<div class="panel"><div class="dvg" id="dpg"></div></div>
+<p class="note">兩欄用同一把尺，中間的直線是 0。依人口增減排序。預算是 105 和 115 年度法定預算，沒扣物價；三芝 115 年度預算是 105 年度的近 3 倍，超出畫面，主要是 115 年度一次性的回饋金和工程墊付轉正。最右欄是 115 年度職員預算員額和每位職員服務的人口。烏來的員額只讀到 111 年度，不在這張表裡。</p>
+<h3>全市公務機關預算員額（人）</h3>
+<div class="tw"><table id="dptab"></table></div>
+<p class="note">預算員額不是現有人數，不含學校教職員、約聘僱和臨時人員。「工」是技工工友，大多是環保局清潔隊員。105→106 年度警察 7,897→7,635 人、職員 9,448→9,721 人，應是 106 年度起約 260 位警察局職員從「警察」欄改列「職員」欄（依數字推論，無官方說明）；106→116 年度警察 7,635→7,780 人（+1.9%）。</p>
+<p class="src">資料：員額取自新北市主計處各年度總預算「參考表 → 員工總表」（105–116 年度，每份同時列上年度）；人口取自內政部戶口統計（經 <a href="https://github.com/kiang/data.moi.gov.tw">kiang/data.moi.gov.tw</a> 鏡像）；區公所預算同上面地圖的資料來源。</p>
+</div></section>
+
+<section id="sources" class="band"><div class="wrap">
+<h2>資料來源</h2>
+<p>官方數字來自新北市政府主計處在政府資料開放平臺上架的表格（116 年度於 2026 年 11 月 13 日上架），單位原為千元，這裡換算成億元並四捨五入到小數兩位。整理日期 2026 年 12 月 13 日。</p>
+<div class="srcs">
+<h3>新北市主計處開放資料</h3>
+<ul>
+<li><a href="https://data.gov.tw/dataset/179124">116年度總預算案歲入歲出簡明比較分析表</a></li>
+<li><a href="https://data.gov.tw/dataset/179126">116年度總預算案收支簡明比較分析表</a></li>
+<li><a href="https://data.gov.tw/dataset/179112">116年度總預算案歲入來源別預算比較總表</a></li>
+<li><a href="https://data.gov.tw/dataset/179114">116年度總預算案歲出政事別預算比較總表</a></li>
+<li><a href="https://data.gov.tw/dataset/179118">116年度總預算案歲出機關別預算比較總表</a></li>
+<li><a href="https://data.gov.tw/dataset/177268">115年度總預算歲入歲出簡明比較分析表</a></li>
+<li><a href="https://data.gov.tw/dataset/177270">115年度總預算歲出政事別預算比較總表</a></li>
+<li><a href="https://data.gov.tw/dataset/177273">115年度總預算歲出機關別預算總表</a></li>
+<li><a href="https://data.gov.tw/dataset/177265">115年度歲入來源別預算比較總表</a></li>
+<li>總決算歲入來源別決算總表：<a href="https://data.gov.tw/dataset/171503">112</a>、<a href="https://data.gov.tw/dataset/165375">111</a>、<a href="https://data.gov.tw/dataset/126708">107 年度</a></li>
+</ul>
+<h3>其他官方資料</h3>
+<ul>
+<li><a href="https://www.wulai.ntpc.gov.tw/home.jsp?id=21109602ff92db93">烏來區公所預算專區</a>、<a href="https://www.wulai.ntpc.gov.tw/home.jsp?id=cfc1d1d11fb9e723">決算專區</a></li>
+<li><a href="https://www.rde.ntpc.gov.tw/home.jsp?id=703cd03eb5e556a0">新北市研考會施政計畫</a></li>
+<li><a href="https://www.dgbas.gov.tw/News_Content.aspx?n=3625&amp;s=236582">主計總處 116 年度中央政府總預算案</a></li>
+<li><a href="https://www.dgbas.gov.tw/News_Content.aspx?n=1525&amp;s=236271">主計總處 115 年度直轄市及縣(市)總預算彙編</a></li>
+<li><a href="https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=33345&amp;pid=184229">立法院預算中心</a></li>
+<li><a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/26337285">內政部戶政司 115 年 11 月戶口統計</a></li>
+<li><a href="https://data.gov.tw/dataset/132920">臺北市總預算歲入歲出簡明比較分析表</a></li>
+</ul>
+<h3>新聞報導</h3>
+<ul>
+<li><a href="https://www.storm.mg/article/11165601">風傳媒：116年新北市總預算報告</a></li>
+<li><a href="https://formosalive.com/2026/local/342238">福爾摩沙新聞：116年度總預算案市政會議通過</a></li>
+<li><a href="https://news.cts.com.tw/cna/local/202608/202608263071804.html">華視新聞網（中央社）：新北116年總預算歲出2701億元</a></li>
+<li><a href="https://udn.com/news/story/6656/9761268">聯合新聞網：侯友宜議會最後一場總預算報告</a></li>
+<li><a href="https://www.cna.com.tw/news/aloc/202601070325.aspx">中央社：新北115年總預算三讀通過</a></li>
+<li><a href="https://news.ltn.com.tw/news/NewTaipei/breakingnews/5302550">自由時報：新北市115年度總預算三讀通過</a></li>
+<li><a href="https://news.ltn.com.tw/news/Taichung/breakingnews/5605106">自由時報：台中116年度總預算三讀</a></li>
+</ul>
+<h3>地圖與設計</h3>
+<ul>
+<li>區界：<a href="https://github.com/g0v/twgeojson">g0v/twgeojson</a>（CC BY 4.0，底圖出自內政部；1982 年版界線）</li>
+<li>版面與方塊地圖參考 <a href="https://github.com/ileivoivm/change">CHANGE 台灣選戰版圖</a>（MIT）</li>
+</ul>
+</div>
+<footer><p>本頁為個人研究整理，數字以各機關公告為準。</p></footer>
+</div></section>
+
+<script>
+{
+const NAMES=["石門", "三芝", "金山", "淡水", "萬里", "八里", "林口", "五股", "瑞芳", "蘆洲", "汐止", "三重", "泰山", "貢寮", "新莊", "平溪", "永和", "板橋", "雙溪", "深坑", "中和", "樹林", "土城", "鶯歌", "石碇", "新店", "坪林", "三峽", "烏來"];
+const ROWS=[".................................aa.................................................", "............................aaaaaaaaa...............................................", ".........................baaaaaaaaaaaa..............................................", ".......................bbbbaaaaaaaaaaaa.............................................", "......................bbbbbbbbbaaaaaaaac............................................", "......................bbbbbbbbbaaaaaaaacc...........................................", "....................bbbbbbbbbbaaaaaaacccc...........................................", "...................dddbbbbbbbbbaaaaaccccc...........................................", "...................dddddbbbbbbbbaaaccccccc..........................................", "..................dddddddbbbbbbbaaaccccccc..........................................", ".................ddddddddbbbbbbbbccccccccee.........................................", ".................dddddddbbbbbbbbcccccccceeee........................................", "................ddddddddbbbbbbb..cccccceeeeeeee.....................................", "...............dddddddddbbbbbb.....ccceeeeeeeee.....................................", "...............ddddddddddddbb......ccceeeeeeeee.....................................", "..............fddddddddddddd.......cceeeeeeeeeeee...................................", "...............ffdddddddd.........ccceeeeeeeeeee....................................", "..............ffffdddddd............eeeeeeeeeee.....................................", ".............ffffffddddd............eeeeeeee........................................", "............ffffffffddd.............eeeeeee.........................................", "..........ffffffffffdd...............eee............................................", "........ggffffffffffd.................kkk...................ii......................", "..gggggggggfffhhhhhf.................kkkkk..................iiiiiiiii...............", "ggggggggggggffhhhhhhf...............kkkkkk..............iiiiiiiiiiiiiiiinn..........", ".gggggggggggffhhhhhhh.................kkkk.............iiiiiiiiiiiiiiiinnn..........", "..ggggggggggggghhhhhhjj................kkkk............iiiiiiiiiiiiiiinnnn..........", ".....gggggggggghhhhhjjjjl...............kkkk...........iiiiiiiiiiisssnnnnn..........", "......gggggggghhhhhhhjjll...............kkkkk...........iiiiiiiiissssnnnn...........", ".......gggggggmhhhhhhhjlll.............kkkkkkkk.........iiipiiiisssssnnnnn..........", "........ggggmmmmmmhhhlllll.............kkkkkkkkk.k.......pppiiiissssssnnnnn.........", "............mmmmmmmoolllll.............kkkkkkkkkkkk.....pppppiiissssssnnnnn.........", ".............mmmmmooolllll.............kkkkkkkkkkkkkppppppppppiisssssssnnnn.........", "..............mmmmooollll..............kkkkkkkkkkkkpppppppppppiisssssssnnnn.........", "..............ommoooorrr................kkkkkkyykkpppppppppppssssssssssnnnn.........", "..............ooooorrrrr..................k.yyyyypppppppppppsssssssssssnnnnn........", "...............oooorrrrr.................tyyyyyyyppppppppppsssssssssssnnnnnnn.nnnn..", ".............vvvvorrrrru.qqq.........ttttyyyyyyyypppppppppsssssssssssnnnnnnnnnnnnnn.", ".............vvvvorrrruuuuqqq........ttttyyyyyyyyyyppppppssssssssssssnnnnnnnnnnnnnn.", ".............vvvvrrrruuuuuuqq........ttttyyyyyyyyyypppppssssssssssssnnnnnnnnnnnnnn..", "............vvvvvrwwwwuuuuuu.z.......ttttyyyyyyyyyyypppppsssssssssssnnnnnnnnnnnnn...", "...........vvvvvvrwwwwuuuuuzzzz......ttttyyyyyyyyyyppppppAAssssssssnnnnnnnnn........", ".....xxxxxvvvvvvvwwwwwwuuuzzzzzz......ttyyyyyyyyyyAAAAAAAAAssssssssnnnnn............", ".....xxxxxxvvvvwwwwwwwwuzzzzzzzz.z....yyyyyyyyyyAAAAAAAAAAAssssssssnnnn.............", ".....xxxxxxvvvvwwwwwwwzzzzzzzzzzzzzzzzyyyyyyyyyAAAAAAAAAAAAssssss...................", ".....xxxxxvvvvBwwwwwwzzzzzzzzzzzzzzzzzyyyyyyyAAAAAAAAAAAAAAssssss...................", "....xxxxxBBBBBBwwwwwzzzzzzzzzzzzzzzzzyyyyyyyyAAAAAAAAAAAAAAssssss...................", "....xxxxBBBBBBBBBBBBBzzzzzzzzzzzzzzzyyyyyyyyyAAAAAAAAAAAAAsssssss...................", "......BBBBBBBBBBBBBBBBBzzzzzzzzzzzzzyyyyyyyyyAAAAAAAAAAAAAssssssss..................", ".....BBBBBBBBBBBBBBBBBBBzzzzzzzzzzzzyyyyyyyyyAAAAAAAAAAAAAssssssss..................", ".....BBBBBBBBBBBBBBBBBBBzzzzzzzzzzzyyyyyyyyyAAAAAAAAAAAAAAsssssss...................", ".....BBBBBBBBBBBBBBBBBBBzzzzzzzzzyyyyyyyyyyyAAAAAAAAAAAAAAAs........................", "......BBBBBBBBBBBBBBBBBzzzzzzzzzzzyyyyyyyyyAAAAAAAAAAAAAAAA.........................", ".......BBBBBBBBBBBBBBBBzzzzzzCCCzzyyyyyyyyyAAAAAAAAAAAAAAA..........................", ".......BBBBBBBBBBBBBBBzzzzzCCCCCCzyyyyyyyyyAAAAAAAAAAAAAAA..........................", ".......BBBBBBBBBBBBBBBzzzCCCCCCCCCCyyyyyyyyAAAAAAAAAAAAAAA..........................", "........BBBBBBBBBBBBBBBzCCCCCCCCCCCCCyyyyyAAAAAAAAAAAAAAA...........................", "........BBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCAAAAAAAAAAAAA.............................", ".......BBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCAAAA.................................", ".........BBB..BBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCA..................................", "................BBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCC....................................", "................BBBBBBBCCCCCCCCCCCCCCCCCCCCCCCC.....................................", ".................BBBBBBCCCCCCCCCCCCCCCCCCCCCCCC.....................................", "..................BBBBCCCCCCCCCCCCCCCCCCCC..........................................", "..................BBBCCCCCCCCCCCCCCCCCCC............................................", "..................BBCCCCCCCCCCCCCCCCCCCC............................................", "...................CCCCCCCCCCCCCCCCC................................................", "...................CCCCCCCCCCCCCCCCC................................................", ".................CCCCCCCCCCCCCCCCCCC................................................", "................CCCCCCCCCCCCCCCCCCCC................................................", ".................CCCCCCCCCCCCCCCCCCC................................................", ".................CCCCCCCCCCCCCCCCCCC................................................", ".................CCCCCCCCCCCCCCCCCCC................................................", "..................CCCCCCCCCCCCCCCCCC................................................", "..................CCCCCCCCCCCCCCCCCC................................................", "...................CCCCCCCCCCCCCCC..................................................", "...................CCCCCCCCCCCC.....................................................", ".....................CCCCCCCCC......................................................", "......................CCCCCCCC......................................................", ".......................CCCC.........................................................", ".......................CC...........................................................", "...................................................................................."];
+// 區公所（億元）：116 預算案、115 法定、114 決算、增減、增減%
+const D={板橋:[12.34,11.51,9.93,.83,7.2],三重:[11.26,10.34,8.89,.91,8.8],中和:[9.91,9.91,7.95,-.01,-.1],新莊:[9.30,8.25,7.86,1.04,12.7],新店:[8.01,7.71,6.29,.30,3.8],土城:[7.68,6.32,4.97,1.36,21.5],淡水:[6.60,7.37,5.34,-.77,-10.4],汐止:[5.96,6.09,5.03,-.12,-2.1],永和:[5.79,5.33,4.63,.46,8.6],樹林:[5.41,4.77,4.61,.64,13.4],萬里:[5.25,4.07,2.54,1.18,28.9],蘆洲:[4.80,4.15,3.84,.65,15.8],林口:[4.54,4.20,3.37,.34,8.1],三峽:[3.87,3.64,2.91,.23,6.4],五股:[3.59,2.89,2.67,.70,24.4],瑞芳:[3.55,3.36,2.53,.19,5.5],鶯歌:[2.95,2.69,2.51,.25,9.5],三芝:[2.78,5.63,2.17,-2.86,-50.7],金山:[2.75,3.81,2.28,-1.06,-27.9],八里:[2.74,2.59,2.33,.15,5.8],泰山:[2.69,2.76,2.09,-.07,-2.5],坪林:[2.57,2.67,2.27,-.10,-3.9],雙溪:[2.54,2.58,1.87,-.04,-1.4],石門:[2.38,3.16,2.00,-.78,-24.6],石碇:[2.09,2.09,1.60,0,-.1],貢寮:[1.72,1.77,1.53,-.04,-2.5],平溪:[1.41,1.38,1.18,.04,2.6],深坑:[1.35,1.26,1.13,.09,6.8]};
+const WULAI={115:3.80,114:3.35};
+const MAXV=12.34;
+const PC={"板橋":[2256,2105,546873,0.67,-2.3],"三重":[2944,2705,382340,0.87,19.0],"中和":[2467,2469,401542,0.73,0.8],"永和":[2766,2547,209415,0.82,-5.3],"新莊":[2217,1968,419512,0.66,-8.6],"新店":[2624,2527,305103,0.78,0.5],"樹林":[3074,2712,175932,0.91,-1.1],"鶯歌":[3294,3009,89423,0.98,-22.5],"三峽":[3369,3165,114913,1.0,-9.8],"淡水":[3139,3505,210398,0.93,7.6],"汐止":[2812,2870,212090,0.83,-3.3],"瑞芳":[10145,9613,34998,3.01,29.1],"土城":[3164,2605,242776,0.94,13.6],"蘆洲":[2465,2129,194877,0.73,-17.7],"五股":[3773,3034,95174,1.12,-8.2],"泰山":[3427,3516,78369,1.02,-25.2],"林口":[3250,3006,139655,0.96,-4.9],"深坑":[5750,5384,23478,1.7,-46.6],"石碇":[30625,30657,6825,9.08,-5.3],"坪林":[42495,44207,6038,12.6,17.1],"三芝":[12650,25661,21955,3.75,11.1],"石門":[24250,32143,9828,7.19,5.2],"八里":[6278,5933,43576,1.86,-6.2],"平溪":[36715,35782,3845,10.88,-34.3],"雙溪":[34708,35210,7323,10.29,14.7],"貢寮":[16897,17332,10195,5.01,-24.2],"金山":[14120,19583,19481,4.19,12.2],"萬里":[26389,20469,19899,7.82,113.5]};
+const PCMAX=42495,PCMIN=2217,PCAVG=3374;
+const pf=n=>n.toLocaleString('en-US');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sg=n=>(n>0?'+':n<0?'−':'')+f2(Math.abs(n));
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+const SEQ=[hex('#f4eefb'),hex('#f6c48c'),hex('#f08a24'),hex('#a8410f')];
+const seq=t=>{t=Math.max(0,Math.min(1,t))*3;const i=Math.min(2,Math.floor(t));return mix(SEQ[i],SEQ[i+1],t-i)};
+const UPC=hex('#f08a24'),DNC=hex('#5560c4'),MID=hex('#ece8f2');
+const div=p=>{const t=Math.max(-1,Math.min(1,p/30));return t>=0?mix(MID,UPC,t):mix(MID,DNC,-t)};
+const GREY=hex('#a9a5b4');
+
+let mode='116',sel=null,hover=null;
+const val=(n,m)=>{if(n==='烏來')return m==='chg'||m==='116'||m==='pc'?null:WULAI[m];const d=D[n];return m==='pc'?PC[n][0]:m==='114'?d[2]:m==='115'?d[1]:d[0]};
+const sq=v=>Math.sqrt(v/PCMAX);
+const colOf=(n,m)=>{if(n==='烏來')return GREY;if(m==='chg')return div(D[n][4]);return m==='pc'?seq(sq(val(n,m))):seq(val(n,m)/MAXV)};
+
+// grid
+const H=ROWS.length,W=ROWS[0].length,AL='abcdefghijklmnopqrstuvwxyzABC';
+const cells=[];const grid=[];
+for(let j=0;j<H;j++){grid.push([]);for(let i=0;i<W;i++){const c=ROWS[j][i];const k=c==='.'?-1:AL.indexOf(c);grid[j].push(k);if(k>=0)cells.push({i,j,k})}}
+const TH=0.42,CS=Math.cos(TH),SN=Math.sin(TH),TILT=0.58,ZK=1.15;
+cells.forEach(c=>c.v=(c.i+.5)*SN+(c.j+.5)*CS);cells.sort((a,b)=>a.v-b.v);
+const cen=NAMES.map(()=>({x:0,y:0,n:0}));
+cells.forEach(c=>{const o=cen[c.k];o.x+=c.i+.5;o.y+=c.j+.5;o.n++});
+cen.forEach(o=>{o.x/=o.n;o.y/=o.n});
+const zTarget=m=>NAMES.map(n=>{const v=val(n,m);return v==null?0.35:0.6+(m==='pc'?sq(v):v/MAXV)*16});
+let Z=zTarget(mode),Z0=Z.slice(),Z1=Z.slice(),t0=0;
+
+const cv=$('#map'),cx=cv.getContext('2d');
+let S=6,OX=0,OY=0,polys=[];
+const P=(x,y,z)=>[OX+(x*CS-y*SN)*S,OY+(x*SN+y*CS)*S*TILT-z*S*ZK];
+function fit(w,h){
+  let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;
+  for(const [x,y] of [[0,0],[W,0],[0,H],[W,H]]){const u=x*CS-y*SN,v=x*SN+y*CS;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}
+  const zmax=17;S=Math.min(w/(u1-u0+2),h/((v1-v0)*TILT+zmax*ZK+2));
+  OX=(w-(u1-u0)*S)/2-u0*S;OY=h-((v1-v0)*TILT*S)-S*1.5-v0*S*TILT;
+}
+const shade=(c,f)=>rgb(c.map(v=>Math.round(v*f)));
+function draw(){
+  const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
+  if(!r.width)return;
+  if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,r.width,r.height);fit(r.width,r.height);
+  const dk=dark(),cols=NAMES.map(n=>colOf(n,mode));
+  polys=[];
+  const zAt=(i,j)=>(j<0||j>=H||i<0||i>=W||grid[j][i]<0)?0:Z[grid[j][i]];
+  const edge=dk?'rgba(0,0,0,.35)':'rgba(60,50,80,.18)';
+  for(const c of cells){
+    const z=Z[c.k],{i,j,k}=c,base=cols[k];
+    const lit=(k===sel||k===hover);
+    const a=P(i,j,z),b=P(i+1,j,z),d=P(i+1,j+1,z),e=P(i,j+1,z);
+    const zs=zAt(i,j+1),ze=zAt(i+1,j);
+    cx.lineWidth=.5;cx.strokeStyle=edge;
+    if(zs<z){const e2=P(i,j+1,zs),d2=P(i+1,j+1,zs);cx.fillStyle=shade(base,lit?.92:.82);cx.beginPath();cx.moveTo(...e);cx.lineTo(...d);cx.lineTo(...d2);cx.lineTo(...e2);cx.fill();cx.stroke()}
+    if(ze<z){const b2=P(i+1,j,ze),d2=P(i+1,j+1,ze);cx.fillStyle=shade(base,lit?.8:.68);cx.beginPath();cx.moveTo(...b);cx.lineTo(...d);cx.lineTo(...d2);cx.lineTo(...b2);cx.fill();cx.stroke()}
+    cx.fillStyle=lit?rgb(mix(base,[255,255,255],.28)):rgb(base);cx.beginPath();cx.moveTo(...a);cx.lineTo(...b);cx.lineTo(...d);cx.lineTo(...e);cx.closePath();cx.fill();cx.stroke();
+    if(k===sel){cx.strokeStyle='#FCE327';cx.lineWidth=1.4;cx.stroke()}
+    polys.push({k,q:[a,b,d,P(i+1,j+1,0),P(i,j+1,0),e],q2:[b,d,P(i+1,j+1,0),P(i+1,j,0)]});
+  }
+  // labels
+  cx.font='500 11px "Noto Sans TC",sans-serif';cx.textAlign='center';cx.textBaseline='middle';
+  const top=NAMES.filter(n=>n!=='烏來').map(n=>[n,val(n,mode==='chg'?'116':mode)]).sort((x,y)=>y[1]-x[1]).slice(0,4).map(x=>x[0]);
+  NAMES.forEach((n,k)=>{const o=cen[k];if(o.n<40&&!top.includes(n)&&k!==sel&&k!==hover)return;
+    const [x,y]=P(o.x,o.y,Z[k]);const w=cx.measureText(n).width+12;
+    cx.fillStyle=k===sel?'#FCE327':(dk?'rgba(30,28,38,.82)':'rgba(255,255,255,.86)');cx.fillRect(x-w/2,y-9,w,18);
+    cx.fillStyle=k===sel?'#1a1a1a':(dk?'#efecf6':'#1a1a1a');cx.fillText(n,x,y+1)});
+}
+const inq=(p,q)=>{let c=false;for(let a=0,b=q.length-1;a<q.length;b=a++){const[xa,ya]=q[a],[xb,yb]=q[b];if((ya>p[1])!==(yb>p[1])&&p[0]<(xb-xa)*(p[1]-ya)/(yb-ya)+xa)c=!c}return c};
+function pick(e){const r=cv.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];for(let n=polys.length-1;n>=0;n--){const o=polys[n];if(inq(p,o.q)||inq(p,o.q2))return o.k}return null}
+function anim(){Z0=Z.slice();Z1=zTarget(mode);t0=performance.now();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){Z=Z1;draw();return}
+  const step=t=>{const u=Math.min(1,(t-t0)/450),e=1-(1-u)**3;Z=Z0.map((v,i)=>v+(Z1[i]-v)*e);draw();if(u<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+const rank=n=>Object.keys(D).sort((a,b)=>D[b][0]-D[a][0]).indexOf(n)+1;
+const pcrank=n=>Object.keys(PC).sort((a,b)=>PC[b][0]-PC[a][0]).indexOf(n)+1;
+function card(){
+  const nm=$('#dname'),mt=$('#dmeta'),kv=$('#dkv'),cd=$('#dcard');
+  cd.classList.toggle('hint',sel==null);
+  if(sel==null){nm.textContent='點一區看看';mt.textContent=mode==='pc'?'地圖上方塊越高，區公所預算平均到每人越多':'地圖上方塊越高，區公所預算越多';kv.innerHTML='';cd.style.setProperty('--c','#bbb');return}
+  const n=NAMES[sel];cd.style.setProperty('--c',rgb(colOf(n,mode)));nm.textContent=n+'區';
+  if(n==='烏來'){mt.textContent='山地原住民區，自己編區總預算，不在 28 區合計內';
+    kv.innerHTML='<dt>115 法定歲出</dt><dd>3.80 億</dd><dt>114 決算歲出</dt><dd>3.35 億</dd><dt>116 預算案</dt><dd>還沒上網</dd><dt>市府補助（115）</dt><dd>2.94 億，占歲入 77%</dd>';return}
+  const d=D[n],p=PC[n];if(mode==='pc'){mt.textContent=`每人分到的區公所預算，116 年度 28 區由高到低排第 ${pcrank(n)} 名`;
+    kv.innerHTML=`<dt>116 每人</dt><dd>${pf(p[0])} 元</dd><dt>115 每人</dt><dd>${pf(p[1])} 元</dd><dt>是 28 區平均的</dt><dd>${p[3]} 倍</dd><dt>戶籍人口</dt><dd>${pf(p[2])} 人</dd><dt>116 預算案</dt><dd>${f2(d[0])} 億</dd><dt>比人口規模推估</dt><dd>${p[4]>0?'多':'少'} ${Math.abs(p[4])}%</dd>`;return}
+  mt.textContent=`區公所預算 116 年度第 ${rank(n)} 高（28 區）`;
+  kv.innerHTML=`<dt>116 預算案</dt><dd>${f2(d[0])} 億</dd><dt>115 法定</dt><dd>${f2(d[1])} 億</dd><dt>114 決算</dt><dd>${f2(d[2])} 億</dd><dt>116 比 115</dt><dd class="${d[3]>0?'up':d[3]<0?'down':''}">${d[3]===0?'約 0':sg(d[3])+' 億'}（${d[4]>0?'+':''}${d[4]}%）</dd><dt>116 每人</dt><dd>${pf(p[0])} 元</dd>`;
+}
+function tiles(){
+  const list=Object.keys(D).slice().sort((a,b)=>(mode==='chg'?D[b][4]-D[a][4]:val(b,mode)-val(a,mode)));
+  list.push('烏來');
+  $('#tiles').innerHTML=list.map(n=>{const k=NAMES.indexOf(n),v=val(n,mode);
+    let m=n==='烏來'?(mode==='pc'?'另編，未算每人':v==null?'116 未上網・另編':f2(v)+' 億・另編'):mode==='chg'?`${D[n][4]>0?'+':''}${D[n][4]}%`:mode==='pc'?pf(v)+' 元／人':f2(v)+' 億';
+    const w=n==='烏來'?6:mode==='chg'?Math.max(4,Math.min(16,Math.abs(D[n][4])/2)):mode==='pc'?Math.max(4,sq(v)*18):Math.max(4,v/MAXV*18);
+    return `<button class="tile" data-k="${k}" aria-pressed="${k===sel}" style="--c:${rgb(colOf(n,mode))};--w:${w}px"><b>${esc(n)}</b><span>${esc(m)}</span></button>`}).join('');
+}
+function legend(){
+  const g=mode==='chg'?`linear-gradient(90deg,${rgb(div(-30))},${rgb(div(0))},${rgb(div(30))})`:`linear-gradient(90deg,${[0,.33,.66,1].map(t=>rgb(seq(t))).join(',')})`;
+  $('#mapnote').textContent=mode==='pc'?"每人＝區公所 116 預算案 ÷ 115 年 11 月戶籍人口，28 區平均每人 3,374 元。只算區公所自己的預算，局處在各區花的錢不在內。山區小區偏高，主要是因為每個區公所不論人多人少都有一筆固定開銷（105–114 年度約 1.4–1.7 億，115 年度起約 2.1–2.3 億），人越少，平均每人分到越多。":"高度是區公所自己的預算，不是這一區分到的全部市府經費。教育局、社會局、捷運局這些局處的錢是全市一起編，預算書沒有按區拆開。";
+  if(mode==='pc'){$('#legend').innerHTML=`<span>${pf(PCMIN)} 元</span><i style="background:${g}"></i><span>${pf(PCMAX)} 元</span><span>・高度與顏色用平方根刻度，差距才看得出來・灰色是烏來（另編）</span>`;return}
+  $('#legend').innerHTML=mode==='chg'?`<span>減 30% 以上</span><i style="background:${g}"></i><span>增 30% 以上</span><span>・高度是 116 預算案</span>`:`<span>0</span><i style="background:${g}"></i><span>12.34 億</span><span>・灰色是烏來（另編）</span>`;
+}
+function update(){card();tiles();legend();draw()}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
+  $('#modes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));card();tiles();legend();anim()});
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const k=+b.dataset.k;sel=sel===k?null:k;update()});
+const tip=$('#tip');
+cv.addEventListener('mousemove',e=>{const k=pick(e);if(k!==hover){hover=k;draw()}
+  if(k==null){tip.style.opacity=0;return}const n=NAMES[k],v=val(n,mode);
+  tip.textContent=n+'　'+(n==='烏來'?(mode==='pc'?'另編，未算每人':v==null?'116 預算書未上網':f2(v)+' 億（另編）'):mode==='pc'?pf(v)+' 元／人':mode==='chg'?`${sg(D[n][3])} 億（${D[n][4]>0?'+':''}${D[n][4]}%）`:f2(v)+' 億');
+  const r=cv.getBoundingClientRect();tip.style.left=Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-4)+'px';tip.style.top=(e.clientY-r.top-34)+'px';tip.style.opacity=1});
+cv.addEventListener('mouseleave',()=>{hover=null;tip.style.opacity=0;draw()});
+cv.addEventListener('click',e=>{const k=pick(e);sel=(k===sel)?null:k;update()});
+
+// ---------- totals ----------
+const FIG=[['歲出',2701.48,'比 115 法定 +95.84（+3.68%）',1],['歲入',2568.48,'比 115 法定 +96.84（+3.92%）',1],['差短',133.00,'115 法定為 134.00',0],['舉借',1092.00,'其中 959.00 還舊債',0]];
+$('#figs').innerHTML=FIG.map(f=>`<div class="fig"><div class="l">${f[0]}（116 預算案）</div><div class="n">${f2(f[1])}<small>億元</small></div><div class="d ${f[3]?'up':''}">${f[2]}</div></div>`).join('');
+
+// ---------- rows helper ----------
+function bars(el,rows,o={}){const mx=o.max||Math.max(...rows.map(r=>r[1]));
+  $(el).innerHTML=rows.map(r=>{const d=r[2];const ds=d==null?'<span class="dv"></span>':`<span class="dv ${d>0?'up':d<0?'down':''}">${typeof d==='string'?esc(d):(d>0?'+':d<0?'−':'')+f2(Math.abs(d))}</span>`;
+    const txt=o.fmt?o.fmt(r[1]):f2(r[1]);
+    return `<div class="row${r[3]?' hi':''}"><span>${esc(r[0])}</span><div class="bar"><i style="width:${(r[1]/mx*100).toFixed(2)}%;${o.c?'--c:'+o.c:''}"></i></div><span class="v">${txt}</span>${ds}</div>`}).join('')}
+const NEU='light-dark(#9a94ab,#8a84a0)';
+bars('#rev',[['統籌分配稅',1009.27,26.63,1],['土地稅',321.66,-18.96],['房屋稅',167.29,2.62],['使用牌照稅',94.42,-.47],['其他稅目',96.96,-.55],['上級政府補助',611.70,132.41,1],['規費',74.62,1.42],['營業盈餘及事業',71.48,4.01],['其他收入',54.73,2.03],['罰款及賠償',41.92,-.28],['財產收入',15.33,-50.53],['捐獻及贈與',9.11,-1.47]],{c:NEU});
+bars('#fn',[['教育科學文化',922.73,90.89,1],['社會福利',549.89,63.55,1],['經濟發展',474.55,-92.63],['一般政務',460.63,19.75],['社區發展及環保',166.61,1.50],['退休撫卹',54.92,8.89],['補助及其他',52.95,2.75],['債務付息',19.19,1.15]],{c:NEU});
+bars('#ag',[['教育局',866.79,99.07,1],['社會局',380.32,55.20,1],['捷運工程局',223.86,-26.94],['警察局',153.31,6.82],['衛生局',150.79,5.37],['各區公所合計',135.82,3.50],['環境保護局',126.06,9.46],['交通局',105.55,1.78],['統籌支撥科目',100.47,11.73],['工務局',66.12,-28.34],['水利局',65.29,-14.90],['消防局',60.58,-.41]],{c:NEU});
+
+// ---------- history ----------
+// 年度, 歲入, 歲出, 差短, 決算歲出, 決算餘絀, 教科文, 社福, 經發
+const HY=[[100,1406.03,1552.03,-146.00,1458.99,-30.96,398.64,329.46,207.91],[101,1387.23,1574.49,-187.26,1498.67,-151.89,423.95,311.88,198.91],[102,1336.66,1554.16,-217.50,1467.54,-95.55,447.60,213.58,279.02],[103,1375.26,1595.08,-219.82,1544.73,-119.02,475.99,217.39,288.29],[104,1403.83,1583.71,-179.88,1516.61,-91.15,472.66,221.84,271.19],[105,1442.84,1611.88,-169.04,1552.94,-100.89,562.84,193.27,317.11],[106,1398.33,1563.17,-164.84,1488.28,-30.32,566.01,238.46,230.61],[107,1466.89,1620.39,-153.50,1565.08,-35.37,566.99,235.46,279.34],[108,1488.12,1636.62,-148.50,1585.48,-44.01,570.65,257.07,258.99],[109,1641.88,1786.88,-145.00,1682.47,-39.62,614.63,287.66,320.98],[110,1650.03,1793.93,-143.90,1708.79,16.73,653.92,307.52,263.38],[111,1724.83,1864.83,-140.00,1798.49,29.83,647.28,350.49,282.72],[112,1838.78,1975.78,-137.00,1885.00,8.71,712.31,381.45,251.32],[113,1988.85,2124.85,-136.00,2030.13,20.90,769.54,409.45,305.30],[114,2089.66,2224.66,-135.00,2154.94,-49.40,786.24,443.32,332.33],[115,2471.63,2605.63,-134.00,null,null,831.84,486.34,567.19],[116,2568.48,2701.48,-133.00,null,null,922.73,549.89,474.55]];
+let yr=116;
+$('#years').innerHTML=HY.map(h=>`<button data-y="${h[0]}" aria-pressed="${h[0]===yr}">${h[0]}${h[0]===116?'<small>預算案</small>':''}</button>`).join('');
+$('#years').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;yr=+b.dataset.y;$('#years').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));readout();drawCharts()});
+function readout(){const h=HY.find(x=>x[0]===yr);const pc=v=>(v/h[2]*100).toFixed(1)+'%';
+  $('#yread').innerHTML=[[h[0]+(h[0]===116?' 預算案':' 法定')+' 歲出',f2(h[2])+' 億'],['歲入',f2(h[1])+' 億'],['預算差短',f2(-h[3])+' 億'],['決算歲出',h[4]==null?'尚無':f2(h[4])+' 億'],['決算餘絀',h[5]==null?'尚無':sg(h[5])+' 億'],['教科文／社福／經發',pc(h[6])+'／'+pc(h[7])+'／'+pc(h[8])]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}
+readout();
+
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function svgSize(el){const w=el.clientWidth||600;return [w,+el.getAttribute('height')]}
+function drawHist(){const el=$('#hist'),[w,h]=svgSize(el),l=46,r=10,t=16,b=28,mx=2800;
+  const bw=(w-l-r)/HY.length,y=v=>t+(h-t-b)*(1-v/mx);
+  let s='';[0,700,1400,2100,2800].forEach(g=>{s+=`<line x1="${l}" x2="${w-r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${l-6}" y="${y(g)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${g.toLocaleString()}</text>`});
+  HY.forEach((d,i)=>{const x=l+i*bw,on=d[0]===yr;
+    s+=`<rect x="${x+bw*.15}" y="${y(d[2])}" width="${bw*.7}" height="${y(0)-y(d[2])}" fill="${on?'var(--acc)':d[0]===116?'var(--b116)':'var(--bar)'}"><title>${d[0]} 年度歲出 ${f2(d[2])} 億</title></rect>`;
+    if(d[4]!=null)s+=`<line x1="${x+bw*.1}" x2="${x+bw*.9}" y1="${y(d[4])}" y2="${y(d[4])}" stroke="var(--ink)" stroke-width="2"><title>${d[0]} 年度決算歲出 ${f2(d[4])} 億</title></line>`;
+    if(bw>26||i%2===0||on)s+=`<text x="${x+bw/2}" y="${h-8}" text-anchor="middle" font-size="11" fill="${on?'var(--ink)':'var(--mute)'}">${d[0]}</text>`});
+  s+=`<text x="${l}" y="11" font-size="12" fill="var(--mute)">歲出（億元）　━ 決算歲出</text>`;el.innerHTML=s}
+function drawShares(){const el=$('#shares'),[w,h]=svgSize(el),l=40,r=118,t=14,b=28;
+  const x=i=>l+i*(w-l-r)/(HY.length-1),y=p=>t+(h-t-b)*(1-p/40);
+  let s='';[0,10,20,30,40].forEach(g=>{s+=`<line x1="${l}" x2="${w-r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${l-6}" y="${y(g)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${g}%</text>`});
+  const yi=HY.findIndex(d=>d[0]===yr);s+=`<line x1="${x(yi)}" x2="${x(yi)}" y1="${t}" y2="${h-b}" stroke="var(--acc)" stroke-dasharray="3 3"/>`;
+  [[6,'教育科學文化','var(--acc)'],[7,'社會福利','var(--down)'],[8,'經濟發展','var(--eco)']].forEach(([c,n,col])=>{
+    const pts=HY.map((d,i)=>[x(i),y(d[c]/d[2]*100)]);
+    s+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+    s+=`<circle cx="${pts[yi][0]}" cy="${pts[yi][1]}" r="4" fill="${col}"/>`;
+    const last=pts.at(-1);s+=`<text x="${last[0]+8}" y="${last[1]+4}" font-size="12" fill="${col}">${n} ${(HY.at(-1)[c]/HY.at(-1)[2]*100).toFixed(1)}%</text>`});
+  HY.forEach((d,i)=>{if((w>560||i%2===0))s+=`<text x="${x(i)}" y="${h-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${d[0]}</text>`});
+  el.innerHTML=s}
+
+// ---------- central ----------
+// 年度, 統籌, 統籌占歲入%, 補助, 補助占歲入%
+const CEN=[[104,265.22,18.9,311.19,22.2],[107,313.69,21.4,306.70,20.9],[108,327.13,22.0,332.13,22.3],[109,329.46,20.1,397.27,24.2],[110,342.80,20.8,387.85,23.5],[111,360.56,20.9,437.20,25.3],[112,455.58,24.8,458.75,24.9],[113,480.78,24.2,569.20,28.6],[114,557.97,26.7,603.08,28.9],[115,982.64,39.8,479.29,19.4],[116,1009.27,39.3,611.70,23.8]];
+function drawCen(){const el=$('#cen'),[w,h]=svgSize(el),l=40,r=10,t=30,b=28;
+  const bw=(w-l-r)/CEN.length,y=p=>t+(h-t-b)*(1-p/70);
+  let s=`<rect x="${l}" y="4" width="12" height="12" fill="var(--acc)"/><text x="${l+18}" y="14" font-size="12" fill="var(--ink)">統籌分配稅</text><rect x="${l+110}" y="4" width="12" height="12" fill="var(--bar)"/><text x="${l+128}" y="14" font-size="12" fill="var(--ink)">上級政府補助（占歲入 %）</text>`;
+  [0,20,40,60].forEach(g=>{s+=`<line x1="${l}" x2="${w-r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${l-6}" y="${y(g)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${g}%</text>`});
+  CEN.forEach((d,i)=>{const x=l+i*bw+bw*.15,bwi=bw*.7,tot=d[2]+d[4];
+    s+=`<rect x="${x}" y="${y(d[2])}" width="${bwi}" height="${y(0)-y(d[2])}" fill="var(--acc)"><title>${d[0]} 統籌分配稅 ${f2(d[1])} 億（${d[2]}%）</title></rect>`;
+    s+=`<rect x="${x}" y="${y(tot)}" width="${bwi}" height="${y(d[2])-y(tot)}" fill="var(--bar)"><title>${d[0]} 上級政府補助 ${f2(d[3])} 億（${d[4]}%）</title></rect>`;
+    s+=`<text x="${x+bwi/2}" y="${y(tot)-5}" text-anchor="middle" font-size="11" fill="var(--ink)">${Math.round(tot)}%</text>`;
+    s+=`<text x="${x+bwi/2}" y="${h-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${d[0]===116?'116案':d[0]}</text>`;
+    if(d[0]===104)s+=`<text x="${x+bw*.85}" y="${y(4)}" font-size="10" fill="var(--mute)">105–106 缺</text>`});
+  el.innerHTML=s}
+function drawCharts(){drawHist();drawShares();drawCen();if(typeof drawTopics==='function')drawTopics()}
+
+// ---------- cities ----------
+const CT=[['新北','預算案',2701.48,2568.48,133.00,6.70,4.92,23.82,34.16,403.2],['台北','法定（已三讀）',2388.84,2382.52,6.32,9.88,0.26,1.81,38.84,241.8],['台中','預算案數字',1775.66,1702.63,73.03,6.19,4.11,null,40.09,286.6],['高雄','預算案',1929.10,1881.46,47.64,7.14,2.47,22.56,36.24,270.3]];
+const cardsC=[['歲出總額（億元）',2,v=>f2(v),2800],['戶籍人口（萬人）',9,v=>v.toFixed(1),420],['每人歲出（萬元）',5,v=>v.toFixed(2),10],['差短占歲出',6,v=>v.toFixed(2)+'%',5],['中央補助占歲入',7,v=>v==null?'未取得':v.toFixed(2)+'%',25],['教科文占歲出',8,v=>v.toFixed(2)+'%',45]];
+$('#city').innerHTML=cardsC.map(([t,c,fm,mx])=>`<div class="panel"><h3 style="margin:0 0 10px;font-size:15px">${t}</h3><div class="rows narrow">${CT.map(r=>`<div class="row${r[0]==='新北'?' hi':''}"><span>${r[0]}</span><div class="bar"><i style="width:${r[c]==null?0:Math.min(100,r[c]/mx*100)}%;--c:${NEU}"></i></div><span class="v">${fm(r[c])}</span></div>`).join('')}</div></div>`).join('');
+$('#ctab').innerHTML='<thead><tr><th>116 年度（億元）</th><th>版本</th><th>歲出</th><th>歲入</th><th>差短</th><th>戶籍人口</th></tr></thead><tbody>'+CT.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${f2(r[2])}</td><td>${f2(r[3])}</td><td>${f2(r[4])}</td><td>${r[9].toFixed(1)} 萬</td></tr>`).join('')+'</tbody>';
+
+// ---------- edu ----------
+const intf=v=>Math.round(v).toLocaleString('en-US');
+bars('#pedu',[['新北',18954,null,1],['台中',23854],['高雄',22854],['台北',29216]],{fmt:intf,c:NEU});
+bars('#pcul',[['新北',1677,null,1],['台中',1694],['高雄',2129],['台北',4574]],{fmt:intf,c:NEU});
+bars('#lvl',[['中央',4984.56,'44.0%'],['直轄市（六都）',4250.65,'37.5%',1],['縣市',2087.98,'18.4%']],{c:NEU});
+
+// ---------- shops ----------
+const SH=[['116 草案',1600,62936],['115',1300,50738],['114',1225,22768],['113',675,15924],['112',400,10542],['111',1168,16331],['110',926,21947],['107',1400,9290],['105',2395,8965],['103',2483,6057]];
+bars('#shop',SH.map((r,i)=>[r[0],r[1],null,i===0]),{fmt:intf,max:2600});
+bars('#mkt',SH.map(r=>[r[0],r[2]]),{fmt:intf,c:NEU});
+
+// topics data
+const ED=[[101,483.03,null],[102,503.96,null],[103,518.87,null],[104,534.26,546.86],[105,538.61,543.45],[106,541.84,547.69],[107,540.25,545.48],[108,544.14,null],[109,581.54,587.28],[110,614.66,620.38],[111,615.36,618.2],[112,678.22,708.91],[113,728.47,707.35],[114,737.83,734.24],[115,767.4,null],[116,866.47,null]];
+const EGRP=[["國小",315.19,15.6],["國中",131.47,16.7],["高中職",119.01,20.2],["學前（幼兒園）",108.01,21.4],["體育衛生（含營養午餐）",67.15,314.9],["行政管理（含退休人員）",66.31,58.8],["校舍建設與設備",46.49,32.9],["特殊教育",13.35,79.8],["社會教育",3.27,34.6],["軍訓教育",0.18,-32.1]];
+const EWP={"教育資源管理":{"109":[369.88,63.6,false],"110":[363.3,59.1,false],"111":[370.85,60.3,false],"112":[398.69,58.8,true],"113":[416.68,57.2,false],"114":[438.57,59.4,true],"115":[483.74,63.0,false],"116":[603.1,69.6,false]},"接受中央各部會補助":{"109":[113.62,19.5,false],"110":[143.33,23.3,false],"111":[139.99,22.7,false],"112":[172.99,25.5,true],"113":[204.38,28.1,false],"114":[183.06,24.8,true],"115":[171.26,22.3,false],"116":[142.25,16.4,false]},"教育人員退休給付":{"109":[93.99,16.2,false],"110":[103.97,16.9,false],"111":[100.46,16.3,false],"112":[102.89,15.2,true],"113":[103.32,14.2,false],"114":[112.1,15.2,true],"115":[108.6,14.2,false],"116":[117.4,13.5,false]},"其他（撫卹、慰問金、預備金、各項補助）":{"109":[4.06,0.7,false],"110":[4.06,0.7,false],"111":[4.06,0.7,false],"112":[3.66,0.5,true],"113":[4.08,0.6,false],"114":[4.11,0.6,true],"115":[3.8,0.5,false],"116":[3.71,0.4,false]}};
+const EOBJ=[["用人費用",553.86],["補助捐助獎助（7類）",242.35],["服務費用",21.92],["材料及用品費",4.53],["租金等",1.01]];
+const TR=[[102,70.99,0.0,19.45,0.0],[103,80.88,0.0,20.71,23.09],[104,96.07,0.0,21.82,26.63],[105,38.96,108.18,22.78,16.19],[106,33.34,80.06,28.02,17.11],[107,33.93,119.14,23.31,19.67],[108,37.7,73.85,39.84,12.24],[109,35.42,83.14,36.39,19.86],[110,40.87,74.2,21.98,21.17],[111,36.59,106.55,37.03,25.9],[112,45.05,96.25,30.13,7.69],[113,72.3,120.66,28.33,8.5],[114,79.3,121.42,35.46,16.4],[115,100.96,250.8,47.6,36.32],[116,103.41,223.86,43.76,11.51]];
+const TMRT=[["萬大中和樹林線二期",50.63,31.07],["基隆南港通勤軌道(基隆捷運)",50.6,34.07],["三鶯線",30.0,30.84],["汐止東湖線",28.77,37.72],["安坑線",3.72,0.18],["淡海輕軌",0.0,0.48],["環狀線北環南環",0.0,38.69],["萬大中和樹林線一期",0.0,30.71]];
+const MUN=["鶯歌陶瓷","淡水古蹟","黃金","十三行"];const MU=[[99,1.41,1.0,1.21,0.81,3.97],[100,1.89,1.4,1.16,0.86,4.82],[101,1.83,1.16,1.11,0.81,4.52],[102,1.38,0.93,0.98,0.7,3.71],[103,1.45,1.21,0.91,0.71,4.14],[104,1.42,1.14,0.96,0.76,4.2],[105,1.49,1.08,0.91,0.89,4.05],[106,1.32,0.98,0.9,0.83,3.89],[107,1.42,1.33,0.97,1.42,5.08],[108,1.29,2.68,0.99,1.46,6.25],[109,1.97,1.7,1.27,1.14,5.56],[110,1.71,1.11,1.43,0.91,4.94],[111,1.65,1.13,1.23,0.82,4.51],[112,1.59,1.39,1.25,0.91,5.02],[113,1.6,1.27,1.0,0.84,4.66],[114,1.59,1.35,1.19,1.06,null],[115,1.78,1.63,1.47,1.24,null],[116,1.86,1.77,1.34,1.25,null]];
+const MWP=[["鶯歌陶瓷","113決",8346,5130,2460,15936],["鶯歌陶瓷","116案",10096,7788,716,18599],["十三行","113決",4356,3562,508,8425],["十三行","116案",5110,6211,1222,12543],["黃金","113決",4837,4624,400,9860],["黃金","116案",5652,5535,2244,13430],["淡水古蹟","113決",6483,5006,841,12330],["淡水古蹟","116案",7668,7086,2920,17674]];
+const FB=[[109,0.74],[110,null],[111,null],[112,0.71],[113,0.74],[114,0.82],[115,1.36],[116,1.47]];
+const FEV={"新北歡樂耶誕城":{"2012":1990,"2013":2284,"2014":2280,"2015":2470,"2016":2390,"2017":2920,"2018":2939,"2019":2940,"2020":5940,"2021":5819,"2022":6930,"2023":6500,"2024":6500,"2025":7100,"2026":7300},"新北燈會":{"2020":1900,"2021":4002,"2023":3000,"2024":2930,"2025":3285,"2026":4988,"2027":4982},"河海音樂季":{"2019":2711,"2020":2700,"2021":1456,"2023":1088,"2024":2560,"2026":3995},"貢寮海洋音樂祭":{"2011":3337,"2012":2870,"2013":2880,"2014":2780,"2015":1984,"2017":2260,"2018":2100,"2023":2285},"平溪天燈節":{"2011":1237,"2012":1166,"2013":1227,"2016":1230,"2020":930,"2021":1150,"2023":1144,"2024":1157,"2025":1040,"2026":1585},"客家義民爺文化祭":{"2015":443,"2016":695,"2017":630,"2018":440,"2019":430,"2020":385,"2021":380,"2022":385,"2023":482,"2024":392,"2025":487}};
+// ---------- topics ----------
+const SC=['var(--acc)','var(--down)','var(--s3)','var(--s4)','var(--eco)','var(--s6)'];
+const legHTML=(el,items)=>{$(el).innerHTML=items.map(([n,c,line])=>`<span><i style="background:${c}${line?';height:3px':''}"></i>${esc(n)}</span>`).join('')};
+function gridl(s,l,r,w,y,ticks,fmt){ticks.forEach(g=>{s.v+=`<line x1="${l}" x2="${w-r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${l-6}" y="${y(g)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${fmt?fmt(g):g.toLocaleString()}</text>`})}
+// rows: [label, [v1,v2..] (null = missing), mark|null]
+function stack(el,rows,o){el=$(el);if(!el||!el.clientWidth)return;const w=el.clientWidth,h=+el.getAttribute('height'),l=44,r=8,t=12,b=26;
+  const mx=o.max,y=v=>t+(h-t-b)*(1-v/mx),bw=(w-l-r)/rows.length,s={v:''};gridl(s,l,r,w,y,o.ticks);
+  rows.forEach((d,i)=>{const x=l+i*bw+bw*.14,bwi=bw*.72;let acc=0;const vals=d[1];
+    if(vals.every(v=>v==null)){s.v+=`<text x="${x+bwi/2}" y="${y(0)-6}" text-anchor="middle" font-size="10" fill="var(--mute)">${d[3]||'缺'}</text>`}
+    vals.forEach((v,k)=>{if(!v)return;const c=o.hi&&o.hi(d,k)?'var(--acc)':(o.cols?o.cols[k]:SC[k]);
+      s.v+=`<rect x="${x}" y="${y(acc+v)}" width="${bwi}" height="${y(acc)-y(acc+v)}" fill="${c}"><title>${d[0]} ${o.names?o.names[k]+' ':''}${o.fmt?o.fmt(v):f2(v)} ${o.unit}</title></rect>`;acc+=v});
+    if(d[2]!=null)s.v+=`<line x1="${x-bw*.04}" x2="${x+bwi+bw*.04}" y1="${y(d[2])}" y2="${y(d[2])}" stroke="var(--ink)" stroke-width="2"><title>${d[0]} ${o.markName||'決算'} ${o.fmt?o.fmt(d[2]):f2(d[2])} ${o.unit}</title></line>`;
+    if(o.top&&acc)s.v+=`<text x="${x+bwi/2}" y="${y(acc)-4}" text-anchor="middle" font-size="10.5" fill="var(--ink)">${o.top(acc)}</text>`;
+    if(bw>30||i%2===0||i===rows.length-1)s.v+=`<text x="${x+bwi/2}" y="${h-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${d[0]}</text>`});
+  el.innerHTML=s.v}
+function lines(el,xs,series,o){el=$(el);if(!el||!el.clientWidth)return;const w=el.clientWidth,h=+el.getAttribute('height'),l=44,r=8,t=12,b=26;
+  const x=i=>l+i*(w-l-r)/(xs.length-1),y=v=>t+(h-t-b)*(1-v/o.max),s={v:''};gridl(s,l,r,w,y,o.ticks);
+  series.forEach(([n,d],k)=>{const c=SC[k];let p='',pen=false;
+    xs.forEach((yr,i)=>{const v=d[yr];if(v==null){pen=false;return}p+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true;
+      s.v+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="${c}"><title>${yr} ${n} ${v.toLocaleString()} 萬元</title></circle>`});
+    s.v+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="2.2"/>`});
+  xs.forEach((yr,i)=>{if(w>620||i%3===0||i===xs.length-1)s.v+=`<text x="${x(i)}" y="${h-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${yr}</text>`});
+  el.innerHTML=s.v}
+const figs=(el,F)=>{$(el).innerHTML=F.map(f=>`<div class="fig"><div class="l">${f[0]}</div><div class="n">${f[1]}<small>${f[2]}</small></div><div class="d">${f[3]}</div></div>`).join('')};
+const ES=[[101, [7.21, 22.52, 13.22, 9.15]], [102, [7.15, 21.36, 13.03, 9.01]], [103, [7.19, 20.73, 12.55, 9.71]], [104, [7.35, 20.2, 11.6, 9.59]], [105, [7.72, 19.57, 10.62, 9.43]], [106, [8.13, 19.23, 10.06, 9.02]], [107, [8.4, 19.59, 9.59, 8.39]], [108, [8.73, 19.86, 9.34, 7.73]], [109, [8.92, 19.95, 9.23, 7.35]], [110, [8.88, 20.25, 9.1, 7.14]], [111, [8.85, 20.77, 8.76, 7.02]], [112, [8.83, 20.9, 8.58, 7.0]], [113, [8.55, 20.25, 9.01, 6.9]], [114, [8.11, 19.47, 9.67, 6.7]], [115, [null, null, null, null]], [116, [null, null, null, null]]],ET=[[101, 36416], [102, 36562], [103, 36338], [104, 36004], [105, 35417], [106, 35285], [107, 35729], [108, 35964], [109, 36309], [110, 36681], [111, 37093], [112, 37730], [113, 37930], [114, null], [115, null], [116, null]];
+// police & fire
+const POB=[[101,114.24,null],[102,111.09,null],[103,110.4,null],[104,120.37,117.56],[105,112.66,109.34],[106,111.88,109.93],[107,111.76,110.78],[108,117.85,null],[109,116.6,119.69],[110,116.55,116.93],[111,120.79,121.58],[112,127.67,123.91],[113,136.03,129.12],[114,139.92,132.78],[115,146.49,null],[116,153.31,null]];
+const POS=[[101,null,null],[102,null,null],[103,null,null],[104,7469,11068],[105,7382,11068],[106,7553,11068],[107,7512,11068],[108,7832,11068],[109,7774,11068],[110,7558,11068],[111,7636,11070],[112,7558,11070],[113,7542,11070],[114,7499,null],[115,null,null],[116,null,null]];
+const FIB=[[101,34.09,null],[102,30.5,null],[103,30.76,null],[104,30.7,31.2],[105,35.53,35.26],[106,32.76,33.36],[107,34.02,33.96],[108,35.84,null],[109,37.17,39.2],[110,38.97,41.19],[111,38.7,40.45],[112,42.09,42.41],[113,46.76,46.65],[114,56.82,54.41],[115,60.99,null],[116,60.58,null]];
+const FIS=[[101,2087,2153],[102,2098,2173],[103,2127,2193],[104,2123,2213],[105,2140,2263],[106,2147,2313],[107,2210,2333],[108,2248,2463],[109,2357,2583],[110,2412,2583],[111,2446,2583],[112,2425,2663],[113,null,null],[114,null,null],[115,null,null],[116,null,null]];
+figs('#pfigs',[['警察局預算（116 預算案）','153.31','億元','101 年度 114.24 億（+34%）'],['消防局預算（116 預算案）','60.58','億元','101 年度 34.09 億（+78%）'],['每位警察服務','537','人','113 年，六都最多；台北 321 人']]);
+legHTML('#pleg1',[['預算數','var(--bar)'],['116 預算案','var(--acc)'],['決算','var(--ink)',1]]);
+legHTML('#pleg2',[['現有警察','var(--s3)'],['編制員額','var(--ink)',1]]);
+legHTML('#pleg3',[['預算數','var(--bar)'],['116 預算案','var(--acc)'],['決算','var(--ink)',1]]);
+legHTML('#pleg4',[['現有消防人員','var(--s3)'],['預算員額','var(--ink)',1]]);
+bars('#pot',[['警察 109',11.79],['警察 115',12.10],['警察 116 案',12.27,null,1],['消防 109',4.00],['消防 112',4.77],['消防 113',5.37],['消防 116 案',6.65,null,1]],{c:NEU,max:13});
+bars('#pwork',[['刑案 113 年',62682],['刑案 114 年',111182,'原因沒查'],['交通事故 113 年',46332],['交通事故 114 年',55312],['急救送醫 104 年',138514],['急救送醫 112 年',165345]],{fmt:v=>v.toLocaleString()+' 件',c:NEU,max:170000});
+
+legHTML('#eleg2',[['幼兒園','var(--s4)'],['國小','var(--s3)'],['國中','var(--down)'],['高中職','var(--bar)']]);
+figs('#esfigs',[['學生總數（114 學年度）','43.9','萬人','101 學年度 52.1 萬（−16%）'],['老師（113 學年度）','3.79','萬人','101 學年度 3.64 萬（+4%）'],['每位學生分到的教育局預算（粗算）','16.8','萬元','114 年度；101 年度約 9.3 萬']]);
+// preschool
+const PRB=[[109,[12.87,7.62,7.75,1.54,2.28]],[110,[16.02,8.86,11.07,3.0,1.43]],[111,[21.19,8.32,18.39,4.62,1.29]],[112,[28.1,9.9,21.48,3.56,1.31]],[113,[29.4,9.99,21.76,3.56,1.31]],[114,[21.46,10.25,31.12,3.62,1.33]],[115,[20.59,11.84,31.58,4.69,1.51]],[116,[16.93,14.01,32.34,5.93,1.85]]];
+const PRBN=['未滿 2 歲育兒津貼','公共托育（公私協力）','準公共化與托育管理','合作聯盟托嬰／居家托育','其他托育'],PRBC=['var(--s4)','var(--acc)','var(--s3)','var(--down)','var(--bar)'];
+const PRS=[[109,4532],[110,5227],[111,6067],[112,null],[113,null],[114,null],[115,6565],[116,null]];
+const PEB=[[109,null,49.97],[110,44.65,61.14],[111,72.62,78.83],[112,88.98,91.51],[113,117.36,93.60],[114,102.17,96.56],[115,101.72,null],[116,108.01,null]];
+const PKS=[[109,89211],[110,88778],[111,88525],[112,88341],[113,85532],[114,81149],[115,null],[116,null]];
+figs('#prfigs',[['0–2 歲托育相關（116 預算案）','71.06','億元','109 年度 32.06 億'],['學前教育（116 預算案）','108.01','億元','111 年度 72.62 億'],['公共托育中心','130','家','6,565 個名額（2026 年 5 月）']]);
+legHTML('#prleg1',PRBN.map((n,k)=>[n,PRBC[k]]));
+legHTML('#prleg3',[['預算數','var(--bar)'],['116 預算案','var(--acc)'],['決算','var(--ink)',1]]);
+bars('#prpub',[['108 年',3812,'70 家'],['109 年',4532,'86 家'],['110 年',5227,'101 家'],['111 年',6067,'120 家'],['2026 年 1 月',6325,'125 家'],['2026 年 5 月',6565,'130 家',1]],{fmt:v=>v.toLocaleString(),c:NEU});
+bars('#prkg',[['一般私立',52916,'443 園'],['公立',30799,'240 園',1],['準公共',22611,'312 園'],['非營利',6352,'48 園']],{fmt:v=>v.toLocaleString(),c:NEU});
+// roads
+const RB=[[101,17.02],[102,19.45],[103,20.71],[104,21.82],[105,22.78],[106,28.02],[107,23.31],[108,39.84],[109,36.39],[110,21.98],[111,37.03],[112,30.13],[113,28.33],[114,35.46],[115,47.6],[116,43.76]];
+const RS={105:153,108:156,109:156,112:156,113:156,115:158,116:158};
+const RCN=['路面養護改善','附屬設施、人行環境','橋梁養護與耐震','路燈','委託公所等拓寬','中央競爭型道路品質','其他'],RCC=['var(--acc)','var(--s3)','var(--down)','var(--s4)','var(--s6)','var(--eco)','var(--bar)'];
+const RC=[[109,[6.0,4.59,3.72,3.93,3.62,12.28,1.09]],[110,[5.5,4.71,3.33,1.89,3.26,1.2,0.89]],[111,[5.5,5.38,3.23,1.94,3.26,15.4,1.06]],[112,[6.71,4.81,3.46,2.12,4.55,6.04,1.07]],[113,[6.75,4.85,4.22,4.15,4.59,1.25,1.12]],[114,[7.85,7.5,3.63,4.14,6.89,3.15,0.87]],[115,[11.8,11.76,6.89,4.14,6.97,1.67,2.89]],[116,[12.27,10.6,6.67,4.14,6.97,0,0.82]]];
+figs('#rfigs',[['養護工程處歲出（116 預算案）','43.76','億元','101 年度 17.02 億'],['路面養護改善（116 預算案）','12.27','億元','109 年度 6.00 億'],['職員預算員額（116）','158','人','105 年度 153 人']]);
+legHTML('#rleg3',RCN.map((n,k)=>[n,RCC[k]]));
+const DP=[["石門", -21.4, 19.9, 30, 328, 9828], ["貢寮", -19.8, 24.2, 32, 319, 10195], ["平溪", -19.5, 32.5, 33, 117, 3845], ["雙溪", -19.3, 62.4, 31, 236, 7323], ["瑞芳", -13.8, 52.8, 62, 564, 34998], ["金山", -12.3, 44.3, 35, 557, 19481], ["石碇", -11.8, 34.0, 32, 213, 6825], ["萬里", -11.5, 30.6, 32, 622, 19899], ["坪林", -7.6, 48.0, 29, 208, 6038], ["永和", -6.5, 30.3, 119, 1760, 209415], ["三芝", -6.1, 194.2, 40, 549, 21955], ["樹林", -4.6, 38.6, 79, 2227, 175932], ["中和", -3.1, 46.5, 143, 2808, 401542], ["蘆洲", -2.9, 29.5, 93, 2095, 194877], ["三重", -1.6, 32.5, 178, 2148, 382340], ["板橋", -1.0, 41.4, 205, 2668, 546873], ["深坑", -0.9, 28.4, 29, 810, 23478], ["泰山", -0.6, 53.6, 46, 1704, 78369], ["三峽", 0.6, 42.7, 61, 1884, 114913], ["新莊", 1.3, 20.2, 148, 2835, 419512], ["新店", 1.3, 34.7, 140, 2179, 305103], ["土城", 1.8, 53.3, 104, 2334, 242776], ["鶯歌", 2.5, 33.4, 57, 1569, 89423], ["汐止", 7.3, 57.0, 85, 2495, 212090], ["五股", 13.1, 31.2, 48, 1983, 95174], ["八里", 14.2, 52.3, 39, 1117, 43576], ["淡水", 26.9, 61.6, 83, 2535, 210398], ["林口", 35.3, 51.4, 48, 2909, 139655]];const CSF=[[104, 9431, 7897, 2087, 5945, 25360, 63.9], [108, 9743, 7632, 2336, 6287, 25998, 64.7], [112, 9862, 7632, 2537, 6121, 26152, 64.7], [115, 10047, 7780, 2784, 6331, 26942, 66.8], [116, 10060, 7780, 2876, 6389, 27105, 67.2]];
+figs('#dpfigs',[['28 區區公所職員（116）','2,061','人','104 年度 2,057 人'],['林口人口 105→115','+35.3','%','10.3 萬變 14.0 萬'],['每位職員服務（115）','1,953','人','林口 2,909、平溪 117']]);
+{const L=-40,R=100,pos=v=>((Math.max(L,Math.min(R,v))-L)/(R-L)*100),z=pos(0);
+ const bar=(v,c)=>{const a=pos(v),l=Math.min(a,z),w=Math.abs(a-z);return `<div class="dvt"><i class="z" style="left:${z}%"></i><i style="left:${l}%;width:${w}%;background:${c}"></i></div><span class="dvn">${v>0?'+':''}${v.toFixed(1)}%${v>R?' ›':''}</span>`};
+ $('#dpg').innerHTML='<div class="dvh"><span>區</span><span>人口</span><span>區公所預算</span><span>職員／每人服務</span></div>'+DP.map(d=>`<div class="dvr"><span>${esc(d[0])}</span><div class="dvc">${bar(d[1],'var(--s3)')}</div><div class="dvc">${bar(d[2],'var(--bar)')}</div><span class="dvs">${d[3]} 人／${d[4].toLocaleString()}</span></div>`).join('')}
+$('#dptab').innerHTML='<thead><tr><th>年度</th><th>職員</th><th>警察</th><th>消防</th><th>工</th><th>合計</th><th>每萬人</th></tr></thead><tbody>'+CSF.map(r=>`<tr><td>${r[0]}${r[0]===116?' 案':''}</td>${r.slice(1,6).map(v=>`<td>${v.toLocaleString()}</td>`).join('')}<td>${r[6]}</td></tr>`).join('')+'</tbody>';
+// top spending
+figs('#tpfigs',[['獎補助費（116 預算案）','1,439.97','億元','占歲出 53.3%'],['教育資源管理','603.10','億元','單一工作計畫，占歲出 22.3%'],['總預算 106→116','+72.8','%','1,563 億變 2,701 億']]);
+bars('#tpobj',[['獎補助費',1439.97,'53.3%',1],['資本支出',543.33,'20.1%'],['人事費',409.66,'15.2%'],['業務費',276.21,'10.2%'],['債務費',19.19,'0.7%'],['預備金',13.12,'0.5%']],{c:NEU});
+bars('#tpgrow',[['教育局＋體育局',338.6,'+61%',1],['社會局＋衛生局',306.21,'+136%',1],['交通局＋捷運局',214.53,'+187%'],['本府各處會及區公所',59.21,'+55%'],['統籌支撥科目',45.68,'+83%'],['警察局',41.43,'+37%'],['環境保護局',35.73,'+40%'],['消防局',26.61,'+78%'],['財政局',18.94,'+86%'],['文化局',13.05,'+75%']],{c:NEU});
+bars('#tptop',[['教育局 教育資源管理',603.1,119.36,1],['社會局 社政業務',323.08,54.96],['捷運局 撥捷運建設基金',163.76,-40.0],['教育局 接受中央補助',142.25,-29.01],['警察局 各分局一般行政',124.06,7.22],['教育局 教育人員退休給付',117.4,8.8],['長照處 長照業務',114.24,10.45],['交通局 交通工程及管理',101.52,2.15],['環保局 一般行政',67.92,4.53],['捷運局 交通工程及管理',60.02,16.06],['統籌 公務人員退休撫卹',54.8,8.89],['消防局 一般行政',44.18,2.94],['養護處 交通工程及管理',41.48,-4.65],['水利局 環保業務',32.37,-6.41],['環保局 廢棄物處理',29.96,1.36],['統籌 災害準備金',28.0,1.0],['衛生局 衛生業務',27.32,-5.29],['環保局 垃圾清運',23.21,1.26],['體育局 體育管理',23.2,-9.14],['財政局 債務付息',19.19,1.15]],{c:NEU});
+// markets
+const MAB=[[103,1.89,null],[104,1.97,null],[105,2.08,null],[106,2.15,null],[107,2.13,null],[108,2.73,null],[109,4.59,3.17],[110,2.90,null],[111,5.61,null],[112,2.93,1.51],[113,2.44,0.97],[114,3.74,2.11],[115,6.55,4.73],[116,7.21,5.32]];
+figs('#mafigs',[['市場處預算（116 預算案）','7.21','億元','103 年度 1.89 億'],['市場設施工程（116 預算案）','5.32','億元','113 年度 0.97 億'],['自營市場與攤集場攤位','3,435','攤','38 處，2018 年']]);
+legHTML('#maleg1',[['市場設施工程','var(--acc)'],['其他（管理、人事等）','var(--bar)'],['只有總額','var(--s3)']]);
+bars('#maproj',[['淡水竹圍（與警察局合建）',7.44,'新市場'],['金山第一',5.72,'140 攤'],['萬里',3.50,'33 攤'],['林口（109 啟用）',3.04,'41 攤'],['汐止中正',2.99,'76 攤'],['五股（111 啟用）',0.85,'新 102 攤'],['金山中繼市場',0.81,''],['樹林保安攤集場整修',0.71,'138 攤'],['新莊第一原址整修',0.70,'301 攤'],['三峽環境品質提升',0.19,'180 攤']],{c:NEU,max:8});
+{const R=[['林口','拆除重建','3.04','109 年 6 月啟用'],['五股','新闢（停車場一樓）','0.85','111 年 7 月啟用'],['樹林保安','整修','0.71','111 年 10 月啟用'],['八里龍形','新建','—','112 年 11 月啟用'],['三峽','整修','0.19','114 年 8 月啟用'],['板橋黃石','民間投資改建','—','114 年 7 月啟用，一樓約 30 家攤商'],['金山中繼','中繼市場','0.81','115 年 3 月啟用'],['新莊第一','原址整修','0.70','115 年 10 月重新開幕；異地改建預計 2032 年完工'],['汐止中正','拆除重建','2.99','115 年 8 月上梁，目標年底啟用'],['新莊興化','委託民間興建','—','原訂 113 年底完工，市府說 115 年底完成'],['淡水竹圍','新建','7.44','預計 115 年 12 月動工'],['萬里','拆除重建','3.50','委託可行性評估，預計 117 年下半年完工'],['金山第一','拆除重建','5.72','拆除延後，預計 117 年底完工'],['永和新生','改建','—','預計 118 年中完工']];
+ $('#matab').innerHTML='<thead><tr><th>市場</th><th>類型</th><th>總經費（億元）</th><th>進度</th></tr></thead><tbody>'+R.map(r=>`<tr><td>${esc(r[0])}</td><td style="text-align:left">${esc(r[1])}</td><td>${r[2]}</td><td style="text-align:left">${esc(r[3])}</td></tr>`).join('')+'</tbody>'}
+bars('#mastall',[['新莊第一',301],['泰山',216],['瑞芳第一',201],['三峽',180],['汐止秀豐攤集場',165],['永和永安',155],['板橋湳興',145],['金山第一',140,null,1],['樹林保安攤集場',138],['板橋黃石',133]],{fmt:v=>v+' 攤',c:NEU});
+// sports
+const SPB=[[100,4.82,3.91],[101,10.25,9.99],[102,18.02,17.64],[103,22.56,22.34],[104,14.41,14.20],[105,7.00,null],[106,7.23,null],[107,5.47,null],[108,6.92,null],[109,8.53,null],[110,9.67,null],[111,6.06,null],[112,8.56,null],[113,17.18,16.30],[114,24.02,22.84],[115,33.68,null],[116,24.65,null]];
+const SPU={113:[1136.3,430.6],114:[1034.3,441.7]};
+figs('#spfigs',[['體育局預算（116 預算案）','24.65','億元','115 年度 33.68 億最高'],['16 座運動中心使用人次','1,034','萬人次','114 年；113 年 1,136 萬'],['每位市民分到','611','元','116 預算案；105 年度 176 元']]);
+legHTML('#spleg1',[['預算數','var(--bar)'],['116 預算案','var(--acc)'],['決算','var(--ink)',1]]);
+legHTML('#spleg2',[['國民運動中心','var(--s3)'],['運動園區與體育館','var(--s4)']]);
+bars('#spctr',[["三重", 645, "74 萬人次（-23%）"], ["汐止", 536, "45 萬人次（-38%）"], ["林口", 512, "78 萬人次（+2%）"], ["蘆洲", 487, "56 萬人次（-3%）"], ["新莊", 460, "86 萬人次（-16%）"], ["新店", 433, "162 萬人次（+42%）"], ["中和", 394, "56 萬人次（+33%）"], ["土城", 392, "129 萬人次（+84%）"], ["五股", 306, "27 萬人次（+1%）"], ["淡水", 300, "33 萬人次（-38%）"], ["永和", 279, "79 萬人次（+10%）"], ["板橋", 246, "52 萬人次（-52%）"], ["三峽", 240, "20 萬人次（-58%）"], ["樹林", 223, "66 萬人次（-33%）"], ["泰山", 166, "62 萬人次（-30%）"], ["鶯歌（併入三峽）", 0, "10 萬人次（+8%）"]],{fmt:v=>v?v+' 萬元':'—',c:NEU,max:700});
+bars('#sppark',[['樹林體育園區',87.9,'113 年 94.7 萬'],['泰山體育園區',84.2,'113 年 88.8 萬'],['板橋第二運動場',83.7,'113 年 88.5 萬'],['板橋第一運動場',74.6,'113 年 48.3 萬'],['新莊體育園區',69.9,'113 年 77.4 萬'],['板樹體育館',26.4,'113 年 17.8 萬'],['泰山體育館',13.6,'113 年 13.8 萬'],['中角灣水上運動中心',1.3,'113 年 1.2 萬'],['八里水上運動中心',0.1,'113 年 0.1 萬']],{fmt:v=>v+' 萬',c:NEU,max:100});
+bars('#spnew',[['第一批 11 座運動中心與運動公園',64.99,'99–107 年度，已完工'],['蘆洲第二（湧蓮寺大樓）',17.00,'預計 115 年 10 月啟用'],['新莊第二',15.74,'114–120 年度，設計中'],['板橋第二',13.53,'112–116 年度，預計 115 年 10 月完工'],['五股、瑞芳運動公園',2.40,'107–108 年度'],['中和第二',0,'企業捐建，115 年動土']],{fmt:v=>v?v.toFixed(2)+' 億':'捐建',c:NEU,max:70});
+// citizen voice
+figs('#vfigs',[['1999 市政專線（113 年）','95.5','萬通','104 年 143.1 萬通'],['其中登錄為陳情','16.6','萬件','113 年；109–111 年較少'],['民調「交通最該加強」','13.7','%','114 年受訪者；111 年 24.4%']]);
+bars('#v1999',[['噪音污染',39815,'環保局',1],['勞資權益及法令',32205,'勞工局',1],['停車收費',32133,'交通局',1],['公司工廠登記',29595,'經發局'],['公寓大廈管理',28031,'工務局'],['老人健保補助',23619,'社會局'],['租金補貼',22949,'城鄉局'],['交通號誌標線',20107,'交通局'],['環境髒亂',17153,'環保局'],['公車服務管理',16353,'交通局'],['身障證明及補助',15348,'社會局'],['違建',13470,'工務局']],{fmt:v=>v.toLocaleString(),c:NEU,max:40000});
+bars('#vpoll',[['交通狀況',13.7,null,1],['社會福利',6.8],['警政治安',5.1],['經濟與就業',3.1],['公共建設',2.9],['環境保護',2.6],['教育品質',2.1],['觀光旅遊',1.8],['用路品質',1.6],['醫療衛生',1.4]],{fmt:v=>v.toFixed(1)+'%',c:NEU,max:15});
+{const R=[['噪音','1999 第 1 名，3.98 萬通','環保局「環保業務」整個計畫 2.29 億，噪音拆不出來','0.09%','no','沒有，併在環保業務計畫',''],
+['勞資權益','1999 第 2 名，3.22 萬通','勞工局 6.5 億，主要是諮詢和勞檢人力','0.25%','no','沒有，併在人力和業務費',''],
+['停車','1999 第 3 名「停車收費」，3.21 萬通','不在總預算：停車場作業基金收入 25.4 億、用途 14.7 億','—','no','不在總預算，在停車場作業基金',''],
+['交通','民調優先加強第 1 名','交通局、捷運局、養護處、新建處 435.7 億，捷運局占 250.8 億','16.7%','ok','有，分在 4 個機關','tra'],
+['老人健保補助','1999 第 6 名，2.36 萬通','社會局 44.0 億，來電多為詢問資格','1.7%','ok','有',''],
+['租金補貼','1999 第 7 名，2.29 萬通','城鄉局 9.2 億，主要是中央的錢','0.35%','ok','有，多數是中央補助',''],
+['環境髒亂與垃圾','1999 第 9 名，1.72 萬通','環保局 116.6 億，多數是清潔隊人力','4.5%','ok','有','san'],
+['身障補助','1999 第 11 名，1.53 萬通','社會局身障生活補助 31.0 億，每月約 4.8 萬人領','1.2%','ok','有',''],
+['醫療','110 年民調優先加強第 2 名','衛生局 145.4 億，約 8 成是長照','5.6%','ok','有','hea'],
+['治安','民調排第 3，滿意度 76.9%','警察局 146.5 億，主要是員警人事','5.6%','ok','有','pol']];
+ $('#vtab').innerHTML='<thead><tr><th>議題</th><th>市民怎麼反映</th><th>對應預算（115）</th><th>占總預算</th><th>預算書有沒有對應科目</th></tr></thead><tbody>'+R.map(r=>`<tr><td style="text-align:left">${esc(r[0])}${r[6]?`<br><button class="go" data-go="${r[6]}">看專題</button>`:''}</td><td style="text-align:left">${esc(r[1])}</td><td style="text-align:left">${esc(r[2])}</td><td>${r[3]}</td><td class="${r[4]}" style="text-align:left">${esc(r[5])}</td></tr>`).join('')+'</tbody>'}
+const CMP6={"edu": [{"t": "每人教育局預算（元）", "r": [["台北", 33448.0, "占總預算 33.85%", 0], ["桃園", 25895.0, "占總預算 32.62%", 0], ["高雄", 24152.0, "占總預算 33.84%", 0], ["台中", 23213.0, "占總預算 37.47%", 0], ["新北", 21490.0, "占總預算 32.07%", 1], ["台南", 17278.0, "占總預算 27.04%", 0]], "u": "元", "d": 0, "m": 35120.4, "n": ""}, {"t": "每位公立國中小學生分到的教育局預算（萬元）", "r": [["台北", 49.5122, "學生 16.3 萬人；生師比 11.6", 0], ["高雄", 34.9501, "學生 18.7 萬人；生師比 12.4", 0], ["新北", 32.5714, "學生 26.6 萬人；生師比 12.7", 1], ["桃園", 32.3752, "學生 18.9 萬人；生師比 12.5", 0], ["台中", 30.0886, "學生 22.1 萬人；生師比 12.4", 0], ["台南", 24.8115, "學生 12.8 萬人；生師比 11.7", 0]], "u": "萬元", "d": 1, "m": 51.98781, "n": "教育局預算也包含高中職、幼兒園和行政，除以國中小學生只是粗略比較。台北市立高中多，每生金額會被拉高；台南高中職多為國立。"}], "pre": [{"t": "公共托育名額，每 100 名 114 年新生兒（名）", "r": [["新北", 42.1, "6,370 名、126 家", 1], ["高雄", 17.8, "2,164 名、67 家", 0], ["台北", 16.0, "1,976 名、93 家", 0], ["桃園", 14.5, "1,883 名、57 家", 0], ["台中", 11.2, "1,404 名、48 家", 0], ["台南", 4.3, "304 名、17 家", 0]], "u": "名", "d": 1, "m": 44.205000000000005, "n": "公共托育＝公設民營托嬰中心＋托育家園，114 年底核定名額。出生數取自戶政季刊，還待核對。"}, {"t": "公立和非營利幼兒園就學人數（114 學年，人）", "r": [["新北", 26015.0, "公立 21,606、非營利 4,409", 1], ["台北", 21562.0, "公立 15,696、非營利 5,866", 0], ["台中", 17312.0, "公立 13,467、非營利 3,845", 0], ["桃園", 16917.0, "公立 10,689、非營利 6,228", 0], ["高雄", 16837.0, "公立 10,660、非營利 6,177", 0], ["台南", 9598.0, "公立 7,850、非營利 1,748", 0]], "u": "人", "d": 0, "m": 27315.75, "n": "只有人數，各市托育和學前的錢分散在社會局、教育基金、婦幼局，沒有能直接比的金額。"}], "tra": [{"t": "每人交通加捷運預算（元）", "r": [["桃園", 8701.0, "交通 2,894、捷運 5,808；占總預算 10.96%", 0], ["台北", 8487.0, "交通 3,831、捷運 4,656；占總預算 8.59%", 0], ["新北", 8170.0, "交通 2,618、捷運 5,552；占總預算 12.19%", 1], ["高雄", 3896.0, "交通 2,169、捷運 1,726；占總預算 5.46%", 0], ["台中", 2012.0, "交通 1,735、捷運 277；占總預算 3.25%", 0], ["台南", 1580.0, "交通 1,580、捷運 無捷運局；占總預算 2.47%", 0]], "u": "元", "d": 0, "m": 9136.050000000001, "n": "捷運工程局的預算跟著工程進度起伏，某一年高不代表每年都高。台北交通局含公共運輸處約 65 億，多是公車補貼。"}], "rod": [{"t": "每人道路養護與新建機關預算（元）", "r": [["台北", 4858.0, "占總預算 4.92%", 0], ["台南", 3569.0, "占總預算 5.59%", 0], ["台中", 2323.0, "占總預算 3.75%", 0], ["高雄", 1671.0, "占總預算 2.34%", 0], ["新北", 1371.0, "占總預算 2.05%", 1], ["桃園", 1263.0, "占總預算 1.59%", 0]], "u": "元", "d": 0, "m": 5100.900000000001, "n": "新北是養工處加新工處；台北含公園路燈處；台南只有工務局。各市機關分工不同，總額只能大概比。"}, {"t": "每人路面刨鋪預算（元）", "r": [["台北", 724.0, "17.50 億", 0], ["台中", 464.0, "13.30 億", 0], ["桃園", 428.0, "10.10 億", 0], ["高雄", 332.0, "8.98 億", 0], ["新北", 304.0, "12.27 億", 1], ["台南", 225.0, "4.14 億（115案）", 0]], "u": "元", "d": 0, "m": 760.2, "n": "挑出各市「路面刨除加封、道路改善」這類可比的項目。都不含區公所的道路經費；桃園走道路基金。"}], "san": [{"t": "每人環保局預算（元）", "r": [["台北", 3511.0, "占總預算 3.55%", 0], ["桃園", 3142.0, "占總預算 3.96%", 0], ["新北", 3127.0, "占總預算 4.67%", 1], ["台南", 2716.0, "占總預算 4.25%", 0], ["台中", 2375.0, "占總預算 3.83%", 0], ["高雄", 2296.0, "占總預算 3.22%", 0]], "u": "元", "d": 0, "m": 3686.55, "n": ""}, {"t": "每公噸一般垃圾分到的環保局預算（元）", "r": [["台北", 27415.0, "113 年清運 31.0 萬噸；回收率 70.8%", 0], ["新北", 19043.0, "113 年清運 66.2 萬噸；回收率 66.32%", 1], ["桃園", 14456.0, "113 年清運 51.3 萬噸；回收率 58.33%", 0], ["台中", 12755.0, "113 年清運 53.4 萬噸；回收率 65.57%", 0], ["台南", 11136.0, "113 年清運 45.0 萬噸；回收率 59.7%", 0], ["高雄", 9978.0, "113 年清運 62.2 萬噸；回收率 63.02%", 0]], "u": "元", "d": 0, "m": 28785.75, "n": "環保局預算也包含污染管制、焚化廠等，不全是清潔隊；台北、高雄、桃園還含所屬焚化或環境管理機關。"}, {"t": "每輛垃圾回收清除車服務的人口（人）", "r": [["台北", 2472.0, "978 輛", 0], ["高雄", 2252.0, "1,200 輛", 0], ["台中", 2142.0, "1,338 輛", 0], ["桃園", 2023.0, "1,166 輛", 0], ["台南", 1944.0, "948 輛", 0], ["新北", 1797.0, "2,243 輛", 1]], "u": "人", "d": 0, "m": 2595.6, "n": "清潔人員沒有六都同口徑的數字：新北 5,605 人、台北 6,529 人、桃園 3,056 人，期別不同，所以沒畫。"}], "pol": [{"t": "每人警察局預算（元）", "r": [["台北", 6591.0, "占總預算 6.67%", 0], ["桃園", 4669.0, "占總預算 5.88%", 0], ["高雄", 4463.0, "占總預算 6.25%", 0], ["台南", 4370.0, "占總預算 6.84%", 0], ["台中", 4309.0, "占總預算 6.96%", 0], ["新北", 3802.0, "占總預算 5.67%", 1]], "u": "元", "d": 0, "m": 6920.55, "n": ""}, {"t": "每位現有警察服務的人口（人）", "r": [["新北", 534.0, "現有 7,542 人；現有/編制 68%", 1], ["桃園", 490.0, "現有 4,809 人；現有/編制 81%", 0], ["台中", 440.0, "現有 6,506 人；現有/編制 86%", 0], ["台南", 420.0, "現有 4,385 人；現有/編制 81%", 0], ["高雄", 383.0, "現有 7,053 人；現有/編制 83%", 0], ["台北", 311.0, "現有 7,754 人；現有/編制 78%", 0]], "u": "人", "d": 0, "m": 560.7, "n": "越長代表每位警察要服務的人越多。現有警力是 113 年的數字。"}, {"t": "每人消防局預算（元）", "r": [["台南", 2051.0, "占總預算 3.21%", 0], ["台北", 1807.0, "占總預算 1.83%", 0], ["桃園", 1728.0, "占總預算 2.18%", 0], ["新北", 1503.0, "占總預算 2.24%", 1], ["台中", 1327.0, "占總預算 2.14%", 0], ["高雄", 1201.0, "占總預算 1.68%", 0]], "u": "元", "d": 0, "m": 2153.55, "n": ""}, {"t": "每位消防人員服務的人口（人）", "r": [["高雄", 1653.0, "編制內 1,635 人", 0], ["新北", 1599.0, "編制內 2,520 人", 1], ["台中", 1547.0, "編制內 1,852 人", 0], ["台南", 1433.0, "編制內 1,286 人", 0], ["桃園", 1346.0, "編制內 1,752 人", 0], ["台北", 1329.0, "編制內 1,819 人", 0]], "u": "人", "d": 0, "m": 1735.65, "n": "114 年消防編制內正式人員，看不出是否包含職員。"}], "hea": [{"t": "每人衛生局預算（元）", "r": [["台南", 6082.0, "占總預算 9.52%", 0], ["高雄", 4513.0, "占總預算 6.32%", 0], ["台中", 3832.0, "占總預算 6.19%", 0], ["新北", 3740.0, "占總預算 5.58%", 1], ["台北", 2504.0, "占總預算 2.53%", 0], ["桃園", 1771.0, "占總預算 2.23%", 0]], "u": "元", "d": 0, "m": 6386.1, "n": "新北含高齡長照處；桃園長照放在社會局，所以衛生局看起來小。"}, {"t": "每位 65 歲以上市民的長照經費（元）", "r": [["台南", 22341.0, "88.0 億（115法定）；65 歲以上 39.4 萬人", 0], ["台中", 17555.0, "91.4 億；65 歲以上 52.1 萬人", 0], ["高雄", 17122.0, "100.0 億；65 歲以上 58.4 萬人", 0], ["新北", 13592.0, "114.2 億；65 歲以上 84.1 萬人", 1], ["桃園", 11958.0, "49.4 億；65 歲以上 41.3 萬人", 0], ["台北", null, "不能比：中央長照補助用追加預算放社會局", 0]], "u": "元", "d": 0, "m": 23458.05, "n": "長照經費含中央補助併列。各市放在不同機關：新北在高齡長照處、桃園在社會局。高雄是新聞說法。"}, {"t": "長照 2.0 涵蓋率（114 年，%）", "r": [["台南", 103.01, "使用 7.7 萬人；65 歲以上占 21.36%", 0], ["台中", 97.82, "使用 9.3 萬人；65 歲以上占 18.17%", 0], ["高雄", 97.52, "使用 10.9 萬人；65 歲以上占 21.61%", 0], ["新北", 89.79, "使用 13.6 萬人；65 歲以上占 20.85%", 1], ["桃園", 88.26, "使用 6.5 萬人；65 歲以上占 17.5%", 0], ["台北", 64.57, "使用 7.6 萬人；65 歲以上占 25.04%", 0]], "u": "%", "d": 1, "m": 108.16050000000001, "n": "衛福部算法，服務使用人數除以推估需要長照的人數，所以可能超過 100%。"}], "mus": [{"t": "每人市立博物館、美術館預算（元）", "r": [["桃園", 566.0, "2 館、13.36 億", 0], ["台北", 497.0, "3 館、12.01 億", 0], ["新北", 213.0, "5 館、8.58 億", 1], ["高雄", 172.0, "3 館、4.66 億", 0], ["台中", 122.0, "2 館、3.50 億", 0], ["台南", 45.0, "1 館、0.83 億（115）", 0]], "u": "元", "d": 0, "m": 594.3000000000001, "n": "台北不含動物園（8.94 億）；北美館含擴建 4.31 億；桃園美術館含中壢新館工程 8.34 億。台南只有美術館的行政法人補助，市立博物館沒有單列。"}, {"t": "每人文化局及所屬預算（元）", "r": [["台北", 2984.0, "占總預算 3.02%", 0], ["桃園", 1497.0, "占總預算 1.89%", 0], ["台南", 1336.0, "占總預算 2.09%", 0], ["高雄", 1070.0, "占總預算 1.5%", 0], ["台中", 793.0, "占總預算 1.28%", 0], ["新北", 753.0, "占總預算 1.12%", 1]], "u": "元", "d": 0, "m": 3133.2000000000003, "n": "含館所和圖書館。台南、高雄的文化局含館所補助。"}], "fes": [{"t": "每人大型節慶活動預算（元）", "r": [["桃園", 70.0, "1.66 億", 0], ["台北", 59.0, "1.42 億", 0], ["台中", 47.0, "1.34 億（116法定）", 0], ["新北", 36.0, "1.47 億", 1], ["台南", 36.0, "0.66 億（115案）", 0], ["高雄", null, "沒查到", 0]], "u": "元", "d": 0, "m": 73.5, "n": "各市把能點名的燈會、跨年等活動逐項加起來，口徑不一：新北只有觀旅局一筆總額，另有文化局節慶 0.23 億、兒童藝術節 0.21 億沒算進去。"}, {"t": "每人觀光局預算（元）", "r": [["桃園", 383.0, "占總預算 0.48%", 0], ["台北", 317.0, "占總預算 0.32%", 0], ["高雄", 311.0, "占總預算 0.44%", 0], ["台南", 213.0, "占總預算 0.33%", 0], ["台中", 208.0, "占總預算 0.34%", 0], ["新北", 199.0, "占總預算 0.3%", 1]], "u": "元", "d": 0, "m": 402.15000000000003, "n": ""}], "sho": [{"t": "每人商圈輔導預算（元）", "r": [["台北", 43.0, "10,400 萬", 0], ["台中", 9.0, "2,600 萬（116法定）", 0], ["桃園", 7.0, "1,700 萬（115法定）", 0], ["台南", 7.0, "1,300 萬（115案）", 0], ["新北", 6.0, "2,600 萬", 1], ["高雄", null, "只有 28 萬元", 0]], "u": "元", "d": 0, "m": 45.15, "n": "台北商業處含台灣年、臺北生活節等活動；台中扣掉節慶和消費回饋；高雄預算書寫明商圈只有 28 萬元，另有夜市優惠券 0.15 億放在市場計畫。"}, {"t": "每人經發局及所屬預算（元）", "r": [["台北", 1161.0, "占總預算 1.17%", 0], ["台南", 530.0, "占總預算 0.83%", 0], ["台中", 526.0, "占總預算 0.85%", 0], ["桃園", 409.0, "占總預算 0.52%", 0], ["高雄", 354.0, "占總預算 0.5%", 0], ["新北", 284.0, "占總預算 0.42%", 1]], "u": "元", "d": 0, "m": 1219.05, "n": "含市場處、商業處。"}], "mar": [{"t": "每人市場改建、整建、修繕預算（元）", "r": [["新北", 132.0, "5.32 億", 1], ["台南", 68.0, "1.25 億", 0], ["台北", 56.0, "1.35 億", 0], ["桃園", 51.0, "1.19 億（115法定）", 0], ["高雄", 51.0, "1.38 億", 0], ["台中", 32.0, "0.91 億（116法定）", 0]], "u": "元", "d": 0, "m": 138.6, "n": "台北市場發展基金的資本支出沒讀到，可能低估；台南只有計畫總額。"}, {"t": "平均每處公有市場分到（萬元）", "r": [["新北", 1398.9211, "38 處", 1], ["桃園", 542.7273, "22 處", 0], ["高雄", 336.0537, "41 處", 0], ["台中", 216.4286, "42 處", 0], ["台北", null, "家數沒查到", 0], ["台南", null, "家數沒查到", 0]], "u": "萬元", "d": 0, "m": 1468.8671550000001, "n": "新北的家數是 2018 年市場處統計的自營市場，台中是 2022 年。"}], "spo": [{"t": "每人體育局預算（元）", "r": [["台北", 1045.0, "占總預算 1.06%", 0], ["台中", 712.0, "占總預算 1.15%", 0], ["台南", 648.0, "占總預算 1.01%", 0], ["新北", 611.0, "占總預算 0.91%", 1], ["高雄", 463.0, "占總預算 0.65%", 0], ["桃園", 394.0, "占總預算 0.5%", 0]], "u": "元", "d": 0, "m": 1097.25, "n": ""}, {"t": "每座營運中國民運動中心服務的人口（萬人）", "r": [["台南", 61.4529, "3 座", 0], ["台中", 47.7746, "6 座", 0], ["桃園", 26.2127, "9 座", 0], ["高雄", 24.5701, "11 座", 0], ["新北", 22.3998, "18 座", 1], ["台北", 20.1482, "12 座", 0]], "u": "萬人", "d": 1, "m": 64.52554500000001, "n": "家數沒有官方比較表：新北用市長 2025 年 5 月的說法（18 座，遠見 2026 記 16 座）；台中另有 4 座兒童運動中心；高雄市府說 15 座。"}, {"t": "每人場館興建預算（元）", "r": [["台中", 489.0, "14.02 億", 0], ["台北", 383.0, "9.27 億", 0], ["台南", 353.0, "6.50 億", 0], ["新北", 149.0, "5.99 億", 1], ["高雄", 139.0, "3.76 億", 0], ["桃園", 93.0, "2.19 億", 0]], "u": "元", "d": 0, "m": 513.45, "n": "台中、台南的興建費沒有明細。"}]};
+Object.entries(CMP6).forEach(([t,bl])=>bl.forEach((b,i)=>bars('#c6-'+t+'-'+i,b.r,{fmt:v=>v==null?'—':v.toLocaleString(undefined,{minimumFractionDigits:b.d,maximumFractionDigits:b.d}),c:NEU,max:b.m})));
+// theme: six-city rank
+{const NM={edu:'教育經費',pre:'幼兒園與公托',tra:'交通建設',san:'清潔隊',rod:'道路養護',pol:'警消',hea:'醫護',mus:'博物館',fes:'節慶活動',sho:'商圈',mar:'市場改建',spo:'運動場館'};
+ const RK=Object.entries(CMP6).map(([t,bl])=>{const b=bl[0],ok=b.r.filter(r=>r[1]!=null),i=ok.findIndex(r=>r[0]==='新北'),top=ok[0];
+   return {t,name:NM[t],m:b.t.replace(/（.*?）/,''),u:b.u,d:b.d,rank:i+1,n:ok.length,v:ok[i][1],top}});
+ const f=(v,d)=>v.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+
+ const S=[...RK].sort((a,b)=>b.rank-a.rank||a.name.localeCompare(b.name));
+ $('#thrank').innerHTML='<div class="rkh" role="row"><span>專題</span><span class="m">比的是</span><span>第 1 → 6 名</span><span class="v">新北</span></div>'+S.map(r=>`<div role="row"><button data-go="${r.t}">${esc(r.name)}</button><span class="m">${esc(r.m)}</span><span class="dots" aria-label="第 ${r.rank} 名，共 ${r.n} 市">${[1,2,3,4,5,6].map(k=>`<i class="${k===r.rank?'on':k>r.n?'na':''}"></i>`).join('')}</span><span class="v">第 ${r.rank}｜${f(r.v,r.d)} ${r.u}</span></div>`).join('');
+ $('#thrank').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;location.hash='t-'+b.dataset.go;setTimeout(()=>$('#ttabs').scrollIntoView({behavior:'smooth',block:'start'}),80)});
+ RK.forEach(r=>{const el=$('#r6-'+r.t);if(!el)return;const gap=r.top[0]==='新北'?'六都最高':`最高是${r.top[0]} ${f(r.top[1],r.d)} ${r.u}`;
+   el.innerHTML=`<span>${esc(r.m)}，新北排六都<b>第 ${r.rank} 名</b>${r.n<6?`（${r.n} 市有資料）`:''}：${f(r.v,r.d)} ${r.u}，${gap}</span><button data-cmp="${r.t}">看六都比較</button>`;
+   el.addEventListener('click',e=>{if(!e.target.closest('button'))return;const d=$('#tp-'+r.t+' details.cmp');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}})});
+ figs('#thfigs',[['戶籍人口（115 年 11 月）','403.2','萬人','六都最多；台北 241.8 萬'],['116 年度歲出','2,701','億元','總預算案；每人約 6.7 萬元'],['每位員警服務','534','人','六都最多；台北 311 人']]);}
+// funds
+figs('#fdfigs',[['20 個基金支出（116 預算案）','1,527','億元','115 年度 1,103 億'],['扣掉重疊與一次性後（推估）','362–479','億元','占總預算歲出 13–18%'],['地方教育發展基金用途','870','億元','大多由教育局撥入，和總預算重疊']]);
+bars('#fdtype',[['地方教育發展基金',870.42,'特別收入',1],['實施平均地權基金',302.76,'作業'],['公共建設用地基金',209.56,'資本計畫'],['其他 5 個作業基金',90.50,'醫療、城鄉、停車場、軌道、工業'],['其他 10 個特別收入基金',26.48,'特別收入'],['2 個營業基金',27.72,'果菜運銷、新北捷運']],{c:NEU});
+bars('#fdnet',[['基金支出合計',1527.44,null,1],['扣教育基金重疊（下限 745.35）',782.09],['扣教育基金重疊（上限 862.75）',664.69],['再扣平均地權一次性 302.76（上）',479.33,null,1],['再扣平均地權一次性 302.76（下）',361.93,null,1]],{c:NEU,max:1527.44});
+// edu
+figs('#efigs',[['教育局預算（116 預算案）','866.47','億元','比 115 法定 +99.07 億（+12.9%）'],['用人費用占九個業務計畫','67','%','116 預算案，553.86 億'],['體育衛生（含營養午餐）','67.15','億元','115 法定 19.24 億']]);
+legHTML('#eleg1',[['預算數','var(--bar)'],['116 預算案','var(--acc)'],['決算','var(--ink)',1]]);
+bars('#egrp',EGRP.map((g,i)=>[g[0],g[1],(g[2]>0?'+':'')+g[2]+'%',g[0].startsWith('體育')]),{c:NEU});
+bars('#eobj',EOBJ.map((g,i)=>[g[0],g[1],null,i===0]),{c:NEU});
+{const Y=[109,110,111,112,113,114,115,116],K=Object.keys(EWP);
+ const SN={'教育資源管理':'教育資源管理','接受中央各部會補助':'中央各部會補助','教育人員退休給付':'教育人員退休','其他（撫卹、慰問金、預備金、各項補助）':'其他'};
+ $('#etab').innerHTML='<thead><tr><th>年度</th>'+K.map(k=>`<th>${esc(SN[k]||k)}</th>`).join('')+'</tr></thead><tbody>'+Y.map(y=>`<tr><td>${y}${y===116?' 案':''}${EWP[K[0]][y][2]?'*':''}</td>${K.map(k=>`<td>${f2(EWP[k][y][0])}<br><small style="color:var(--mute)">${EWP[k][y][1]}%</small></td>`).join('')}</tr>`).join('')+'</tbody>'}
+// transport
+figs('#tfigs',[['四機關合計（116 預算案）','382.54','億元','115 法定 435.69 億'],['捷運局（115 法定）','250.80','億元','114 法定 121.42 億'],['捷運基金中央補助（116 預算案）','119.49','億元','占各路線合計 163.76 億的 73%']]);
+const TRN=['交通局','捷運工程局','養護工程處','新建工程處'];
+legHTML('#tleg1',TRN.map((n,k)=>[n,SC[k]]));
+bars('#tmrt',TMRT.map(m=>[m[0].replace('基隆南港通勤軌道(基隆捷運)','基隆捷運'),m[1],'('+f2(m[2])+')']),{c:NEU,max:52});
+bars('#tsub',[['公車票價價差補貼',38.52],['通勤月票（當年）',11.00],['通勤月票（補 114 年）',13.82],['捷運票價價差補貼',6.97],['電動大客車汰換補助',5.74],['低地板及環保公車補助',5.12],['新巴士委辦',4.45],['自行車補貼',3.80]].map((r,i)=>[r[0],r[1],null,i<3]),{c:NEU});
+// museums
+const MU116=MU.at(-1);
+figs('#mfigs',[['四館合計（116 預算案）','6.22','億元','115 法定 6.11 億'],['美術館興建總經費','26.08','億元','101–112 年度，中央 2 億'],['美術館營運補助（116 預算案）','2.30','億元','115 法定 2.31 億']]);
+legHTML('#mleg1',[...MUN.map((n,k)=>[n,SC[k]]),['四館決算合計','var(--ink)',1]]);
+{const by={};MWP.forEach(r=>{(by[r[0]]=by[r[0]]||{})[r[1]]=r});
+ $('#mtab').innerHTML='<thead><tr><th>館</th><th>一般行政</th><th>文教活動</th><th>建築及設備</th><th>合計</th></tr></thead><tbody>'+Object.keys(by).map(n=>{const a=by[n]['113決'],b=by[n]['116案'];
+   return `<tr><td>${esc(n)}</td>${[2,3,4,5].map(c=>`<td>${a[c].toLocaleString()} → ${b[c].toLocaleString()}</td>`).join('')}</tr>`}).join('')+'</tbody>'}
+// festivals
+figs('#ffigs',[['觀光特色活動費（116 預算案）','1.47','億元','115 法定 1.36 億，114 法定 0.82 億'],['耶誕城主合約（2026 年）','7,300','萬元','2019 年 2,940 萬'],['外部補助','< 5','%','近年每年約 400 萬元']]);
+const FEVN=Object.keys(FEV),FX=[];for(let y=2011;y<=2027;y++)FX.push(y);
+legHTML('#fleg2',FEVN.map((n,k)=>[n.replace('新北歡樂',''),SC[k]]));
+bars('#f26',[['新北歡樂耶誕城',7300,null,1],['新北燈會',4988],['河海音樂季',3995],['平溪天燈節',1585],['客家義民爺文化祭（2025）',487]],{fmt:intf,c:NEU});
+bars('#fother',[['文化節慶推廣（文化局）',2324],['兒童藝術節（文化局）',2073],['義民爺文化祭（客家局）',1280],['原住民歲時祭儀補助（原民局）',1230],['新莊廟匯（文化局）',300],['綠生活音樂節（文化局）',200]],{fmt:intf,c:NEU});
+// execution
+const XY=[[104,4.6,4.2],[105,4.6,3.7],[106,2.3,4.8],[107,3.2,3.4],[108,null,3.1],[109,2.4,5.8],[110,3.6,4.7],[111,4.0,3.6],[112,2.8,4.6],[113,3.3,4.5],[114,3.3,3.1]];
+const XAG=[["城鄉發展局",70.5,18.6,10.7],["統籌支撥科目",77.7,5.8,14.4],["經濟發展局",78.4,5.7,12.0],["觀光旅遊局",78.9,16.3,4.2],["文化局",80.3,15.1,3.5],["交通局",80.3,13.3,6.3],["水利局",80.8,13.7,5.1],["財政局",80.9,0.5,18.5],["農業局",81.0,11.0,7.1],["原住民族行政局",85.4,2.7,11.4],["捷運工程局",87.6,9.8,2.6],["社會局",92.9,0.9,5.7],["教育局",98.6,0.2,1.2],["全市",91.8,3.4,4.2]];
+const XOUT=[[104,'交通局',97.66,'當年只花掉 44.1%，保留 29.1%，沒花 26.09 億'],[105,'捷運工程局',108.18,'當年只花掉 57.0%，保留 37.1%'],[109,'工務局',126.07,'沒花 26.9%（33.89 億）'],[109,'經濟發展局',25.24,'沒花 32.8%（8.28 億）'],[109,'統籌支撥科目',61.52,'沒花 24.4%（15.04 億）'],[110,'水利局',91.68,'當年只花掉 67.0%，保留 18.6%，沒花 13.20 億'],[112,'財政局',43.80,'沒花 30.6%（13.42 億）'],[112,'統籌支撥科目',71.68,'沒花 27.8%（19.90 億）']];
+figs('#xfigs',[['10 年合計沒花','4.2','%','766.76 億元，104–114 年度（缺 108）'],['保留到下一年','3.4','%','616 億元，多是跨年度工程'],['全市當年花掉（114）','93.3','%','104 年度 89.9%']]);
+const XC=['var(--s3)','var(--down)'];
+legHTML('#xleg1',[['保留到下一年',XC[0]],['沒花（回到市庫）',XC[1]]]);
+legHTML('#xleg2',[['保留到下一年',XC[0]],['沒花（回到市庫）',XC[1]]]);
+$('#xag').innerHTML=XAG.map(a=>`<div class="row"><span>${a[0]==='全市'?'<b>全市</b>':esc(a[0])}</span><div class="bar" title="${esc(a[0])}：當年花掉 ${a[1]}%，保留 ${a[2]}%，沒花 ${a[3]}%"><i style="width:${(a[2]/30*100).toFixed(2)}%;--c:${XC[0]}"></i><i style="left:${(a[2]/30*100).toFixed(2)}%;width:${(a[3]/30*100).toFixed(2)}%;--c:${XC[1]}"></i></div><span class="v">沒花 ${a[3].toFixed(1)}%</span><span class="dv">保留 ${a[2].toFixed(1)}%</span></div>`).join('');
+$('#xtab').innerHTML='<thead><tr><th>年度</th><th>機關</th><th>可用預算（億元）</th><th>情況</th></tr></thead><tbody>'+XOUT.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${f2(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')+'</tbody>';
+// council
+const CY=[[111,[7.50,0,0,0]],[112,[null,null,null,null],null,'沒找到'],[113,[0,0,0,6.25]],[114,[6.25,0,0.22,0]],[115,[2.87,3.00,0.60,0]],[116,[null,null,null,null],null,'未三讀']];
+const CN=['土地作價投資（財政局）','社會局','其他機關','沒有機關明細'],CC=['var(--acc)','var(--s3)','var(--down)','var(--bar)'];
+figs('#cfigs',[['115 年度議會刪減','6.47','億元','歲出預算案 2,612.10 億的 0.25%'],['業務項目刪減最大一筆','3.00','億元','115 年度社會局，只看得到「福利服務」'],['116 年度歲出預算案','2,701.48','億元','截至 2026-12-13 還沒三讀']]);
+legHTML('#cleg1',CN.map((n,k)=>[n,CC[k]]));
+{const R=[['財政局（財務支出）','62,500','28,700'],['社會局（福利服務 29,144、社會救助 905）','0','30,050'],['工務局（交通支出）','0','3,500'],['區公所合計','1,482（三重 1,140、雙溪 280、五股 62）','2,430（17 區，三重 450 最多）'],['衛生局','590','0.2'],['消防局','80','0'],['其他（議會、原民會、秘書處、經發局、農業局）','48','20'],['合計','64,700','64,700']];
+ $('#cctab').innerHTML='<thead><tr><th>機關</th><th>114 刪減</th><th>115 刪減</th></tr></thead><tbody>'+R.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')+'</tbody>'}
+// sanitation
+const SB=[[100, [54.75, null, 9.85, 20.27], null, 84.87], [101, [58.23, null, 11.71, 19.49], null, 89.43], [102, [56.35, null, 11.12, 16.45], null, 83.92], [103, [54.54, null, 19.45, 16.33], null, 90.32], [104, [54.39, null, 17.51, 15.66], 84.06, 87.56], [105, [53.18, null, 19.24, 17.17], 84.23, 89.59], [106, [56.18, null, 16.1, 18.03], 85.05, 90.31], [107, [53.6, 16.27, 13.06, 9.3], 89.97, 92.23], [108, [53.86, 17.16, 13.43, 7.46], null, 91.91], [109, [51.1, 19.29, 17.28, 3.74], 86.59, 91.41], [110, [51.51, 17.79, 17.28, 2.42], 86.96, 89.0], [111, [51.66, 15.75, 18.03, 2.15], 86.51, 87.59], [112, [53.65, 16.95, 20.9, 2.25], 94.82, 93.75], [113, [57.75, 18.07, 28.8, 2.41], 105.74, 107.03], [114, [59.49, 18.57, 28.8, 2.42], 107.98, 109.28], [115, [63.39, 21.95, 28.6, 2.67], null, 116.61], [116, [67.92, 23.21, 29.96, 4.97], null, 126.06]];
+const SST=[[108, 5265, 2101, 763, 62.1, 76.8, 12.4], [109, 4937, 2104, 816, 53.7, 87.4, 12.7], [110, 5223, 2104, 767, 50.9, 93.9, 11.8], [111, 5423, 2160, 737, 92.4, 104.6, 10.9], [112, 5468, 2224, 739, 68.1, 108.3, 10.4], [113, 5511, 2208, 734, 66.2, 120.0, 10.4]];
+const SDV=[["新莊區", 2732, 155], ["三重區", 2573, 149], ["板橋區", 2438, 227], ["林口區", 2387, 57], ["蘆洲區", 2156, 92], ["中和區", 2148, 189], ["樹林區", 2131, 84], ["汐止區", 2087, 101], ["三峽區", 1955, 59], ["土城區", 1814, 133], ["淡水區", 1792, 112], ["新店區", 1762, 174], ["永和區", 1696, 126], ["泰山區", 1387, 56], ["鶯歌區", 1314, 68], ["八里區", 1219, 35], ["五股區", 1203, 78], ["深坑區", 945, 25], ["瑞芳區", 807, 45], ["萬里區", 793, 26], ["金山區", 743, 27], ["三芝區", 649, 34], ["貢寮區", 487, 22], ["烏來區", 485, 13], ["石碇區", 442, 16], ["石門區", 416, 25], ["雙溪區", 334, 23], ["坪林區", 316, 20], ["平溪區", 162, 25]];
+const SBN=['清潔隊人事所在科目','垃圾清運','焚化掩埋等廢棄物處理','其他'],SBC=['var(--acc)','var(--s3)','var(--down)','var(--bar)'];
+figs('#sfigs',[['環保局歲出（116 預算案）','126.06','億元','112 法定 93.75 億'],['清潔人員（113 年下半年）','5,511','人','116 年度技工預算員額 5,675 人'],['每位清潔人員服務','734','人','113 年；108 年 763 人']]);
+legHTML('#sleg1',[...SBN.map((n,k)=>[n,SBC[k]]),['決算','var(--ink)',1]]);
+bars('#sbig',[['清潔隊人員維持費',58.03,null,1],['焚化廠售電轉付',11.49],['撥一般廢棄物清除處理基金',10.57],['專用垃圾袋製作',2.79],['增購汰換清潔車輛',2.71],['公務車養護',2.16],['油料',2.10]],{c:NEU});
+$('#stab').innerHTML='<thead><tr><th>年</th><th>清潔人員</th><th>清運車輛</th><th>每人服務</th><th>垃圾</th><th>回收</th><th>廚餘</th></tr></thead><tbody>'+SST.map(r=>`<tr><td>${r[0]}</td><td>${r[1].toLocaleString()}</td><td>${r[2].toLocaleString()}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join('')+'</tbody>';
+bars('#sdist',SDV.map(d=>[d[0],d[1],d[2]+' 輛',d[0]==='新莊區'||d[0]==='平溪區']),{fmt:v=>v.toLocaleString()+' 人',c:NEU});
+// health
+const HB=[[100, [14.36, null, null], 13.53], [101, [14.38, null, null], 13.63], [102, [16.14, null, null], 16.19], [103, [20.43, null, null], 20.25], [104, [24.52, null, null], 24.24], [105, [17.18, null, null], 16.3], [106, [16.35, null, null], 15.75], [107, [17.99, null, null], 17.42], [108, [50.43, null, null], null], [109, [62.33, null, null], 53.54], [110, [59.56, null, null], 56.93], [111, [72.39, null, null], 69.81], [112, [77.47, null, null], 75.81], [113, [null, 25.61, 76.91], 97.51], [114, [null, 28.37, 95.95], 118.62], [115, [null, 29.55, 115.87], null], [116, [null, 30.32, 120.47], null]];
+const HCAT=[["公共衛生及預防保健", 10.52, 8.06], ["衛生福利設施", 3.65, 2.18], ["疾病管制", 2.96, 2.73], ["衛生企劃", 2.75, 1.63], ["心理衛生", 1.47, 0.97], ["醫事管理", 0.81, 0.62], ["藥政與食品衛生管理", 0.4, 0.45], ["公共衛生試驗", 0.29, 0.16], ["衛生稽查", 0.24, 0.12], ["業務管理", 0.19, 0.31]];
+const HCEN=[["板橋", 39], ["三重", 31], ["中和", 32], ["新莊", 32], ["新店", 26], ["淡水", 20], ["蘆洲", 19], ["汐止", 19], ["樹林", 18], ["三峽", 15], ["林口", 15], ["烏來", 14], ["鶯歌", 13], ["五股", 13], ["泰山", 13], ["瑞芳", 12], ["八里", 12], ["金山", 11], ["萬里", 11], ["平溪", 11], ["深坑", 11], ["石門", 11], ["三芝", 11], ["石碇", 10]];
+const HNT=[[103, "決算", 14.12, 0.67, null, null], [104, "決算", 14.55, 0.75, null, null], [108, "決算", 18.7, 1.09, 429039, 99377], [109, "決算", 19.37, 1.05, 426065, 94653], [110, "決算", 21.32, 1.56, 644902, 72620], [111, "決算", 22.99, 1.52, 690744, 77466], [112, "決算", 22.7, 1.1, null, null], [113, "決算", 23.96, 1.25, 492073, 88834], [114, "預算", 23.2, 1.33, 473955, 90000], [115, "預算案", 24.85, 1.03, 483434, 92000]];
+const HBN=['衛生局（沒有分項）','衛生局其他業務','長照（衛生局＋長照處）'],HBC=['var(--bar)','var(--acc)','var(--s3)'];
+figs('#hfigs',[['衛生局＋長照處（116 預算案）','150.79','億元','107 法定 17.99 億'],['長照（116 預算案）','120.5','億元','長照處 116.4 億＋衛生局尾款 4.1 億'],['補助各區衛生所（116 預算案）','5.67','億元','113 法定 5.25 億']]);
+legHTML('#hleg1',[...HBN.map((n,k)=>[n,HBC[k]]),['決算','var(--ink)',1]]);
+bars('#hcat',HCAT.map((c,i)=>[c[0],c[1],'('+f2(c[2])+')',i===0]),{c:NEU});
+bars('#hcen',[...HCEN].sort((a,b)=>b[1]-a[1]),{fmt:intf,c:NEU});
+$('#htab').innerHTML='<thead><tr><th>年度</th><th>收入（億元）</th><th>賸餘（億元）</th><th>門診人次</th><th>住院人日</th></tr></thead><tbody>'+HNT.map(r=>`<tr><td>${r[0]} ${r[1]}</td><td>${f2(r[2])}</td><td>${f2(r[3])}</td><td>${r[4]==null?'—':r[4].toLocaleString()}</td><td>${r[5]==null?'—':r[5].toLocaleString()}</td></tr>`).join('')+'</tbody>';
+function drawTopics(){
+  stack('#ech1',ED.map(d=>[d[0],[d[1]],d[2]]),{max:900,ticks:[0,300,600,900],unit:'億',cols:['var(--bar)'],hi:d=>d[0]===116});
+  stack('#tch1',TR.map(d=>[d[0],d.slice(1)]),{max:450,ticks:[0,150,300,450],unit:'億',names:TRN,top:v=>Math.round(v)});
+  stack('#mch1',MU.map(d=>[d[0],d.slice(1,5),d[5]]),{max:7,ticks:[0,2,4,6],unit:'億',names:MUN});
+  stack('#fch1',FB.map(d=>[d[0],[d[1]]]),{max:1.6,ticks:[0,.5,1,1.5],unit:'億',cols:['var(--bar)'],hi:d=>d[0]===116,top:v=>v.toFixed(2)});
+  stack('#xch1',XY.map(d=>[d[0],[d[1],d[2]]]),{max:9,ticks:[0,3,6,9],unit:'%',names:['保留','沒花'],cols:XC});
+  stack('#cch1',CY,{max:8,ticks:[0,2,4,6,8],unit:'億',names:CN,cols:CC,top:v=>v.toFixed(2)});
+  stack('#sch1',SB,{max:130,ticks:[0,40,80,120],unit:'億',names:SBN,cols:SBC,top:v=>Math.round(v)});
+  stack('#ech2',ES.map(d=>[d[0],d[1],null,'未公布']),{max:56,ticks:[0,20,40],unit:'萬人',names:['幼兒園','國小','國中','高中職'],cols:['var(--s4)','var(--s3)','var(--down)','var(--bar)'],top:v=>v.toFixed(1)});
+  stack('#pch1',POB.map(d=>[d[0],[d[1]],d[2]]),{max:160,ticks:[0,50,100,150],unit:'億',cols:['var(--bar)'],hi:d=>d[0]===116});
+  stack('#pch2',POS.map(d=>[d[0],[d[1]],d[2],'沒找到']),{max:12000,ticks:[0,4000,8000,12000],unit:'人',cols:['var(--s3)'],markName:'編制',fmt:v=>v.toLocaleString(),top:v=>v.toLocaleString()});
+  stack('#pch3',FIB.map(d=>[d[0],[d[1]],d[2]]),{max:65,ticks:[0,20,40,60],unit:'億',cols:['var(--bar)'],hi:d=>d[0]===116});
+  stack('#pch4',FIS.map(d=>[d[0],[d[1]],d[2],'沒找到']),{max:3000,ticks:[0,1000,2000,3000],unit:'人',cols:['var(--s3)'],markName:'預算員額',fmt:v=>v.toLocaleString(),top:v=>v.toLocaleString()});
+  stack('#prch1',PRB.map(d=>[d[0],d[1],null]),{max:80,ticks:[0,20,40,60,80],unit:'億',names:PRBN,cols:PRBC,top:v=>v.toFixed(1)});
+  stack('#prch2',PRS.map(d=>[d[0],[d[1]],null,'沒找到']),{max:8000,ticks:[0,4000,8000],unit:'人',cols:['var(--s3)'],fmt:v=>v.toLocaleString(),top:v=>v.toLocaleString()});
+  stack('#prch3',PEB.map(d=>[d[0],[d[1]],d[2],d[2]!=null?'只有決算':'缺']),{max:125,ticks:[0,40,80,120],unit:'億',cols:['var(--bar)'],hi:d=>d[0]===116});
+  stack('#prch4',PKS.map(d=>[d[0],[d[1]],null,'未公布']),{max:100000,ticks:[0,50000,100000],unit:'人',cols:['var(--s4)'],fmt:v=>v.toLocaleString(),top:v=>(v/1e4).toFixed(1)+'萬'});
+  stack('#rch1',RB.map(d=>[d[0],[d[1]],null]),{max:50,ticks:[0,25,50],unit:'億',cols:['var(--bar)'],hi:d=>d[0]===116});
+  stack('#rch2',RB.map(d=>[d[0],[RS[d[0]]??null],null,'沒讀到']),{max:200,ticks:[0,100,200],unit:'人',cols:['var(--s3)'],fmt:v=>v,top:v=>v});
+  stack('#rch3',RC.map(d=>[d[0],d[1],null]),{max:50,ticks:[0,25,50],unit:'億',names:RCN,cols:RCC,top:v=>v.toFixed(1)});
+  stack('#mach1',MAB.map(d=>[d[0],d[2]==null?[null,null,d[1]]:[d[2],+(d[1]-d[2]).toFixed(2),null],null]),{max:8,ticks:[0,2,4,6,8],unit:'億',names:['市場設施工程','其他','總額'],cols:['var(--acc)','var(--bar)','var(--s3)'],top:v=>v.toFixed(2)});
+  stack('#spch1',SPB.map(d=>[d[0],[d[1]],d[2]]),{max:35,ticks:[0,10,20,30],unit:'億',cols:['var(--bar)'],hi:d=>d[0]===116});
+  stack('#spch2',SPB.map(d=>[d[0],SPU[d[0]]||[null,null],null,'未整理']),{max:1600,ticks:[0,500,1000,1500],unit:'萬人次',names:['國民運動中心','運動園區與體育館'],cols:['var(--s3)','var(--s4)'],fmt:v=>Math.round(v),top:v=>Math.round(v)});
+  stack('#hch1',HB,{max:160,ticks:[0,50,100,150],unit:'億',names:HBN,cols:HBC,top:v=>Math.round(v)});
+  lines('#fch2',FX,FEVN.map(n=>[n,FEV[n]]),{max:8000,ticks:[0,2000,4000,6000,8000]});
+}
+const PG={topics:['edu','pre','tra','san','rod','pol','hea','mus','fes','sho','mar','spo'],flow:['cou','exe']};
+const groupOf=t=>Object.keys(PG).find(g=>PG[g].includes(t));
+function showTopic(t){const g=groupOf(t);if(!g)return;const tabs=g==='topics'?'#ttabs':'#ftabs';
+  document.querySelector(tabs).querySelectorAll('button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-pressed',on);b.setAttribute('aria-selected',on)});
+  PG[g].forEach(k=>{$('#tp-'+k).hidden=k!==t});drawTopics()}
+$('#vtab').addEventListener('click',e=>{const b=e.target.closest('.go');if(b){showTopic(b.dataset.go);$('#ttabs').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTopic(b.dataset.t)});
+$('#ftabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTopic(b.dataset.t)});
+// ---------- views ----------
+const VIEWS={overview:['theme','total','history','revenue','spend','top','central','funds','cities','edu'],districts:['hero','dpop'],flow:['flow'],topics:['topics'],sources:['notes','sources']};
+const VIEW_OF={};Object.entries(VIEWS).forEach(([v,ids])=>ids.forEach(id=>{VIEW_OF[id]=v;const s=$('#'+id);if(s)s.setAttribute('data-view',v)}));
+let view='';
+function showView(v){if(!VIEWS[v])v='overview';const changed=v!==view;view=v;
+  Object.entries(VIEW_OF).forEach(([id,vv])=>{const s=$('#'+id);if(s)s.hidden=vv!==v});
+  $('#vnav').querySelectorAll('a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  draw();drawCharts();return changed}
+function route(){const h=decodeURIComponent((location.hash||'').slice(1));let v='overview',target=null;
+  if(VIEWS[h])v=h;
+  else if(/^t-[a-z]{3}$/.test(h)&&groupOf(h.slice(2))){const k=h.slice(2);v=groupOf(k);showTopic(k)}
+  else if(VIEW_OF[h]){v=VIEW_OF[h];target=h}
+  const changed=showView(v);
+  if(target){const s=$('#'+target);if(s&&s.scrollIntoView)s.scrollIntoView()}else if(changed&&window.scrollTo)window.scrollTo(0,0)}
+// card blocks: group each topic panel at its sub-headings
+if(document.querySelectorAll)document.querySelectorAll('.tpanel').forEach(p=>{const kids=[...p.children];if(!kids.length)return;let cur=document.createElement('div');cur.className='blk intro';p.insertBefore(cur,kids[0]);
+  kids.forEach(k=>{const st=(k.tagName==='H3'&&!k.classList.contains('th'))||(k.tagName==='DIV'&&k.classList.contains('cols'))||k.tagName==='DETAILS';
+    if(st&&cur.children.length){const n=document.createElement('div');n.className='blk';cur.after(n);cur=n}cur.appendChild(k)})});
+addEventListener('hashchange',route);
+update();route();
+const ro=new ResizeObserver(()=>{draw();drawCharts()});ro.observe(cv);
+const mo=new MutationObserver(()=>{draw();drawCharts()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{draw();drawCharts()});
+document.fonts&&document.fonts.ready.then(()=>draw());
+}
+</script>
+</body>
+</html>
